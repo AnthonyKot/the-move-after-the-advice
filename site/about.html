@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; method — The Move After the Advice</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <p class="site-name"><a href="index.html">The Move After the Advice</a></p>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About &amp; method</a></li>
+      <li><a href="positions/index.html">Sample positions</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <article>
+    <h1>About &amp; method</h1>
+
+    <h2>Who this book is for</h2>
+    <p>The seed reader is an adult software developer who has played online
+    chess for roughly three years and remains stuck near 600 rating on
+    Chess.com's rated standard 10+0 pool. The book is written for players in
+    a broader 400&ndash;1200 game-time rating band, tested against that
+    range rather than collapsed into a fictional "average 600 player."</p>
+
+    <h2>What a chapter promises</h2>
+    <p>Every chapter converts one familiar piece of advice into a decision
+    procedure you can perform during your own game, with a bounded practice
+    exercise and an after-game review method that has a predeclared success
+    criterion. The result of any single game does not, by itself, determine
+    whether a decision was good.</p>
+    <p><strong>No chapter promises a specific rating improvement.</strong>
+    Rating is a noisy, lagging outcome; it is never the thing a chapter's
+    success is measured by.</p>
+
+    <h2>The hold</h2>
+    <p>Chapters present worked chess positions with a "hold": before any
+    analysis is shown, you must commit to a candidate move, name your
+    opponent's most important reply or threat, and state your reason. The
+    <a href="positions/index.html">sample interactive positions</a>
+    demonstrate this mechanism on its own, ahead of any chapter content.</p>
+
+    <h2>What is verified mechanically, and what is not</h2>
+    <p>This repository's automated checks prove only narrow, explicit
+    properties: that every registered chess position is legal, that every
+    presented move is legal from its stated position, that every PGN fixture
+    replays to the position it claims to reach, and that required structural
+    and accessibility properties hold. Automated checks cannot prove that
+    chess advice is correct, that a chapter teaches well, or that its
+    reasoning is sound &mdash; those are reserved for adversarial and human
+    review.</p>
+
+    <h2>Evidence labels</h2>
+    <p>Claims in this book are labelled <strong>Observed</strong> (directly
+    present in a PGN, clock record, or rule), <strong>Research-backed</strong>
+    (supported by a named source), <strong>Inferred</strong> (a reasoned
+    interpretation of observed evidence), or <strong>Hypothesis</strong>
+    (plausible but not yet established). See <code>POLICIES.md</code> in the
+    repository for the full labelling scheme.</p>
+
+    <h2>Portability</h2>
+    <p>This site is static and built with only relative links: it has no
+    CDN dependency and no fixed hosting domain. It can be opened directly
+    from a local copy of the repository or served by any static file
+    server.</p>
+  </article>
+</main>
+<footer class="site-footer">
+  <p>Foundations stage. No chapter has been commissioned. See
+  <a href="about.html">About &amp; method</a> for what is and is not
+  verified here.</p>
+</footer>
+<script src="static/js/main.js" defer></script>
+</body>
+</html>

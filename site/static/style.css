@@ -1,0 +1,289 @@
+/*
+ * Shared stylesheet for The Move After the Advice.
+ *
+ * Loaded via a relative <link> from every page (site/index.html,
+ * site/about.html, site/positions/*.html) so the whole site can be moved to
+ * any host or opened straight from disk with no absolute URL or CDN
+ * dependency (see DECISIONS.md, "Board renderer" / NFR-1 Portability).
+ *
+ * Kept deliberately small and framework-free: this is a static-first,
+ * progressively enhanced book-site, not an application.
+ */
+
+:root {
+  --color-text: #1a1a1a;
+  --color-bg: #fdfdfb;
+  --color-muted: #55575c;
+  --color-border: #c9c7c0;
+  --color-link: #14508c;
+  --color-link-visited: #5b3a8c;
+  --color-focus: #b3540a;
+  --color-accent-bg: #f3efe6;
+  --square-light: #f0ead9;
+  --square-dark: #a98c66;
+  --max-content-width: 42rem;
+  --max-wide-width: 60rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.55;
+}
+
+h1, h2, h3, legend {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:visited {
+  color: var(--color-link-visited);
+}
+
+/* Visible focus indicator for every interactive element: required for
+   keyboard operability (NFR-2). Never remove focus outlines without
+   replacing them. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--color-accent-bg);
+  color: var(--color-text);
+  padding: 0.75rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+.site-name a {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.position-page,
+article:has(.chessboard) {
+  max-width: var(--max-wide-width);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.position-meta {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* Chessboard --------------------------------------------------------- */
+
+.board-figure {
+  margin: 1.5rem 0;
+}
+
+table.chessboard {
+  border-collapse: collapse;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+table.chessboard th,
+table.chessboard td {
+  width: 2.75rem;
+  height: 2.75rem;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+  border: 1px solid var(--color-border);
+}
+
+table.chessboard th {
+  background: var(--color-bg);
+  font-weight: normal;
+  color: var(--color-muted);
+  border: none;
+  width: 1.5rem;
+}
+
+table.chessboard th.corner {
+  width: 1.5rem;
+}
+
+.sq {
+  font-size: 1.75rem;
+}
+
+.sq-light {
+  background: var(--square-light);
+}
+
+.sq-dark {
+  background: var(--square-dark);
+}
+
+.sq-occupied .glyph {
+  display: inline-block;
+}
+
+.board-text-summary {
+  margin-top: 0.75rem;
+  max-width: 26rem;
+}
+
+.board-text-summary summary {
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Hold and analysis ---------------------------------------------------- */
+
+.hold,
+.analysis {
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.analysis {
+  background: var(--color-accent-bg);
+}
+
+.hold fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  margin: 0 0 1rem;
+}
+
+.move-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.move-choices li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hold .field {
+  margin: 0.75rem 0;
+}
+
+.hold label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.hold textarea {
+  width: 100%;
+  min-height: 3.5rem;
+  font: inherit;
+  padding: 0.4rem;
+  border: 1px solid var(--color-border);
+}
+
+.hold button[type='submit'] {
+  margin-top: 0.75rem;
+  font: inherit;
+  font-weight: bold;
+  padding: 0.5rem 1.25rem;
+  background: var(--color-link);
+  color: #fff;
+  border: 1px solid var(--color-link);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.hold button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.noscript-note {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.position-list {
+  list-style: none;
+  padding: 0;
+}
+
+.position-list li {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+}
+
+.position-list li:first-child {
+  border-top: 1px solid var(--color-border);
+}

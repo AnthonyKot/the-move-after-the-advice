@@ -30,6 +30,9 @@ The repository is at the Foundations stage. No chapter has been commissioned.
   Foundations' committed scope.
 - [research/](research/) records source inspection and the owner-supplied seed
   PGN.
+- [analysis/](analysis/) holds the initial, engine-free corpus analysis
+  workflow's machine-readable result and human-audited artifact (see
+  "Corpus analysis" below).
 
 ## Delivery rule
 
@@ -101,6 +104,33 @@ valid chapter and fails on a deliberately missing section and on a
 deliberately dangling provenance reference — see
 `data/fixtures/chapters/README.md`.
 
+## Corpus analysis
+
+[`analysis/README.md`](analysis/README.md) documents the initial,
+engine-free corpus analysis workflow required by FR-8: no chess engine is
+used anywhere in it (DECISIONS.md "Analysis policy"). It relies only on
+legal move reconstruction (reusing `tools/chess-rules.js`), material
+accounting, forcing-move generation, clock metadata when present, and
+human audit.
+
+```bash
+node tools/build-corpus-analysis.js          # (re)generates analysis/corpus-analysis-results.json
+node tools/build-corpus-analysis.js --check  # fails without writing if it has drifted
+node checks/corpus-analysis.js               # gate: fixture expectations + drift, exits non-zero on failure
+```
+
+runs the sampling policy (DECISIONS.md/POLICIES.md §4-§5) and the analysis
+over the small, committed fixture corpus at
+[`data/fixtures/corpus/`](data/fixtures/corpus/README.md) — 8 constructed
+comparative games (2 per rating-band stratum) plus 7 self-documented
+exclusion controls, one of which is the real owner-supplied seed game,
+proven to be mechanically excluded rather than silently folded into the
+10+0 sample. [`analysis/AUDIT.md`](analysis/AUDIT.md) is the human-audited
+artifact: one material-event classification walked through end to end by
+hand, and the ROADMAP.md-derived learner-diagnosis hypotheses this small
+corpus supports, contradicts, or leaves unresolved — each labelled per
+POLICIES.md §7's Observed/Research-backed/Inferred/Hypothesis scheme.
+
 ## Verification
 
 The Foundations Epic will establish one canonical command:
@@ -111,8 +141,10 @@ npm test
 
 `npm test` currently runs the chess-rules validator's unit tests, the
 chess-legality CLI's tests, the site generator's tests (including a drift
-guard against `site/positions/`), and the chapter-structure checker's and
+guard against `site/positions/`), the chapter-structure checker's and
 chapter-surface generator's tests (including a drift guard against
-`site/chapters/`). The remaining Foundations gates (claim-label syntax,
-HTML/link validity, corpus analysis) and the single `./verify.sh` entry
+`site/chapters/`), and the corpus sampling/analysis workflow's tests
+(including a drift guard against
+`analysis/corpus-analysis-results.json`). The remaining Foundations gates
+(claim-label syntax, HTML/link validity) and the single `./verify.sh` entry
 point are established by later Tasks in this Epic.

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "start-position-white-to-move",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "sideToMove": "white",
+    "prompt": "It is White's first move. Which central pawn push claims the most space?",
+    "move": "e4",
+    "legalMoves": ["e4", "d4", "Nf3", "c4"],
+    "source": "constructed:standard-starting-position",
+    "exampleType": "constructed"
+  },
+  {
+    "id": "italian-black-develops-kingside-knight",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "sideToMove": "black",
+    "prompt": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4, Black wants to develop and guard f7. What move does that?",
+    "move": "Nf6",
+    "legalMoves": ["Nf6", "Bc5", "Qf6"],
+    "source": "constructed:italian-opening-line",
+    "exampleType": "constructed"
+  },
+  {
+    "id": "en-passant-capture-available",
+    "fen": "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+    "sideToMove": "white",
+    "prompt": "Black just played ...d5. Can White capture the pawn that just passed e5?",
+    "move": "exd6",
+    "legalMoves": ["exd6", "e6", "d4"],
+    "source": "constructed:en-passant-demonstration",
+    "exampleType": "constructed"
+  },
+  {
+    "id": "pawn-promotes-to-queen",
+    "fen": "8/P7/8/8/8/8/8/k6K w - - 0 1",
+    "sideToMove": "white",
+    "prompt": "White's a-pawn is one square from promoting. What is the strongest promotion choice?",
+    "move": "a8=Q",
+    "legalMoves": ["a8=Q", "a8=R", "Kg2"],
+    "source": "constructed:promotion-demonstration",
+    "exampleType": "constructed"
+  },
+  {
+    "id": "scholars-mate-delivering-move",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "sideToMove": "white",
+    "prompt": "Black just blundered with 3...Nf6??, ignoring the attack on f7. Does White have a forcing win here?",
+    "move": "Qxf7#",
+    "legalMoves": ["Qxf7#", "Qxe5+", "Bxf7+"],
+    "source": "constructed:scholars-mate-demonstration",
+    "exampleType": "constructed"
+  }
+]

@@ -103,6 +103,7 @@ test('renderPositionPage: every generated page has an accessible 8x8 board, a ho
     // No CDN / external network resource of any kind.
     assert.doesNotMatch(html, /(?:src|href)="https?:\/\//i, `${record.id}: must not reference an external URL`);
     assert.doesNotMatch(html, /(?:src|href)="\/\//i, `${record.id}: must not reference a protocol-relative URL`);
+    assert.doesNotMatch(html, /[ \t]+$/m, `${record.id}: generated HTML must not contain trailing whitespace`);
   }
 });
 

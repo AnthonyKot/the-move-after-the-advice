@@ -46,9 +46,6 @@ const LIFECYCLE_STATUSES = ['contract', 'draft', 'adversarial-review', 'revision
 const CHAPTER_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SOURCE_ID_PATTERN = /^src-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const SECTION_TAG_RE = /<section\b[^>]*\bdata-section="([a-z0-9-]+)"[^>]*>/g;
-const DATA_SOURCE_ATTR_RE = /\bdata-source="([a-z0-9-]+)"/g;
-
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim() !== '';
 }
@@ -66,6 +63,162 @@ function isNonEmptyString(value) {
  */
 function stripHtmlComments(html) {
   return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+/**
+ * Read actual HTML start/end tags without treating tag-shaped text inside
+ * comments, script/style raw text, or template content as live chapter
+ * structure. This is deliberately a narrow tokenizer rather than a general
+ * HTML validator: Task #6 owns whole-document HTML validity, while this
+ * scanner gives the constitution checker trustworthy tag and attribute
+ * boundaries without a network/runtime dependency.
+ *
+ * Attribute names and tag names are case-insensitive per HTML, and quoted
+ * (single or double) and unquoted attribute values are supported. Scanner
+ * errors are surfaced by validateChapterSections rather than silently
+ * accepting malformed contract markup.
+ *
+ * @param {string} html
+ * @returns {{tokens: Array<{name: string, closing: boolean, selfClosing: boolean, attributes: Map<string,string>}>, errors: string[]}}
+ */
+function scanHtmlTags(html) {
+  const tokens = [];
+  const errors = [];
+  const lower = html.toLowerCase();
+  let templateDepth = 0;
+  let cursor = 0;
+
+  function findTagEnd(start) {
+    let quote = null;
+    for (let index = start + 1; index < html.length; index += 1) {
+      const char = html[index];
+      if (quote !== null) {
+        if (char === quote) quote = null;
+      } else if (char === '"' || char === "'") {
+        quote = char;
+      } else if (char === '>') {
+        return index;
+      }
+    }
+    return -1;
+  }
+
+  function parseAttributes(source, tagName) {
+    const attributes = new Map();
+    let index = 0;
+    while (index < source.length) {
+      while (/\s/.test(source[index] || '')) index += 1;
+      if (index >= source.length || source[index] === '/') break;
+
+      const nameStart = index;
+      while (index < source.length && !/[\s=/>]/.test(source[index])) index += 1;
+      if (index === nameStart) {
+        index += 1;
+        continue;
+      }
+      const name = source.slice(nameStart, index).toLowerCase();
+      while (/\s/.test(source[index] || '')) index += 1;
+
+      let value = '';
+      if (source[index] === '=') {
+        index += 1;
+        while (/\s/.test(source[index] || '')) index += 1;
+        const quote = source[index];
+        if (quote === '"' || quote === "'") {
+          index += 1;
+          const valueStart = index;
+          while (index < source.length && source[index] !== quote) index += 1;
+          if (index >= source.length) {
+            errors.push(`<${tagName}> has an unterminated quoted value for attribute "${name}"`);
+            value = source.slice(valueStart);
+          } else {
+            value = source.slice(valueStart, index);
+            index += 1;
+          }
+        } else {
+          const valueStart = index;
+          while (index < source.length && !/[\s>]/.test(source[index])) index += 1;
+          value = source.slice(valueStart, index).replace(/\/$/, '');
+        }
+      }
+
+      if (attributes.has(name)) {
+        errors.push(`<${tagName}> repeats attribute "${name}"`);
+      } else {
+        attributes.set(name, value);
+      }
+    }
+    return attributes;
+  }
+
+  function skipRawElement(name, from) {
+    const closeStart = lower.indexOf(`</${name}`, from);
+    if (closeStart === -1) {
+      errors.push(`<${name}> is missing its closing </${name}> tag`);
+      return html.length;
+    }
+    const closeEnd = findTagEnd(closeStart);
+    if (closeEnd === -1) {
+      errors.push(`unterminated closing </${name}> tag`);
+      return html.length;
+    }
+    return closeEnd + 1;
+  }
+
+  while (cursor < html.length) {
+    const start = html.indexOf('<', cursor);
+    if (start === -1) break;
+
+    if (html.startsWith('<!--', start)) {
+      const commentEnd = html.indexOf('-->', start + 4);
+      if (commentEnd === -1) {
+        errors.push('unterminated HTML comment');
+        break;
+      }
+      cursor = commentEnd + 3;
+      continue;
+    }
+
+    const end = findTagEnd(start);
+    if (end === -1) {
+      errors.push(`unterminated HTML tag at character ${start}`);
+      break;
+    }
+
+    let source = html.slice(start + 1, end).trim();
+    cursor = end + 1;
+    if (source === '' || source[0] === '!' || source[0] === '?') continue;
+
+    const closing = source[0] === '/';
+    if (closing) source = source.slice(1).trimStart();
+    const nameMatch = source.match(/^([A-Za-z][A-Za-z0-9:-]*)/);
+    if (!nameMatch) continue;
+
+    const name = nameMatch[1].toLowerCase();
+    const remainder = source.slice(nameMatch[0].length);
+    const selfClosing = !closing && /\/\s*$/.test(remainder);
+    const attributes = closing ? new Map() : parseAttributes(remainder, name);
+    const token = { name, closing, selfClosing, attributes };
+
+    if (name === 'template') {
+      if (closing) {
+        if (templateDepth > 0) templateDepth -= 1;
+      } else if (!selfClosing) {
+        templateDepth += 1;
+      }
+      continue;
+    }
+
+    if (!closing && !selfClosing && (name === 'script' || name === 'style')) {
+      cursor = skipRawElement(name, cursor);
+      continue;
+    }
+
+    if (templateDepth === 0) tokens.push(token);
+  }
+
+  if (templateDepth > 0) errors.push('<template> is missing its closing </template> tag');
+  return { tokens, errors };
 }
 
 // ---------------------------------------------------------------------------
@@ -165,14 +318,10 @@ function validateChapterMetadata(metadata, options = {}) {
  * @returns {string[]}
  */
 function extractSections(html) {
-  const found = [];
-  const withoutComments = stripHtmlComments(html);
-  let match = SECTION_TAG_RE.exec(withoutComments);
-  while (match !== null) {
-    found.push(match[1]);
-    match = SECTION_TAG_RE.exec(withoutComments);
-  }
-  return found;
+  if (typeof html !== 'string') return [];
+  return scanHtmlTags(html).tokens
+    .filter((token) => !token.closing && token.name === 'section' && token.attributes.has('data-section'))
+    .map((token) => token.attributes.get('data-section'));
 }
 
 /**
@@ -191,8 +340,45 @@ function validateChapterSections(html) {
     return { ok: false, errors: ['chapter.html is missing or empty'] };
   }
 
-  const errors = [];
-  const found = extractSections(html);
+  const scan = scanHtmlTags(html);
+  const errors = [...scan.errors];
+  const found = scan.tokens
+    .filter((token) => !token.closing && token.name === 'section' && token.attributes.has('data-section'))
+    .map((token) => token.attributes.get('data-section'));
+
+  const sectionStack = [];
+  for (const token of scan.tokens) {
+    if (token.name !== 'section') continue;
+    if (token.closing) {
+      if (sectionStack.length === 0) {
+        errors.push('chapter.html contains a closing </section> without a matching opening <section>');
+      } else {
+        sectionStack.pop();
+      }
+      continue;
+    }
+
+    const contractName = token.attributes.get('data-section') || null;
+    if (token.selfClosing) {
+      errors.push(
+        contractName
+          ? `section "${contractName}" must have a closing </section> tag`
+          : 'a <section> element must have a closing </section> tag'
+      );
+      continue;
+    }
+    if (contractName && sectionStack.some((entry) => entry.contractName)) {
+      errors.push(`contract section "${contractName}" must not be nested inside another contract section`);
+    }
+    sectionStack.push({ contractName });
+  }
+  for (const entry of sectionStack) {
+    errors.push(
+      entry.contractName
+        ? `section "${entry.contractName}" is missing its closing </section> tag`
+        : 'a <section> element is missing its closing </section> tag'
+    );
+  }
 
   const counts = new Map();
   for (const name of found) counts.set(name, (counts.get(name) || 0) + 1);
@@ -241,16 +427,18 @@ function validateChapterSections(html) {
  * @returns {string[]}
  */
 function extractInlineSourceIds(html) {
+  if (typeof html !== 'string') return [];
   const ids = [];
   const seen = new Set();
-  const withoutComments = stripHtmlComments(html);
-  let match = DATA_SOURCE_ATTR_RE.exec(withoutComments);
-  while (match !== null) {
-    if (!seen.has(match[1])) {
-      seen.add(match[1]);
-      ids.push(match[1]);
+  const { tokens } = scanHtmlTags(html);
+  for (const token of tokens) {
+    if (!token.closing && token.attributes.has('data-source')) {
+      const id = token.attributes.get('data-source');
+      if (!seen.has(id)) {
+        seen.add(id);
+        ids.push(id);
+      }
     }
-    match = DATA_SOURCE_ATTR_RE.exec(withoutComments);
   }
   return ids;
 }
@@ -283,6 +471,10 @@ function validateProvenanceReferences(metadata, html, registeredSourceIds) {
   }
 
   for (const src of inline) {
+    if (!SOURCE_ID_PATTERN.test(src)) {
+      errors.push(`chapter.html data-source ${JSON.stringify(src)} must be a "src-..." id`);
+      continue;
+    }
     if (!registeredSourceIds.has(src)) {
       errors.push(
         `provenance reference "${src}" (chapter.html data-source) does not resolve to any record in the sources registry`
@@ -415,6 +607,7 @@ module.exports = {
   LIFECYCLE_STATUSES,
   isNonEmptyString,
   stripHtmlComments,
+  scanHtmlTags,
   validateChapterMetadata,
   extractSections,
   validateChapterSections,

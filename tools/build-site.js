@@ -164,8 +164,7 @@ function renderBoardFigure(chess, idAttr) {
 
   const textEquivalentId = `${idAttr}-text-equivalent`;
 
-  return `
-      <figure class="board-figure">
+  return `<figure class="board-figure">
         <table class="chessboard" aria-describedby="${textEquivalentId}">
           <caption class="sr-only">Chess position, ${chess.turn() === 'w' ? 'White' : 'Black'} to move</caption>
           <thead>${headRow}</thead>

@@ -212,6 +212,12 @@ test('validateChapterSections: accepts every required section, present once, in 
   assert.equal(result.ok, true, result.errors.join('; '));
 });
 
+test('validateChapterSections: accepts single-quoted data-section attributes as valid HTML', () => {
+  const html = SECTION_ORDER.map((name) => `<section data-section='${name}'>x</section>`).join('\n');
+  const result = validateChapterSections(html);
+  assert.equal(result.ok, true, result.errors.join('; '));
+});
+
 test('validateChapterSections: rejects empty/missing html', () => {
   assert.equal(validateChapterSections('').ok, false);
   assert.equal(validateChapterSections(undefined).ok, false);
@@ -247,6 +253,23 @@ test('validateChapterSections: rejects the hold appearing after a later section 
   assert.ok(result.errors.some((e) => e.includes('expected "hold" at position 4')));
 });
 
+test('validateChapterSections: rejects contract sections without closing tags (regression)', () => {
+  const html = SECTION_ORDER.map((name) => `<section data-section="${name}">`).join('\n');
+  const result = validateChapterSections(html);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes('missing its closing </section> tag')));
+});
+
+test('validateChapterSections: ignores tag-shaped text inside script and template content (regression)', () => {
+  const tagText = SECTION_ORDER.map((name) => `<section data-section="${name}">x</section>`).join('');
+  const scriptResult = validateChapterSections(`<script>const fake = \`${tagText}\`;</script>`);
+  const templateResult = validateChapterSections(`<template>${tagText}</template>`);
+  assert.equal(scriptResult.ok, false);
+  assert.equal(templateResult.ok, false);
+  assert.ok(scriptResult.errors.some((e) => e.includes('missing required section')));
+  assert.ok(templateResult.errors.some((e) => e.includes('missing required section')));
+});
+
 // ---------------------------------------------------------------------------
 // Provenance-reference resolution.
 // ---------------------------------------------------------------------------
@@ -254,6 +277,11 @@ test('validateChapterSections: rejects the hold appearing after a later section 
 test('extractInlineSourceIds: reads distinct data-source ids in first-seen order', () => {
   const html = '<p data-source="src-a">x</p><p data-source="src-b">y</p><p data-source="src-a">z</p>';
   assert.deepEqual(extractInlineSourceIds(html), ['src-a', 'src-b']);
+});
+
+test('extractInlineSourceIds: reads single-quoted and unquoted HTML attributes', () => {
+  const html = "<p data-source='src-single'>x</p><p data-source=src-unquoted>y</p>";
+  assert.deepEqual(extractInlineSourceIds(html), ['src-single', 'src-unquoted']);
 });
 
 test('validateProvenanceReferences: accepts a registered, consistent reference', () => {
@@ -282,6 +310,15 @@ test('validateProvenanceReferences: rejects an inline citation missing from meta
   const errors = validateProvenanceReferences(metadata, html, new Set(['src-known']));
   assert.ok(errors.some((e) => e.includes('is not listed in metadata.json')));
 });
+
+for (const malformed of ['src-BAD', 'src_bad', '']) {
+  test(`validateProvenanceReferences: rejects malformed inline data-source ${JSON.stringify(malformed)}`, () => {
+    const metadata = { provenance: [] };
+    const html = `<p data-source="${malformed}">x</p>`;
+    const errors = validateProvenanceReferences(metadata, html, new Set());
+    assert.ok(errors.some((e) => e.includes('must be a "src-..." id')), errors.join('; '));
+  });
+}
 
 // ---------------------------------------------------------------------------
 // loadSourcesRegistry

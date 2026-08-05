@@ -133,6 +133,7 @@ test('renderAll: generated pages share the stylesheet/script and use only relati
     assert.match(html, /<html lang="en">/, `${name}: missing language metadata`);
     assert.doesNotMatch(html, /(?:src|href)="https?:\/\//i, `${name}: must not reference an external URL`);
     assert.doesNotMatch(html, /(?:src|href)="\/\//i, `${name}: must not reference a protocol-relative URL`);
+    assert.doesNotMatch(html, /[ \t]+$/m, `${name}: generated HTML must not contain trailing whitespace`);
   }
 });
 
@@ -153,11 +154,13 @@ test('renderAll (default, real content root): every generated file name is accou
   assert.deepEqual(onDisk.sort(), Array.from(files.keys()).sort());
 });
 
-test('site/chapters/index.html and status.html exist and are reachable from the shared nav', () => {
+test('site/chapters/index.html is in shared nav and links bidirectionally with status.html', () => {
   const contents = readSiteFile('chapters', 'index.html');
   const status = readSiteFile('chapters', 'status.html');
   assert.match(contents, /<h1>Chapters<\/h1>/);
   assert.match(status, /<h1>Chapter status<\/h1>/);
+  assert.match(contents, /href="status\.html"/, 'chapter contents must link to the generated status surface');
+  assert.match(status, /href="index\.html"/, 'chapter status must link back to generated contents');
 
   for (const page of ['index.html', 'about.html']) {
     assert.match(readSiteFile(page), /href="chapters\/index\.html"/, `${page}: missing nav link to Chapters`);

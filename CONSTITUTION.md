@@ -91,6 +91,12 @@ hand-maintaining it elsewhere.
 fails the checker — a typo cannot silently create a new, unchecked section
 name.
 
+The checker tokenizes live HTML tags rather than searching raw text. It
+ignores tag-shaped examples inside comments, scripts, styles, and template
+content; accepts normal HTML quoting forms; and requires every contract
+`section` to have a matching closing tag. This prevents documentation or
+script text from masquerading as chapter structure.
+
 | # | `data-section` value | METAPLAN.md chapter-contract element |
 |---|---|---|
 | 1 | `advice` | 1. The advice |
@@ -130,6 +136,11 @@ actually cited in the body, so that a "what does this chapter cite"
 surface can be generated from metadata alone (FR-4), never
 hand-reconciled against the prose.
 
+All live `data-source` attributes are inspected regardless of whether their
+HTML value is single-quoted, double-quoted, or unquoted. A value that does not
+match the `src-...` id grammar fails explicitly; malformed citation syntax
+cannot disappear from the provenance check.
+
 This is the "broken provenance reference" gate
 `EPIC-01-FOUNDATIONS.md`'s "Editorial and provenance gates" requires. It
 enforces only that every id a chapter actually cites is registered; it does
@@ -157,6 +168,9 @@ and advice line, sourced entirely from metadata.
 ### 6.2 `site/chapters/status.html` — lifecycle status
 
 Every chapter grouped by its `status` field.
+
+The generated contents and status views link to each other so neither shared
+surface is orphaned from navigation.
 
 No chapter directory ever requires editing a shared file to appear in
 either page (NFR-6): adding `content/chapters/<id>/metadata.json` and

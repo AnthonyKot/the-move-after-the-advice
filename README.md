@@ -133,18 +133,76 @@ POLICIES.md §7's Observed/Research-backed/Inferred/Hypothesis scheme.
 
 ## Verification
 
-The Foundations Epic will establish one canonical command:
+Foundations' one canonical, deterministic verification command is:
 
 ```bash
 npm test
 ```
 
-`npm test` currently runs the chess-rules validator's unit tests, the
-chess-legality CLI's tests, the site generator's tests (including a drift
-guard against `site/positions/`), the chapter-structure checker's and
-chapter-surface generator's tests (including a drift guard against
-`site/chapters/`), and the corpus sampling/analysis workflow's tests
-(including a drift guard against
-`analysis/corpus-analysis-results.json`). The remaining Foundations gates
-(claim-label syntax, HTML/link validity) and the single `./verify.sh` entry
-point are established by later Tasks in this Epic.
+which delegates to `./verify.sh` (FR-9). From a clean clone:
+
+```bash
+git clone <this repository> && cd the-move-after-the-advice   # or: cd into an existing worktree
+npm install   # installs the single pinned dependency, chess.js (DECISIONS.md)
+npm test      # runs ./verify.sh
+```
+
+Nothing in `npm test` / `verify.sh` performs a network or API call
+(NFR-3) — `npm install` is the only step that needs connectivity, and only
+to fetch the one pinned dependency. `verify.sh` can also be run directly
+(`./verify.sh`) once dependencies are installed.
+
+`verify.sh` sequentially runs the seven gates required by FR-9 and
+EPIC-01-FOUNDATIONS.md's "Canonical verification" scope, each a standalone
+script under `checks/` that can also be run and pointed at other
+directories on its own (see each script's own `--root`/`--sources`
+flags):
+
+1. **Structural checker** (`checks/chapter-structure.js`) — the book
+   constitution's chapter contract; see "Book constitution and the
+   chapter-structure checker" above.
+2. **HTML / link validity** (`checks/html-links.js`) — every `site/**/*.html`
+   file has a valid doctype, balanced tags, no duplicate ids, every
+   internal `href`/`src` resolves to a real file, every `#fragment`
+   resolves to a real `id`, and no asset tag (`<script>`/`<link
+   rel=stylesheet>`/`<img>`) loads from an absolute/external URL (the
+   no-CDN-dependency rule, NFR-1).
+3. **Metadata checks** (`checks/metadata.js`) — every page has a non-empty
+   `<html lang>`, a `utf-8` charset, a `width=device-width` viewport, one
+   non-empty `<title>`, and one non-empty `<h1>`.
+4. **FEN / PGN / legal-move checks** (`checks/chess-legality.js`) — see
+   `data/fixtures/chess/README.md`.
+5. **Provenance reference checks** (`checks/provenance.js`) — every record
+   in `content/sources/sources.json` is itself a well-formed source
+   (POLICIES.md §8/§9), and every chapter's provenance reference resolves
+   to one (re-running `checks/chapter-structure.js`'s resolution under this
+   gate's own name).
+6. **Accessibility semantics checks** (`checks/accessibility.js`) — every
+   `<nav>` has an accessible name, every form control has an associated
+   label, every `<img>` has an `alt`, heading levels never skip, and no
+   focusable element is hidden inside an `aria-hidden="true"` region.
+7. **No-unqualified-rating-improvement-promise scan**
+   (`checks/rating-promise.js`, FR-10) — scans every page's visible text
+   for a small set of concretely bad phrasings (a numeric point/Elo gain
+   tied to a gain verb, a specific numeric rating target, a "guarantee"
+   tied to rating, an unqualified "your rating will …"), across `site/`
+   and `content/chapters/`.
+
+After that fixed sequence, `verify.sh` also runs the corpus analysis gate
+(`checks/corpus-analysis.js`, FR-8; see "Corpus analysis" above), the full
+`node --test` unit-test suite — which is where every negative-control
+fixture from every Task in this Epic is actually exercised as a CLI-level
+exit-code assertion (invalid FEN/PGN/move, broken chapter section order, a
+broken provenance reference, and this Task's own new negative controls
+under `data/fixtures/{html,metadata,accessibility,rating-promise,
+sources}/bad/*`) — and the generated-surface drift guards (`site/positions/`,
+`site/chapters/`, `analysis/corpus-analysis-results.json`), all read-only.
+It finishes by comparing a `git status --porcelain` snapshot taken before
+and after the whole run, and fails if verification itself changed anything
+— the mechanical form of "verification leaves the Git worktree clean".
+
+`npm run unit` (`node --test` alone, no `verify.sh` wrapper) is a faster
+inner loop while developing a single checker; it does not run the
+`checks/*.js` CLIs' default (real-tree) invocations that `verify.sh`
+itself adds on top of the unit-test suite, so a clean `npm test` run is
+still required before treating a change as verified.

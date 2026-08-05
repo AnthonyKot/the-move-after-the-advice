@@ -23,6 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { stripHtmlComments, scanHtmlTags } = require('./html-parser');
 
 // ---------------------------------------------------------------------------
 // The fixed contract (CONSTITUTION.md §3, §4)
@@ -50,176 +51,12 @@ function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim() !== '';
 }
 
-/**
- * Strip HTML comments before scanning for data-section/data-source
- * markers, so a documentation comment that happens to mention
- * `data-section="..."` or `data-source="..."` (as CONSTITUTION.md-style
- * chapter fixtures do, to explain what is deliberately absent) can never be
- * mistaken for a live tag in either direction — neither hiding a real
- * duplicate/misordering nor manufacturing a phantom section or citation.
- *
- * @param {string} html
- * @returns {string}
- */
-function stripHtmlComments(html) {
-  return html.replace(/<!--[\s\S]*?-->/g, '');
-}
-
-/**
- * Read actual HTML start/end tags without treating tag-shaped text inside
- * comments, script/style raw text, or template content as live chapter
- * structure. This is deliberately a narrow tokenizer rather than a general
- * HTML validator: Task #6 owns whole-document HTML validity, while this
- * scanner gives the constitution checker trustworthy tag and attribute
- * boundaries without a network/runtime dependency.
- *
- * Attribute names and tag names are case-insensitive per HTML, and quoted
- * (single or double) and unquoted attribute values are supported. Scanner
- * errors are surfaced by validateChapterSections rather than silently
- * accepting malformed contract markup.
- *
- * @param {string} html
- * @returns {{tokens: Array<{name: string, closing: boolean, selfClosing: boolean, attributes: Map<string,string>}>, errors: string[]}}
- */
-function scanHtmlTags(html) {
-  const tokens = [];
-  const errors = [];
-  const lower = html.toLowerCase();
-  let templateDepth = 0;
-  let cursor = 0;
-
-  function findTagEnd(start) {
-    let quote = null;
-    for (let index = start + 1; index < html.length; index += 1) {
-      const char = html[index];
-      if (quote !== null) {
-        if (char === quote) quote = null;
-      } else if (char === '"' || char === "'") {
-        quote = char;
-      } else if (char === '>') {
-        return index;
-      }
-    }
-    return -1;
-  }
-
-  function parseAttributes(source, tagName) {
-    const attributes = new Map();
-    let index = 0;
-    while (index < source.length) {
-      while (/\s/.test(source[index] || '')) index += 1;
-      if (index >= source.length || source[index] === '/') break;
-
-      const nameStart = index;
-      while (index < source.length && !/[\s=/>]/.test(source[index])) index += 1;
-      if (index === nameStart) {
-        index += 1;
-        continue;
-      }
-      const name = source.slice(nameStart, index).toLowerCase();
-      while (/\s/.test(source[index] || '')) index += 1;
-
-      let value = '';
-      if (source[index] === '=') {
-        index += 1;
-        while (/\s/.test(source[index] || '')) index += 1;
-        const quote = source[index];
-        if (quote === '"' || quote === "'") {
-          index += 1;
-          const valueStart = index;
-          while (index < source.length && source[index] !== quote) index += 1;
-          if (index >= source.length) {
-            errors.push(`<${tagName}> has an unterminated quoted value for attribute "${name}"`);
-            value = source.slice(valueStart);
-          } else {
-            value = source.slice(valueStart, index);
-            index += 1;
-          }
-        } else {
-          const valueStart = index;
-          while (index < source.length && !/[\s>]/.test(source[index])) index += 1;
-          value = source.slice(valueStart, index).replace(/\/$/, '');
-        }
-      }
-
-      if (attributes.has(name)) {
-        errors.push(`<${tagName}> repeats attribute "${name}"`);
-      } else {
-        attributes.set(name, value);
-      }
-    }
-    return attributes;
-  }
-
-  function skipRawElement(name, from) {
-    const closeStart = lower.indexOf(`</${name}`, from);
-    if (closeStart === -1) {
-      errors.push(`<${name}> is missing its closing </${name}> tag`);
-      return html.length;
-    }
-    const closeEnd = findTagEnd(closeStart);
-    if (closeEnd === -1) {
-      errors.push(`unterminated closing </${name}> tag`);
-      return html.length;
-    }
-    return closeEnd + 1;
-  }
-
-  while (cursor < html.length) {
-    const start = html.indexOf('<', cursor);
-    if (start === -1) break;
-
-    if (html.startsWith('<!--', start)) {
-      const commentEnd = html.indexOf('-->', start + 4);
-      if (commentEnd === -1) {
-        errors.push('unterminated HTML comment');
-        break;
-      }
-      cursor = commentEnd + 3;
-      continue;
-    }
-
-    const end = findTagEnd(start);
-    if (end === -1) {
-      errors.push(`unterminated HTML tag at character ${start}`);
-      break;
-    }
-
-    let source = html.slice(start + 1, end).trim();
-    cursor = end + 1;
-    if (source === '' || source[0] === '!' || source[0] === '?') continue;
-
-    const closing = source[0] === '/';
-    if (closing) source = source.slice(1).trimStart();
-    const nameMatch = source.match(/^([A-Za-z][A-Za-z0-9:-]*)/);
-    if (!nameMatch) continue;
-
-    const name = nameMatch[1].toLowerCase();
-    const remainder = source.slice(nameMatch[0].length);
-    const selfClosing = !closing && /\/\s*$/.test(remainder);
-    const attributes = closing ? new Map() : parseAttributes(remainder, name);
-    const token = { name, closing, selfClosing, attributes };
-
-    if (name === 'template') {
-      if (closing) {
-        if (templateDepth > 0) templateDepth -= 1;
-      } else if (!selfClosing) {
-        templateDepth += 1;
-      }
-      continue;
-    }
-
-    if (!closing && !selfClosing && (name === 'script' || name === 'style')) {
-      cursor = skipRawElement(name, cursor);
-      continue;
-    }
-
-    if (templateDepth === 0) tokens.push(token);
-  }
-
-  if (templateDepth > 0) errors.push('<template> is missing its closing </template> tag');
-  return { tokens, errors };
-}
+// stripHtmlComments/scanHtmlTags now live in tools/html-parser.js (Task #6),
+// which also implements whole-document HTML validity
+// (checks/html-links.js, checks/metadata.js, checks/accessibility.js) using
+// the exact same tokenizer, so a documentation comment mentioning
+// `data-section="..."`/`data-source="..."` still can never be mistaken for
+// live chapter structure by either checker.
 
 // ---------------------------------------------------------------------------
 // metadata.json validation

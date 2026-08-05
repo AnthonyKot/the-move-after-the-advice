@@ -52,9 +52,11 @@ library, or diagnosis.
 After saving the PRD, use **Propose Epics** with:
 
 ```text
-Propose the delivery roadmap described by METAPLAN.md. Foundations and the pilot
-must be separate mandatory Epics. Preserve later Parts as outcome-oriented
-roadmap Epics rather than technical layers.
+Propose the delivery roadmap described by METAPLAN.md. Foundations must be the
+first and only currently committed Epic. Represent the pilot as a separate,
+planned gated Epic that may be commissioned only after Foundations acceptance.
+Preserve later Parts as non-binding, outcome-oriented roadmap Epics rather than
+technical layers.
 
 Nothing after Foundations may start until its acceptance criteria pass. Nothing
 after the pilot may start until the pilot passes deterministic verification and

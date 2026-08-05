@@ -1,0 +1,9 @@
+[
+  {
+    "id": "src-fixture-derived-no-transformation",
+    "kind": "derived",
+    "title": "A derived record with no transformation field",
+    "licence": "owner-supplied",
+    "retrieved_date": "2026-08-05"
+  }
+]

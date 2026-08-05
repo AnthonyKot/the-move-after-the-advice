@@ -1,0 +1,9 @@
+[
+  {
+    "id": "src-fixture-missing-licence-url",
+    "kind": "constructed",
+    "title": "A named public licence with no licence_url",
+    "licence": "CC BY 4.0",
+    "retrieved_date": "2026-08-05"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "Not A Valid Id",
+    "kind": "constructed",
+    "title": "Fixture with an invalid id",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05"
+  }
+]

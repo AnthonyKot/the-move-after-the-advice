@@ -1,0 +1,43 @@
+[
+  {
+    "id": "src-seed-172020746012",
+    "kind": "game",
+    "title": "Owner-supplied seed game 172020746012",
+    "licence": "owner-supplied",
+    "retrieved_date": "2026-08-05",
+    "anonymised": true,
+    "notes": "Fixture only, mirrors research/README.md's real record shape."
+  },
+  {
+    "id": "src-durge2025-dataset",
+    "kind": "dataset",
+    "title": "The Art of Thinking in 64 Squares: Chess Dataset",
+    "authors": "Durge, Shreyas; Pawar, Niranjan; Karale, Harshad; Bhosale, Jagjit; Kadam, Rutuja",
+    "version": "Version 1",
+    "url": "https://data.mendeley.com/datasets/m2wxzmhv6s/1",
+    "doi": "10.17632/m2wxzmhv6s.1",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved_date": "2026-08-05",
+    "sha256": "5ba5594427dc01ecb3a70d96698b24d0b8bd9540abd9a60dfdf813db0d503ab1",
+    "anonymised": false,
+    "notes": "Fixture only."
+  },
+  {
+    "id": "src-derived-material-count",
+    "kind": "derived",
+    "title": "One-move material-loss count derived from src-seed-172020746012",
+    "licence": "owner-supplied",
+    "retrieved_date": "2026-08-05",
+    "transformation": "Counted one-move material swings from the parsed PGN.",
+    "notes": "Fixture only."
+  },
+  {
+    "id": "src-constructed-standard-opening",
+    "kind": "constructed",
+    "title": "Constructed standard-opening demonstration position",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05",
+    "notes": "Fixture only."
+  }
+]

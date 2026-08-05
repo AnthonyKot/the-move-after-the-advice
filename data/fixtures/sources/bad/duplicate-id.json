@@ -1,0 +1,16 @@
+[
+  {
+    "id": "src-fixture-duplicate",
+    "kind": "constructed",
+    "title": "First record with this id",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05"
+  },
+  {
+    "id": "src-fixture-duplicate",
+    "kind": "constructed",
+    "title": "Second record re-using the same id",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05"
+  }
+]

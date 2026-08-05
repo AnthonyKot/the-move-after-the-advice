@@ -1,0 +1,13 @@
+[
+  {
+    "id": "src-fixture-dataset-missing-attribution",
+    "kind": "dataset",
+    "title": "A third-party dataset missing version/sha256",
+    "authors": "Someone, S.",
+    "doi": "10.17632/example.1",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved_date": "2026-08-05",
+    "anonymised": false
+  }
+]

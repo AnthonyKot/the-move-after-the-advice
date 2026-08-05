@@ -17,7 +17,13 @@ The repository is at the Foundations stage. No chapter has been commissioned.
 - [KUJIRA-BOOTSTRAP.md](KUJIRA-BOOTSTRAP.md) contains the exact planning and
   decomposition prompts for Kujira.
 - [DECISIONS.md](DECISIONS.md) fixes the accepted learner, corpus, and
-  implementation choices.
+  implementation choices, their rationale, and known limitations.
+- [POLICIES.md](POLICIES.md) fixes source, licence, privacy, anonymisation,
+  sampling, exclusion, and retention rules, plus the mechanically checkable
+  Observed/Research-backed/Inferred/Hypothesis claim-labelling scheme.
+- [ROADMAP.md](ROADMAP.md) records the gated pilot chapter and the
+  provisional 21-chapter spine as non-binding references, separate from
+  Foundations' committed scope.
 - [research/](research/) records source inspection and the owner-supplied seed
   PGN.
 

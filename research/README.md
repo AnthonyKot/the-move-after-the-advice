@@ -4,6 +4,11 @@ This directory holds pre-implementation evidence for Epic 01. It records what
 was actually retrieved and what remains a hypothesis; it is not the final
 corpus schema.
 
+See [`../POLICIES.md`](../POLICIES.md) for the source, licence, privacy,
+sampling, exclusion, retention, and attribution rules that govern everything
+recorded here, and [`../DECISIONS.md`](../DECISIONS.md) for the accepted
+corpus mixture these notes support.
+
 ## Owner-supplied seed
 
 - Public page: <https://www.chess.com/game/live/172020746012>

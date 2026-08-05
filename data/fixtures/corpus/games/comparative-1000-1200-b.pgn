@@ -1,0 +1,15 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-de31"]
+[Black "Player-5a90"]
+[Result "0-1"]
+[WhiteElo "1010"]
+[BlackElo "1190"]
+[TimeControl "600"]
+[Termination "Black won - White's time expired"]
+[Source "src-fixture-corpus-comparative-1000-1200-b"]
+[ExampleType "constructed"]
+
+1. e4 { [%clk 0:09:58] } e5 { [%clk 0:09:55] } 2. Nf3 { [%clk 0:08:40] } Nc6 { [%clk 0:09:50] } 3. Bb5 { [%clk 0:06:10] } a6 { [%clk 0:09:44] } 4. Ba4 { [%clk 0:03:05] } Nf6 { [%clk 0:09:39] } 5. O-O { [%clk 0:00:42] } Be7 { [%clk 0:09:33] } 0-1

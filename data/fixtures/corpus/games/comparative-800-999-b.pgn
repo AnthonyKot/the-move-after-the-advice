@@ -1,0 +1,15 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-88bd"]
+[Black "Player-33ef"]
+[Result "1/2-1/2"]
+[WhiteElo "930"]
+[BlackElo "895"]
+[TimeControl "600"]
+[Termination "Game drawn by agreement"]
+[Source "src-fixture-corpus-comparative-800-999-b"]
+[ExampleType "constructed"]
+
+1. Nf3 Nf6 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. b3 b6 6. Bb2 Bb7 1/2-1/2

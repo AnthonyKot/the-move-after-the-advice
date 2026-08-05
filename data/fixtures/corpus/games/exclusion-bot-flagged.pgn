@@ -1,0 +1,16 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-ee05"]
+[Black "Player-ff06"]
+[Result "1/2-1/2"]
+[WhiteElo "700"]
+[BlackElo "650"]
+[TimeControl "600"]
+[Termination "Game drawn by agreement"]
+[Source "src-fixture-corpus-exclusion-bot-flagged"]
+[ExampleType "constructed"]
+[BotFlagged "true"]
+
+1. d4 d5 2. c4 c6 1/2-1/2

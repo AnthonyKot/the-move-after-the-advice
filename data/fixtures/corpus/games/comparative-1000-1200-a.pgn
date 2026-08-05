@@ -1,0 +1,15 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-c412"]
+[Black "Player-71aa"]
+[Result "1/2-1/2"]
+[WhiteElo "1050"]
+[BlackElo "1120"]
+[TimeControl "600"]
+[Termination "Game drawn by agreement"]
+[Source "src-fixture-corpus-comparative-1000-1200-a"]
+[ExampleType "constructed"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. b4 Bb6 7. O-O O-O 8. Nbd2 a6 9. a4 Ba7 10. Re1 Re8 1/2-1/2

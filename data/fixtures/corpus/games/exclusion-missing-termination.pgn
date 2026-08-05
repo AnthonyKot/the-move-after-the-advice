@@ -1,0 +1,14 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-5e6f"]
+[Black "Player-7a8b"]
+[Result "1-0"]
+[WhiteElo "610"]
+[BlackElo "590"]
+[TimeControl "600"]
+[Source "src-fixture-corpus-exclusion-missing-termination"]
+[ExampleType "constructed"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. Ng5 hxg5 1-0

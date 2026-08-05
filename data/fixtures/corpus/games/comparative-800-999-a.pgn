@@ -1,0 +1,15 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-0aa7"]
+[Black "Player-55c1"]
+[Result "0-1"]
+[WhiteElo "830"]
+[BlackElo "810"]
+[TimeControl "600"]
+[Termination "Black won by checkmate"]
+[Source "src-fixture-corpus-comparative-800-999-a"]
+[ExampleType "constructed"]
+
+1. f3 e5 2. g4 Qh4# 0-1

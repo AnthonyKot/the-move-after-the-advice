@@ -1,0 +1,15 @@
+[Event "Casual Game"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-aa01"]
+[Black "Player-bb02"]
+[Result "1/2-1/2"]
+[WhiteElo "500"]
+[BlackElo "600"]
+[TimeControl "600"]
+[Termination "Game drawn by agreement"]
+[Source "src-fixture-corpus-exclusion-wrong-event"]
+[ExampleType "constructed"]
+
+1. d4 d5 2. c4 c6 1/2-1/2

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "comparative-400-599-a",
+    "source": "src-fixture-corpus-comparative-400-599-a",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-400-599-a.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "400-599"
+  },
+  {
+    "id": "comparative-400-599-b",
+    "source": "src-fixture-corpus-comparative-400-599-b",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-400-599-b.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "400-599"
+  },
+  {
+    "id": "comparative-600-799-a",
+    "source": "src-fixture-corpus-comparative-600-799-a",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-600-799-a.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "600-799"
+  },
+  {
+    "id": "comparative-600-799-b",
+    "source": "src-fixture-corpus-comparative-600-799-b",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-600-799-b.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "600-799"
+  },
+  {
+    "id": "comparative-800-999-a",
+    "source": "src-fixture-corpus-comparative-800-999-a",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-800-999-a.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "800-999"
+  },
+  {
+    "id": "comparative-800-999-b",
+    "source": "src-fixture-corpus-comparative-800-999-b",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-800-999-b.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "800-999"
+  },
+  {
+    "id": "comparative-1000-1200-a",
+    "source": "src-fixture-corpus-comparative-1000-1200-a",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-1000-1200-a.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "1000-1200"
+  },
+  {
+    "id": "comparative-1000-1200-b",
+    "source": "src-fixture-corpus-comparative-1000-1200-b",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/comparative-1000-1200-b.pgn",
+    "expectedOutcome": "included",
+    "expectedRatingBand": "1000-1200"
+  },
+  {
+    "id": "exclusion-wrong-event",
+    "source": "src-fixture-corpus-exclusion-wrong-event",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-wrong-event.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "Event is"
+  },
+  {
+    "id": "exclusion-rating-out-of-band",
+    "source": "src-fixture-corpus-exclusion-rating-out-of-band",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-rating-out-of-band.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "not an integer in [400, 1200]"
+  },
+  {
+    "id": "exclusion-wrong-time-control-seed",
+    "source": "src-seed-172020746012",
+    "exampleType": "game",
+    "pgnFile": "research/seed-game-172020746012.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "TimeControl is",
+    "notes": "The real owner-supplied seed game (DECISIONS.md 'Personal seed game'): 5+0 blitz, not 10+0. Included here to prove the sampling gate mechanically excludes it rather than silently folding it into a 10+0 statistic (DECISIONS.md, POLICIES.md §5)."
+  },
+  {
+    "id": "exclusion-bot-flagged",
+    "source": "src-fixture-corpus-exclusion-bot-flagged",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-bot-flagged.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "bot-flagged"
+  },
+  {
+    "id": "exclusion-illegal-pgn",
+    "source": "src-fixture-corpus-exclusion-illegal-pgn",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-illegal-pgn.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "does not parse/replay legally"
+  },
+  {
+    "id": "exclusion-missing-termination",
+    "source": "src-fixture-corpus-exclusion-missing-termination",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-missing-termination.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "Termination header is missing"
+  },
+  {
+    "id": "exclusion-duplicate-contributor-cap",
+    "source": "src-fixture-corpus-exclusion-duplicate-contributor-cap",
+    "exampleType": "constructed",
+    "pgnFile": "data/fixtures/corpus/games/exclusion-duplicate-contributor-cap.pgn",
+    "expectedOutcome": "excluded",
+    "expectedExclusionReasonContains": "duplicate contributor beyond 2-game cap",
+    "notes": "Reuses White \"Player-9c2b\" from comparative-400-599-a (Black) and comparative-400-599-b (White), which already give that opaque key 2 included games; this third appearance must be excluded (POLICIES.md §4: no username contributes more than two selected games)."
+  }
+]

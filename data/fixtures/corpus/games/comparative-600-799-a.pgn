@@ -1,0 +1,15 @@
+[Event "Live Chess"]
+[Site "constructed"]
+[Date "2026.08.06"]
+[Round "-"]
+[White "Player-1d44"]
+[Black "Player-2b77"]
+[Result "0-1"]
+[WhiteElo "610"]
+[BlackElo "780"]
+[TimeControl "600"]
+[Termination "White resigned"]
+[Source "src-fixture-corpus-comparative-600-799-a"]
+[ExampleType "constructed"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. Ng5 hxg5 0-1

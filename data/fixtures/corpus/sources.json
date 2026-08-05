@@ -1,0 +1,152 @@
+[
+  {
+    "id": "src-seed-172020746012",
+    "kind": "game",
+    "title": "Owner-supplied Chess.com game 172020746012 (m_kittty vs. WashableCashew, 5+0 blitz)",
+    "url": "https://www.chess.com/game/live/172020746012",
+    "licence": "owner-supplied",
+    "retrieved_date": "2026-08-05",
+    "anonymised": false,
+    "notes": "Real game, retrieved logged out per research/README.md. Retains real public usernames under the narrow documented exception in DECISIONS.md/POLICIES.md §3. TimeControl is 300 (5+0 blitz), so the corpus sampling gate must exclude it from the primary 10+0 sample — see data/fixtures/corpus/manifest.json's exclusion-wrong-time-control-seed entry, which exercises exactly that."
+  },
+  {
+    "id": "src-durge2025-dataset",
+    "kind": "dataset",
+    "title": "The Art of Thinking in 64 Squares: Chess Dataset",
+    "authors": "Durge, Shreyas; Pawar, Niranjan; Karale, Harshad; Bhosale, Jagjit; Kadam, Rutuja",
+    "url": "https://data.mendeley.com/datasets/m2wxzmhv6s/1",
+    "doi": "10.17632/m2wxzmhv6s.1",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved_date": "2026-08-05",
+    "sha256": "5ba5594427dc01ecb3a70d96698b24d0b8bd9540abd9a60dfdf813db0d503ab1",
+    "anonymised": false,
+    "notes": "Registered per POLICIES.md §9 attribution requirements and DECISIONS.md's 'Comparative corpus' mixture, for when this dataset is actually acquired and sampled from. The 14.7 MB workbook itself is never committed (POLICIES.md §6) and was NOT locally re-acquired within this Task's environment (Task #5) — see analysis/README.md 'Limitations'. No fixture in this directory is claimed to be derived from this dataset; the comparative-corpus fixtures below are constructed stand-ins that exercise the sampling/analysis workflow this Task builds, pending real acquisition in a later Task."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-400-599-a",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: Scholar's-mate-pattern checkmate (400-599 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed per POLICIES.md §4 ('constructed positions/games used to exercise a specific checker property ... must be labelled constructed, never Observed'), to exercise: a captured-standing-piece material event, a played forcing checkmating move, and %clk clock-metadata parsing. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-400-599-b",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: queen captured by recapture (400-599 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise the value-losing-recapture material-event classification (Qxe5+ Nxe5). Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-600-799-a",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: hung knight (600-799 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise the hung-piece material-event classification (4.Ng5?? hxg5). This is the classification manually audited end to end in analysis/AUDIT.md. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-600-799-b",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: quiet developed game, no material events (600-799 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed as a 'clean' contrast fixture: both sides castle, neither hangs material, ends on time. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-800-999-a",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: Fool's-mate pattern (800-999 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise a forcing (checkmating), non-capturing move with zero material events in the whole game. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-800-999-b",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: symmetrical double-fianchetto, full minor-piece development (800-999 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise the fullyDevelopedPly opening-exit marker for both colours without castling. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-1000-1200-a",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: declined free capture (1000-1200 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise 'forcing move available but not played' (6...Bb6 declines 6...Bxb4). Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-comparative-1000-1200-b",
+    "kind": "constructed",
+    "title": "Constructed comparative-corpus fixture: time-pressure timeout (1000-1200 band)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Constructed to exercise %clk clock-metadata parsing alongside a timeout termination. Not an extracted row of src-durge2025-dataset."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-wrong-event",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: wrong Event header",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for DECISIONS.md's 'Event is Live Chess' inclusion criterion. Expected to be excluded — see manifest.json."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-rating-out-of-band",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: rating outside 400-1200",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for the 400-1200 rating-band inclusion criterion. Expected to be excluded — see manifest.json."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-bot-flagged",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: bot-flagged record",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for the 'both players human' inclusion criterion. Expected to be excluded — see manifest.json."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-illegal-pgn",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: illegal move sequence",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for the 'move sequence parses/replays legally' inclusion criterion (reuses tools/chess-rules.js's replayPgnPlies). Expected to be excluded — see manifest.json."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-missing-termination",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: missing Termination header",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for the 'result and termination fields present' inclusion criterion. Expected to be excluded — see manifest.json."
+  },
+  {
+    "id": "src-fixture-corpus-exclusion-duplicate-contributor-cap",
+    "kind": "constructed",
+    "title": "Constructed exclusion-control fixture: third game from a capped contributor",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-06",
+    "anonymised": true,
+    "notes": "Negative control for 'no username contributes more than two selected games'; deliberately reuses the opaque key Player-9c2b a third time. Expected to be excluded — see manifest.json."
+  }
+]

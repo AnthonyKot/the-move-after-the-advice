@@ -94,6 +94,15 @@ anonymised fixtures needed for deterministic offline verification.
   second, unaudited place for chess rules to be wrong. Pinning the exact
   release makes verification reproducible; the version and licence must be
   recorded at the point it is first installed, not silently upgraded later.
+  **Pinned:** `chess.js` **1.4.0** (BSD-2-Clause), installed as an exact
+  (non-range) `dependencies` entry in `package.json` with `package-lock.json`
+  committed for reproducible installs. It is required, wrapped, and exercised
+  by `tools/chess-rules.js` and `checks/chess-legality.js`, with positive and
+  negative-control fixtures under `data/fixtures/chess/`. Installing the
+  package requires network access; the verification gate itself does not —
+  once installed, all FEN/PGN/legal-move checks run offline against the
+  committed fixtures. Upgrading this pin must be a deliberate, recorded
+  change here, not an incidental `npm install`.
 - **Site:** static HTML/CSS/JavaScript with no CDN dependency.
   *Rationale:* directly required by NFR-1 (portability) — no hosting
   provider or domain has been chosen, so the build must be relocatable and
@@ -152,11 +161,15 @@ must be stated rather than implied.
 - **`chess.js` is a single external dependency in the legality-checking
   path.** Foundations trusts its correctness rather than re-verifying it;
   a defect in that library is a defect in every legality gate built on it.
-- **This record does not yet pin an exact `chess.js` version or SHA-256 for
-  the comparative dataset acquisition.** Both are deferred to the Task that
-  first installs/acquires them, per the pinning and retention rules in
-  [POLICIES.md](POLICIES.md); until then, "pinned" describes the policy, not
-  yet a recorded value.
+  It is now pinned at **1.4.0** (see "Implementation policy" above); this
+  limitation is about trusting a third-party library's correctness, not
+  about the pin being undecided.
+- **This record does not yet pin a SHA-256 for the comparative dataset
+  acquisition.** That is deferred to the Task that first acquires the
+  dataset, per the pinning and retention rules in
+  [POLICIES.md](POLICIES.md); until then, "pinned" describes the policy for
+  that dataset, not yet a recorded value. (The `chess.js` pin, by contrast,
+  is recorded above.)
 
 ## Revisit triggers
 

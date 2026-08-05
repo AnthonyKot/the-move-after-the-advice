@@ -1,0 +1,1137 @@
+{
+  "generatedBy": "tools/build-corpus-analysis.js",
+  "engineUsed": false,
+  "methods": [
+    "legal-move-reconstruction (tools/chess-rules.js replayPgnPlies)",
+    "material-accounting",
+    "forcing-move-generation",
+    "clock-metadata-when-present",
+    "human-audit (see analysis/AUDIT.md, not computed by this file)"
+  ],
+  "corpusManifest": "data/fixtures/corpus/manifest.json",
+  "sourcesRegistry": "data/fixtures/corpus/sources.json",
+  "sampling": {
+    "consideredCount": 15,
+    "includedCount": 8,
+    "excludedCount": 7,
+    "countsByBand": {
+      "400-599": 2,
+      "600-799": 2,
+      "800-999": 2,
+      "1000-1200": 2
+    },
+    "excluded": [
+      {
+        "id": "exclusion-bot-flagged",
+        "reasons": [
+          "record is bot-flagged (both players must be human per the available record)"
+        ]
+      },
+      {
+        "id": "exclusion-duplicate-contributor-cap",
+        "reasons": [
+          "duplicate contributor beyond 2-game cap (\"Player-9c2b\")"
+        ]
+      },
+      {
+        "id": "exclusion-illegal-pgn",
+        "reasons": [
+          "move sequence does not parse/replay legally: Expected NAG, brace comment, end of input, game termination marker, move number, rest of line comment, standard algebraic notation, suffix annotation, variation, or whitespace but \"9\" found."
+        ]
+      },
+      {
+        "id": "exclusion-missing-termination",
+        "reasons": [
+          "Termination header is missing or empty"
+        ]
+      },
+      {
+        "id": "exclusion-rating-out-of-band",
+        "reasons": [
+          "WhiteElo \"1350\" is not an integer in [400, 1200]"
+        ]
+      },
+      {
+        "id": "exclusion-wrong-event",
+        "reasons": [
+          "Event is \"Casual Game\", required exactly \"Live Chess\""
+        ]
+      },
+      {
+        "id": "exclusion-wrong-time-control-seed",
+        "reasons": [
+          "TimeControl is \"300\", required exactly \"600\""
+        ]
+      }
+    ]
+  },
+  "primarySampleGames": [
+    {
+      "ratingBand": "1000-1200",
+      "id": "comparative-1000-1200-a",
+      "source": "src-fixture-corpus-comparative-1000-1200-a",
+      "exampleType": "constructed",
+      "whiteElo": 1050,
+      "blackElo": 1120,
+      "timeControl": "600",
+      "result": "1/2-1/2",
+      "termination": "Game drawn by agreement",
+      "ok": true,
+      "plyCount": 20,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 39
+      },
+      "materialEvents": [],
+      "forcingMissed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Bc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "c3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "Nf6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "d3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 10,
+          "color": "black",
+          "san": "d6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4",
+            "Bxf2+"
+          ]
+        },
+        {
+          "ply": 11,
+          "color": "white",
+          "san": "b4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 12,
+          "color": "black",
+          "san": "Bb6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxb4",
+            "Nxe4",
+            "Bxf2+",
+            "Bxb4"
+          ]
+        },
+        {
+          "ply": 13,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 14,
+          "color": "black",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+",
+            "Nxb4",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 15,
+          "color": "white",
+          "san": "Nbd2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 16,
+          "color": "black",
+          "san": "a6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+",
+            "Nxb4",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 17,
+          "color": "white",
+          "san": "a4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa6",
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 18,
+          "color": "black",
+          "san": "Ba7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+",
+            "Nxb4",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 19,
+          "color": "white",
+          "san": "Re1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa6",
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 20,
+          "color": "black",
+          "san": "Re8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+",
+            "Nxb4",
+            "Nxe4"
+          ]
+        }
+      ],
+      "forcingMissedCount": 15,
+      "openingExit": {
+        "white": {
+          "castledPly": 13,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": 14,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "1000-1200",
+      "id": "comparative-1000-1200-b",
+      "source": "src-fixture-corpus-comparative-1000-1200-b",
+      "exampleType": "constructed",
+      "whiteElo": 1010,
+      "blackElo": 1190,
+      "timeControl": "600",
+      "result": "0-1",
+      "termination": "Black won - White's time expired",
+      "ok": true,
+      "plyCount": 10,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 39
+      },
+      "materialEvents": [],
+      "forcingMissed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Bb5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "Ba4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa6",
+            "Bxc6",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc6",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 10,
+          "color": "black",
+          "san": "Be7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
+          ]
+        }
+      ],
+      "forcingMissedCount": 4,
+      "openingExit": {
+        "white": {
+          "castledPly": 9,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": true,
+        "samples": [
+          {
+            "ply": 1,
+            "color": "white",
+            "secondsRemaining": 598
+          },
+          {
+            "ply": 2,
+            "color": "black",
+            "secondsRemaining": 595
+          },
+          {
+            "ply": 3,
+            "color": "white",
+            "secondsRemaining": 520
+          },
+          {
+            "ply": 4,
+            "color": "black",
+            "secondsRemaining": 590
+          },
+          {
+            "ply": 5,
+            "color": "white",
+            "secondsRemaining": 370
+          },
+          {
+            "ply": 6,
+            "color": "black",
+            "secondsRemaining": 584
+          },
+          {
+            "ply": 7,
+            "color": "white",
+            "secondsRemaining": 185
+          },
+          {
+            "ply": 8,
+            "color": "black",
+            "secondsRemaining": 579
+          },
+          {
+            "ply": 9,
+            "color": "white",
+            "secondsRemaining": 42
+          },
+          {
+            "ply": 10,
+            "color": "black",
+            "secondsRemaining": 573
+          }
+        ]
+      }
+    },
+    {
+      "ratingBand": "400-599",
+      "id": "comparative-400-599-a",
+      "source": "src-fixture-corpus-comparative-400-599-a",
+      "exampleType": "constructed",
+      "whiteElo": 480,
+      "blackElo": 460,
+      "timeControl": "600",
+      "result": "1-0",
+      "termination": "White won by checkmate",
+      "ok": true,
+      "plyCount": 7,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 38
+      },
+      "materialEvents": [
+        {
+          "ply": 7,
+          "san": "Qxf7#",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 1,
+          "type": "captured-standing-piece",
+          "square": "f7"
+        }
+      ],
+      "forcingMissed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Qh5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+"
+          ]
+        }
+      ],
+      "forcingMissedCount": 1,
+      "openingExit": {
+        "white": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": true,
+        "samples": [
+          {
+            "ply": 1,
+            "color": "white",
+            "secondsRemaining": 597
+          },
+          {
+            "ply": 2,
+            "color": "black",
+            "secondsRemaining": 594
+          },
+          {
+            "ply": 3,
+            "color": "white",
+            "secondsRemaining": 590
+          },
+          {
+            "ply": 4,
+            "color": "black",
+            "secondsRemaining": 581
+          },
+          {
+            "ply": 5,
+            "color": "white",
+            "secondsRemaining": 584
+          },
+          {
+            "ply": 6,
+            "color": "black",
+            "secondsRemaining": 560
+          },
+          {
+            "ply": 7,
+            "color": "white",
+            "secondsRemaining": 579
+          }
+        ]
+      }
+    },
+    {
+      "ratingBand": "400-599",
+      "id": "comparative-400-599-b",
+      "source": "src-fixture-corpus-comparative-400-599-b",
+      "exampleType": "constructed",
+      "whiteElo": 560,
+      "blackElo": 505,
+      "timeControl": "600",
+      "result": "0-1",
+      "termination": "White resigned",
+      "ok": true,
+      "plyCount": 6,
+      "finalMaterialBalance": {
+        "white": 30,
+        "black": 38
+      },
+      "materialEvents": [
+        {
+          "ply": 5,
+          "san": "Qxe5+",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 1,
+          "type": "captured-standing-piece",
+          "square": "e5"
+        },
+        {
+          "ply": 6,
+          "san": "Nxe5",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 8,
+          "type": "value-losing-recapture",
+          "square": "e5"
+        }
+      ],
+      "forcingMissed": [],
+      "forcingMissedCount": 0,
+      "openingExit": {
+        "white": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "600-799",
+      "id": "comparative-600-799-a",
+      "source": "src-fixture-corpus-comparative-600-799-a",
+      "exampleType": "constructed",
+      "whiteElo": 610,
+      "blackElo": 780,
+      "timeControl": "600",
+      "result": "0-1",
+      "termination": "White resigned",
+      "ok": true,
+      "plyCount": 8,
+      "finalMaterialBalance": {
+        "white": 36,
+        "black": 39
+      },
+      "materialEvents": [
+        {
+          "ply": 8,
+          "san": "hxg5",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 3,
+          "type": "hung-piece",
+          "square": "g5"
+        }
+      ],
+      "forcingMissed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Bc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "Ng5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        }
+      ],
+      "forcingMissedCount": 2,
+      "openingExit": {
+        "white": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "600-799",
+      "id": "comparative-600-799-b",
+      "source": "src-fixture-corpus-comparative-600-799-b",
+      "exampleType": "constructed",
+      "whiteElo": 720,
+      "blackElo": 660,
+      "timeControl": "600",
+      "result": "1-0",
+      "termination": "Black's time expired",
+      "ok": true,
+      "plyCount": 16,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 39
+      },
+      "materialEvents": [],
+      "forcingMissed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Bb5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "Ba4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa6",
+            "Bxc6",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc6",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 10,
+          "color": "black",
+          "san": "Be7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 11,
+          "color": "white",
+          "san": "Re1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc6",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 12,
+          "color": "black",
+          "san": "b5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 13,
+          "color": "white",
+          "san": "Bb3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxb5",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 14,
+          "color": "black",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 15,
+          "color": "white",
+          "san": "c3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 16,
+          "color": "black",
+          "san": "d6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
+          ]
+        }
+      ],
+      "forcingMissedCount": 10,
+      "openingExit": {
+        "white": {
+          "castledPly": 9,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": 14,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "800-999",
+      "id": "comparative-800-999-a",
+      "source": "src-fixture-corpus-comparative-800-999-a",
+      "exampleType": "constructed",
+      "whiteElo": 830,
+      "blackElo": 810,
+      "timeControl": "600",
+      "result": "0-1",
+      "termination": "Black won by checkmate",
+      "ok": true,
+      "plyCount": 4,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 39
+      },
+      "materialEvents": [],
+      "forcingMissed": [],
+      "forcingMissedCount": 0,
+      "openingExit": {
+        "white": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": null
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "800-999",
+      "id": "comparative-800-999-b",
+      "source": "src-fixture-corpus-comparative-800-999-b",
+      "exampleType": "constructed",
+      "whiteElo": 930,
+      "blackElo": 895,
+      "timeControl": "600",
+      "result": "1/2-1/2",
+      "termination": "Game drawn by agreement",
+      "ok": true,
+      "plyCount": 12,
+      "finalMaterialBalance": {
+        "white": 39,
+        "black": 39
+      },
+      "materialEvents": [],
+      "forcingMissed": [],
+      "forcingMissedCount": 0,
+      "openingExit": {
+        "white": {
+          "castledPly": null,
+          "fullyDevelopedPly": 11
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": 12
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    }
+  ],
+  "bandSummary": {
+    "400-599": {
+      "gameCount": 2,
+      "gamesWithAnyMaterialEvent": 2,
+      "materialEventCount": 3,
+      "gamesWithForcingMissed": 1,
+      "forcingMissedCount": 1,
+      "gamesWithClockData": 1,
+      "gamesWithBothSidesCastled": 0
+    },
+    "600-799": {
+      "gameCount": 2,
+      "gamesWithAnyMaterialEvent": 1,
+      "materialEventCount": 1,
+      "gamesWithForcingMissed": 2,
+      "forcingMissedCount": 12,
+      "gamesWithClockData": 0,
+      "gamesWithBothSidesCastled": 1
+    },
+    "800-999": {
+      "gameCount": 2,
+      "gamesWithAnyMaterialEvent": 0,
+      "materialEventCount": 0,
+      "gamesWithForcingMissed": 0,
+      "forcingMissedCount": 0,
+      "gamesWithClockData": 0,
+      "gamesWithBothSidesCastled": 0
+    },
+    "1000-1200": {
+      "gameCount": 2,
+      "gamesWithAnyMaterialEvent": 0,
+      "materialEventCount": 0,
+      "gamesWithForcingMissed": 2,
+      "forcingMissedCount": 19,
+      "gamesWithClockData": 1,
+      "gamesWithBothSidesCastled": 1
+    }
+  },
+  "qualitativeSeedGame": {
+    "id": "exclusion-wrong-time-control-seed",
+    "source": "src-seed-172020746012",
+    "exampleType": "game",
+    "whiteElo": 636,
+    "blackElo": 829,
+    "timeControl": "300",
+    "result": "0-1",
+    "termination": "WashableCashew won by resignation",
+    "ok": true,
+    "plyCount": 38,
+    "finalMaterialBalance": {
+      "white": 19,
+      "black": 28
+    },
+    "materialEvents": [
+      {
+        "ply": 6,
+        "san": "Bxc3",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 3,
+        "type": "captured-standing-piece",
+        "square": "c3"
+      },
+      {
+        "ply": 20,
+        "san": "Bxe4",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 1,
+        "type": "captured-standing-piece",
+        "square": "e4"
+      },
+      {
+        "ply": 21,
+        "san": "Bxf6",
+        "capturedBy": "white",
+        "attributedTo": "black",
+        "valueLost": 3,
+        "type": "captured-standing-piece",
+        "square": "f6"
+      },
+      {
+        "ply": 24,
+        "san": "Bxf3",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 3,
+        "type": "captured-standing-piece",
+        "square": "f3"
+      },
+      {
+        "ply": 28,
+        "san": "Qxh3",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 1,
+        "type": "captured-standing-piece",
+        "square": "h3"
+      },
+      {
+        "ply": 30,
+        "san": "Qxg4",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 1,
+        "type": "captured-standing-piece",
+        "square": "g4"
+      },
+      {
+        "ply": 33,
+        "san": "Rxg7",
+        "capturedBy": "white",
+        "attributedTo": "black",
+        "valueLost": 1,
+        "type": "captured-standing-piece",
+        "square": "g7"
+      },
+      {
+        "ply": 37,
+        "san": "Rxf7",
+        "capturedBy": "white",
+        "attributedTo": "black",
+        "valueLost": 1,
+        "type": "captured-standing-piece",
+        "square": "f7"
+      },
+      {
+        "ply": 38,
+        "san": "Qxf7",
+        "capturedBy": "black",
+        "attributedTo": "white",
+        "valueLost": 4,
+        "type": "value-losing-recapture",
+        "square": "f7"
+      }
+    ],
+    "forcingMissed": [
+      {
+        "ply": 9,
+        "color": "white",
+        "san": "Nf3",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxd7+"
+        ]
+      },
+      {
+        "ply": 11,
+        "color": "white",
+        "san": "Bg5",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 12,
+        "color": "black",
+        "san": "Nf6",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxg5"
+        ]
+      },
+      {
+        "ply": 13,
+        "color": "white",
+        "san": "Bb5",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Bxf6",
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 14,
+        "color": "black",
+        "san": "Bg4",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Nxe4"
+        ]
+      },
+      {
+        "ply": 15,
+        "color": "white",
+        "san": "h3",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Bxc6+",
+          "Bxf6",
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 16,
+        "color": "black",
+        "san": "Bh5",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Nxe4",
+          "Bxh3",
+          "Bxf3"
+        ]
+      },
+      {
+        "ply": 17,
+        "color": "white",
+        "san": "g4",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Bxc6+",
+          "Bxf6",
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 18,
+        "color": "black",
+        "san": "Bg6",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Nxg4",
+          "Nxe4",
+          "Bxg4"
+        ]
+      },
+      {
+        "ply": 19,
+        "color": "white",
+        "san": "Qd2",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Bxc6+",
+          "Bxf6",
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 23,
+        "color": "white",
+        "san": "Be2",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Bxc6+",
+          "Nxe5",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 27,
+        "color": "white",
+        "san": "Rf1",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 29,
+        "color": "white",
+        "san": "O-O-O",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 31,
+        "color": "white",
+        "san": "Rg1",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 32,
+        "color": "black",
+        "san": "Qe6",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxg1",
+          "Qxd1+"
+        ]
+      },
+      {
+        "ply": 35,
+        "color": "white",
+        "san": "Qh6",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Rg8+",
+          "Rxh7",
+          "Rxf7",
+          "Qxd6"
+        ]
+      },
+      {
+        "ply": 36,
+        "color": "black",
+        "san": "O-O-O",
+        "playedWasForcing": false,
+        "forcingAlternatives": [
+          "Qxa3",
+          "Qxb2+",
+          "Qb1+",
+          "Qa1+"
+        ]
+      }
+    ],
+    "forcingMissedCount": 17,
+    "openingExit": {
+      "white": {
+        "castledPly": 29,
+        "fullyDevelopedPly": 13
+      },
+      "black": {
+        "castledPly": 36,
+        "fullyDevelopedPly": 14
+      }
+    },
+    "clock": {
+      "hasClockData": false,
+      "samples": []
+    },
+    "excludedFromPrimarySample": true,
+    "exclusionReasons": [
+      "TimeControl is \"300\", required exactly \"600\""
+    ],
+    "claimType": "observed",
+    "statement": "Retained only as qualitative, boundary-testing evidence about one blitz (5+0) game, per DECISIONS.md \"Personal seed game\" — never folded into the 10+0 primary sample statistics above."
+  },
+  "limitations": [
+    "The comparative corpus here is a small, constructed fixture set (POLICIES.md §4 \"constructed ... to exercise a specific checker property\"), not a sample drawn from src-durge2025-dataset: that third-party workbook was not locally acquired in this environment (see data/fixtures/corpus/sources.json and analysis/README.md). No statistic below should be read as describing the real Chess.com 400-1200/10+0 population.",
+    "Material-event classification is a narrow two-ply lookback over capture squares and values, not a full static-exchange evaluation; it can misjudge multi-move combinations and never claims to explain why a move was played (FR-12).",
+    "Forcing-move counts include every legal capture or check, regardless of whether taking it would actually have been good — \"available\" is not \"recommended\".",
+    "Clock metadata is present only for the two fixtures that carry %clk comments; its absence elsewhere is recorded honestly as \"not available\", not treated as zero.",
+    "Sample size is tiny (8 primary games) and was not drawn by any random process — it validates the workflow, per DECISIONS.md, and is not population-representative."
+  ]
+}

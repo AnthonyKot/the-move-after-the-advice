@@ -1,0 +1,84 @@
+<!--
+  Test fixture for checks/chapter-structure.js and tools/build-chapters.js
+  (Task #4). Not a commissioned chapter — see data/fixtures/chapters/README.md
+  and CONSTITUTION.md §6.3. Deliberately minimal prose: this fixture exercises
+  the structural checker's section-order and provenance-reference checks, not
+  chess correctness or pedagogy (those are out of scope for this checker; see
+  CONSTITUTION.md §7).
+-->
+<article class="chapter" data-chapter-id="fixture-sample-advice">
+  <h1>Sample Advice (structural-checker fixture)</h1>
+
+  <section data-section="advice" aria-labelledby="advice-heading">
+    <h2 id="advice-heading">The advice</h2>
+    <p>Develop your pieces before you attack.</p>
+  </section>
+
+  <section data-section="where-it-stops-helping" aria-labelledby="limit-heading">
+    <h2 id="limit-heading">Where it stops helping</h2>
+    <p>The slogan does not say which piece to develop, or what to do when the
+    "best" developing move ignores an immediate threat.</p>
+  </section>
+
+  <section data-section="decision" aria-labelledby="decision-heading">
+    <h2 id="decision-heading">The decision</h2>
+    <p>Does the best developing move also answer the opponent's most
+    dangerous reply, or must the reader answer the threat first and develop
+    on a later move?</p>
+  </section>
+
+  <section data-section="hold" aria-labelledby="hold-heading">
+    <h2 id="hold-heading">The hold</h2>
+    <p>Fixture placeholder. A real chapter embeds a data-backed position
+    here (validated by checks/chess-legality.js) and requires a candidate
+    move, the opponent's threat, and a reason before the reader may
+    continue — see tools/build-site.js's per-position hold for the working,
+    keyboard-operable mechanism this section reuses.</p>
+  </section>
+
+  <section data-section="procedure" aria-labelledby="procedure-heading">
+    <h2 id="procedure-heading">The procedure</h2>
+    <ol>
+      <li>Identify the opponent's immediate threat.</li>
+      <li>Look for a developing move that also answers it.</li>
+      <li>Stop once every piece has a job or the position is roughly equal.</li>
+    </ol>
+  </section>
+
+  <section data-section="worked-positions" aria-labelledby="worked-positions-heading">
+    <h2 id="worked-positions-heading">Worked positions</h2>
+    <p>Fixture placeholder referencing a constructed source
+    <span data-source="src-fixture-constructed-001">[constructed]</span>.
+    A real chapter's worked positions are validated for chess legality
+    separately by checks/chess-legality.js (CONSTITUTION.md §7).</p>
+  </section>
+
+  <section data-section="boundary-and-counterexample" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Boundary and counterexample</h2>
+    <p>The procedure stops being reliable once no piece move both develops
+    and answers the threat; then the threat must be answered directly, even
+    at the cost of a further developing move.</p>
+  </section>
+
+  <section data-section="next-games" aria-labelledby="next-games-heading">
+    <h2 id="next-games-heading">Next games</h2>
+    <p>For the next five games, name the opponent's immediate threat before
+    choosing a developing move.</p>
+  </section>
+
+  <section data-section="after-game-review" aria-labelledby="after-game-review-heading">
+    <h2 id="after-game-review-heading">After the game</h2>
+    <p>Predeclared success criterion: in at least four of five games, a
+    threat was named before a developing move was chosen, independent of
+    the game's result.</p>
+  </section>
+
+  <section data-section="sources-and-provenance" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources and provenance</h2>
+    <ul>
+      <li data-source="src-fixture-constructed-001">Constructed
+      structural-checker fixture reference [Observed:
+      src-fixture-constructed-001].</li>
+    </ul>
+  </section>
+</article>

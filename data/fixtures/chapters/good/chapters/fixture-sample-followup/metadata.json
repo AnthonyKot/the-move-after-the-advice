@@ -1,0 +1,10 @@
+{
+  "id": "fixture-sample-followup",
+  "title": "Sample Followup (structural-checker fixture)",
+  "advice": "Castle early.",
+  "decision": "Is castling this move actually the safest king decision, or does a different move address a bigger threat first?",
+  "status": "contract",
+  "order": 2,
+  "dependencies": ["fixture-sample-advice"],
+  "provenance": ["src-fixture-constructed-002"]
+}

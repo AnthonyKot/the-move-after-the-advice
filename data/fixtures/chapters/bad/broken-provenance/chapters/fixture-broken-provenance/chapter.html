@@ -1,0 +1,72 @@
+<!--
+  Negative-control fixture for checks/chapter-structure.js (Task #4).
+  Structurally complete (all ten sections, correct order) so this fixture's
+  only failure is the provenance reference: both metadata.json's
+  "provenance" array and this file's data-source attribute cite
+  "src-does-not-exist", which the sibling sources.json (deliberately [])
+  does not register. Not a commissioned chapter.
+-->
+<article class="chapter" data-chapter-id="fixture-broken-provenance">
+  <h1>Broken: Dangling Provenance Reference (negative-control fixture)</h1>
+
+  <section data-section="advice" aria-labelledby="advice-heading">
+    <h2 id="advice-heading">The advice</h2>
+    <p>Develop your pieces before you attack.</p>
+  </section>
+
+  <section data-section="where-it-stops-helping" aria-labelledby="limit-heading">
+    <h2 id="limit-heading">Where it stops helping</h2>
+    <p>The slogan does not say which piece to develop.</p>
+  </section>
+
+  <section data-section="decision" aria-labelledby="decision-heading">
+    <h2 id="decision-heading">The decision</h2>
+    <p>Does the best developing move also answer the opponent's most
+    dangerous reply?</p>
+  </section>
+
+  <section data-section="hold" aria-labelledby="hold-heading">
+    <h2 id="hold-heading">The hold</h2>
+    <p>Fixture placeholder.</p>
+  </section>
+
+  <section data-section="procedure" aria-labelledby="procedure-heading">
+    <h2 id="procedure-heading">The procedure</h2>
+    <ol>
+      <li>Identify the opponent's immediate threat.</li>
+      <li>Look for a developing move that also answers it.</li>
+    </ol>
+  </section>
+
+  <section data-section="worked-positions" aria-labelledby="worked-positions-heading">
+    <h2 id="worked-positions-heading">Worked positions</h2>
+    <p>Fixture placeholder deliberately citing an unregistered source
+    <span data-source="src-does-not-exist">[dangling]</span>.</p>
+  </section>
+
+  <section data-section="boundary-and-counterexample" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Boundary and counterexample</h2>
+    <p>The procedure stops being reliable once no piece move both develops
+    and answers the threat.</p>
+  </section>
+
+  <section data-section="next-games" aria-labelledby="next-games-heading">
+    <h2 id="next-games-heading">Next games</h2>
+    <p>For the next five games, name the opponent's immediate threat before
+    choosing a developing move.</p>
+  </section>
+
+  <section data-section="after-game-review" aria-labelledby="after-game-review-heading">
+    <h2 id="after-game-review-heading">After the game</h2>
+    <p>Predeclared success criterion: in at least four of five games, a
+    threat was named before a developing move was chosen.</p>
+  </section>
+
+  <section data-section="sources-and-provenance" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources and provenance</h2>
+    <ul>
+      <li data-source="src-does-not-exist">Deliberately dangling reference
+      [Observed: src-does-not-exist].</li>
+    </ul>
+  </section>
+</article>

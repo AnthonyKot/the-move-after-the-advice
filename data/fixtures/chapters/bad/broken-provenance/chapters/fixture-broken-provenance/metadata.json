@@ -1,0 +1,11 @@
+{
+  "id": "fixture-broken-provenance",
+  "title": "Broken: Dangling Provenance Reference (negative-control fixture)",
+  "advice": "Develop your pieces before you attack.",
+  "decision": "Which currently undeveloped piece answers the opponent's immediate threat, versus which developing move ignores it?",
+  "status": "draft",
+  "dependencies": [],
+  "provenance": ["src-does-not-exist"],
+  "expectedInvalid": true,
+  "expectedInvalidReason": "provenance cites src-does-not-exist, which this root's sources.json (deliberately []) does not register (Task #4 negative control)."
+}

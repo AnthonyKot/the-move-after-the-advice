@@ -1,0 +1,11 @@
+{
+  "id": "fixture-broken-missing-section",
+  "title": "Broken: Missing Section (negative-control fixture)",
+  "advice": "Develop your pieces before you attack.",
+  "decision": "Which currently undeveloped piece answers the opponent's immediate threat, versus which developing move ignores it?",
+  "status": "draft",
+  "dependencies": [],
+  "provenance": ["src-fixture-constructed-001"],
+  "expectedInvalid": true,
+  "expectedInvalidReason": "chapter.html deliberately omits the boundary-and-counterexample section (Task #4 negative control)."
+}

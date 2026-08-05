@@ -1,0 +1,75 @@
+<!--
+  Test fixture for checks/chapter-structure.js and tools/build-chapters.js
+  (Task #4). Not a commissioned chapter — see data/fixtures/chapters/README.md
+  and CONSTITUTION.md §6.3. Depends on the fixture-sample-advice fixture to
+  exercise the "dependencies" resolution check.
+-->
+<article class="chapter" data-chapter-id="fixture-sample-followup">
+  <h1>Sample Followup (structural-checker fixture)</h1>
+
+  <section data-section="advice" aria-labelledby="advice-heading">
+    <h2 id="advice-heading">The advice</h2>
+    <p>Castle early.</p>
+  </section>
+
+  <section data-section="where-it-stops-helping" aria-labelledby="limit-heading">
+    <h2 id="limit-heading">Where it stops helping</h2>
+    <p>The slogan does not say what to do when castling walks the king into
+    a prepared attack, or when a more urgent move exists first.</p>
+  </section>
+
+  <section data-section="decision" aria-labelledby="decision-heading">
+    <h2 id="decision-heading">The decision</h2>
+    <p>Is castling this move the safest available king decision, or does an
+    unanswered threat need handling first?</p>
+  </section>
+
+  <section data-section="hold" aria-labelledby="hold-heading">
+    <h2 id="hold-heading">The hold</h2>
+    <p>Fixture placeholder; see fixture-sample-advice's hold section for the
+    working mechanism this reuses.</p>
+  </section>
+
+  <section data-section="procedure" aria-labelledby="procedure-heading">
+    <h2 id="procedure-heading">The procedure</h2>
+    <ol>
+      <li>Check whether castling is currently legal.</li>
+      <li>Check whether any unanswered threat exists first.</li>
+      <li>Compare king safety after castling with king safety after waiting.</li>
+    </ol>
+  </section>
+
+  <section data-section="worked-positions" aria-labelledby="worked-positions-heading">
+    <h2 id="worked-positions-heading">Worked positions</h2>
+    <p>Fixture placeholder referencing a constructed source
+    <span data-source="src-fixture-constructed-002">[constructed]</span>.</p>
+  </section>
+
+  <section data-section="boundary-and-counterexample" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Boundary and counterexample</h2>
+    <p>Castling stops being automatically safest once the opponent has an
+    open file or piece aimed directly at the intended castled position.</p>
+  </section>
+
+  <section data-section="next-games" aria-labelledby="next-games-heading">
+    <h2 id="next-games-heading">Next games</h2>
+    <p>For the next five games, state one reason for or against castling
+    before playing it.</p>
+  </section>
+
+  <section data-section="after-game-review" aria-labelledby="after-game-review-heading">
+    <h2 id="after-game-review-heading">After the game</h2>
+    <p>Predeclared success criterion: in at least four of five games, a
+    stated reason preceded the castling decision, independent of the game's
+    result.</p>
+  </section>
+
+  <section data-section="sources-and-provenance" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources and provenance</h2>
+    <ul>
+      <li data-source="src-fixture-constructed-002">Constructed
+      structural-checker fixture reference [Observed:
+      src-fixture-constructed-002].</li>
+    </ul>
+  </section>
+</article>

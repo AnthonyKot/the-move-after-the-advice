@@ -1,0 +1,10 @@
+{
+  "id": "fixture-sample-advice",
+  "title": "Sample Advice (structural-checker fixture)",
+  "advice": "Develop your pieces before you attack.",
+  "decision": "Which currently undeveloped piece answers the opponent's immediate threat, versus which developing move ignores it?",
+  "status": "draft",
+  "order": 1,
+  "dependencies": [],
+  "provenance": ["src-fixture-constructed-001"]
+}

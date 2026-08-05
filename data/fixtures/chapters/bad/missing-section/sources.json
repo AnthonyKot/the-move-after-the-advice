@@ -1,0 +1,11 @@
+[
+  {
+    "id": "src-fixture-constructed-001",
+    "kind": "constructed",
+    "title": "Constructed structural-checker fixture reference",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05",
+    "anonymised": true,
+    "notes": "Registered deliberately so this negative-control fixture's only failure is the missing section, isolating that one property (Task #4)."
+  }
+]

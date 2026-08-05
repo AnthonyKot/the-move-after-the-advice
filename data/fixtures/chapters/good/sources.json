@@ -1,0 +1,20 @@
+[
+  {
+    "id": "src-fixture-constructed-001",
+    "kind": "constructed",
+    "title": "Constructed structural-checker fixture reference (advice chapter)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05",
+    "anonymised": true,
+    "notes": "Registered only so tools/chapter-structure.js and tools/build-chapters.js have committed fixture data to exercise (Task #4). Not cited by any real chapter — Foundations commissions none. See data/fixtures/chapters/README.md."
+  },
+  {
+    "id": "src-fixture-constructed-002",
+    "kind": "constructed",
+    "title": "Constructed structural-checker fixture reference (followup chapter)",
+    "licence": "constructed-no-licence-needed",
+    "retrieved_date": "2026-08-05",
+    "anonymised": true,
+    "notes": "Registered only so tools/chapter-structure.js and tools/build-chapters.js have committed fixture data to exercise (Task #4). Not cited by any real chapter — Foundations commissions none. See data/fixtures/chapters/README.md."
+  }
+]

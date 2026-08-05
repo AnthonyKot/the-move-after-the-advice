@@ -6,6 +6,10 @@ These choices are inputs to Kujira decomposition. An implementation agent may
 record a better-supported revision, but it must not silently substitute a
 different learner population, corpus, engine, language, or renderer.
 
+See also: [POLICIES.md](POLICIES.md) for the data/licence/privacy/claim rules
+that implement these decisions, and [ROADMAP.md](ROADMAP.md) for the
+non-binding pilot and chapter spine that this record does not commit to.
+
 ## Learner boundary
 
 - **Platform:** Chess.com.
@@ -79,12 +83,80 @@ anonymised fixtures needed for deterministic offline verification.
 ## Implementation policy
 
 - **Language/runtime:** Node.js and browser JavaScript.
-- **Chess rules dependency:** a locally installed and pinned `chess.js` release,
-  subject to licence recording and tests during implementation.
+  *Rationale:* one language across tooling, checkers, and the browser-side
+  reader interaction avoids a second toolchain and keeps `verify.sh`
+  runnable from a clean clone without extra platform setup.
+- **Chess rules dependency:** a locally installed and pinned `chess.js`
+  release, subject to licence recording and tests during implementation.
+  *Rationale:* legality checking (FEN/PGN parsing, legal-move validation) is
+  a solved, security-sensitive problem; re-implementing it would spend
+  Foundations effort on infrastructure instead of evidence and would be a
+  second, unaudited place for chess rules to be wrong. Pinning the exact
+  release makes verification reproducible; the version and licence must be
+  recorded at the point it is first installed, not silently upgraded later.
 - **Site:** static HTML/CSS/JavaScript with no CDN dependency.
-- **Board renderer:** repository-generated semantic HTML and/or SVG with a text
-  equivalent, visible focus, and keyboard-operable controls.
-- **Verification:** `npm test` delegates to the repository-root `./verify.sh`.
+  *Rationale:* directly required by NFR-1 (portability) — no hosting
+  provider or domain has been chosen, so the build must be relocatable and
+  must keep working with no network access, which also keeps the
+  deterministic verification gate (NFR-3) offline.
+- **Board renderer:** repository-generated semantic HTML and/or SVG with a
+  text equivalent, visible focus, and keyboard-operable controls.
+  *Rationale:* the hold (FR-7) must be completable by keyboard and exposed
+  to assistive technology; a renderer built from committed structured
+  position data (rather than hand-authored per-chapter board markup) is
+  what makes FR-3/FR-5's data-backed sample and legality checks possible in
+  the first place.
+- **Verification:** `npm test` delegates to the repository-root
+  `./verify.sh`.
+  *Rationale:* Kujira prefers `npm test` as the automatic verification
+  entry point (FR-9); delegating to a plain shell script keeps the gate
+  human-readable and runnable without Kujira.
+- **Engine policy:** no chess engine anywhere in Foundations-era analysis
+  (see Analysis policy above).
+  *Rationale:* directly required by FR-12/NFR-5's evidence-gating intent —
+  an engine evaluation is not, by itself, an explanation a learner could
+  have produced during a game. Introducing an engine is reserved for a
+  later, explicitly re-decided Epic with a pinned engine/version/depth
+  policy, not something an implementation agent may add opportunistically
+  because it is available.
+
+## Known limitations
+
+These are open weaknesses of the current decisions, not defects to silently
+route around. A later Task or Epic may need to revisit them; until then they
+must be stated rather than implied.
+
+- **The comparative corpus is a convenience sample, not a random sample of
+  Chess.com's 400–1200/10+0 population.** It comes from one third-party
+  dataset collected on the dataset authors' schedule and methodology, which
+  Foundations did not choose. Findings from it describe *this sample*, not
+  the population, and the corpus analysis output must say so (see
+  [POLICIES.md](POLICIES.md)).
+- **The rating band spans a wide skill range (400–1200) in one pool.** This
+  is deliberate (see "Learner boundary" above) but means an explanation that
+  "works for the band" may still fail for the seed learner specifically;
+  results must stay stratified rather than averaged.
+- **The personal seed game is 5+0 blitz, not the 10+0 primary time control.**
+  It is retained for qualitative relevance and as an exclusion-control
+  fixture only. Any chapter-facing claim drawn from it must be labelled
+  Observed-about-blitz, never silently generalised to the 10+0 population.
+- **No chess engine means some questions Foundations cannot yet answer.**
+  Material accounting, forcing-move generation, and human audit can miss
+  errors that only an engine would flag (e.g. deep positional inaccuracies).
+  This is an accepted cost of FR-12/NFR-5, not an oversight.
+- **The seed game's mover-name provenance is retained even though
+  learner-facing copies are anonymised.** The raw fixture keeps the
+  owner-supplied public usernames for traceability; this is a narrow,
+  documented exception to the anonymisation policy (see
+  [POLICIES.md](POLICIES.md)), not a precedent for other fixtures.
+- **`chess.js` is a single external dependency in the legality-checking
+  path.** Foundations trusts its correctness rather than re-verifying it;
+  a defect in that library is a defect in every legality gate built on it.
+- **This record does not yet pin an exact `chess.js` version or SHA-256 for
+  the comparative dataset acquisition.** Both are deferred to the Task that
+  first installs/acquires them, per the pinning and retention rules in
+  [POLICIES.md](POLICIES.md); until then, "pinned" describes the policy, not
+  yet a recorded value.
 
 ## Revisit triggers
 

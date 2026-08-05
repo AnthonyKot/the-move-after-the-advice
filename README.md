@@ -8,6 +8,9 @@ The book translates slogans such as “learn openings”, “stop blundering”,
 “have a plan” into observable decision procedures, bounded practice, and
 post-game review.
 
+The published site is at
+<https://anthonykot.github.io/the-move-after-the-advice/>.
+
 ## Current status
 
 The repository is at the Foundations stage. No chapter has been commissioned.
@@ -218,3 +221,8 @@ artifact. On every relevant push to `main`,
 `.github/workflows/pages.yml` installs the pinned dependencies, runs the
 canonical verification gate, and deploys `site/` to GitHub Pages. The
 workflow will not publish a revision whose verification fails.
+
+The live site is <https://anthonykot.github.io/the-move-after-the-advice/>.
+Publication is a deployment fact only: it says the committed artifact
+passed its mechanical gate and is reachable. It does not signal that the
+human review gates in [STATUS.md](STATUS.md) have been met.

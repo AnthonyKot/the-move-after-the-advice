@@ -53,5 +53,20 @@ establish chess pedagogy, editorial quality, or rating improvement.
    question in [EPIC-01-FOUNDATIONS.md](EPIC-01-FOUNDATIONS.md).
 3. Only after both human gates pass may the pilot be commissioned.
 
-GitHub publication is prepared but depends on valid local `gh`
-authentication and creation of the public repository.
+## Publication
+
+On 2026-08-06 the repository was published to
+<https://github.com/AnthonyKot/the-move-after-the-advice> and the Pages
+workflow deployed the committed `site/` artifact to
+<https://anthonykot.github.io/the-move-after-the-advice/>.
+
+Post-deploy verification: the workflow's `npm test` gate passed on a clean
+runner checkout, all ten published pages plus the three static assets
+returned HTTP 200, a fetched position page was byte-identical to its
+committed source, the sample analysis was still `hidden` in the delivered
+markup, and no local filesystem or `localhost` paths appeared in the
+delivered HTML.
+
+This is a beta publication. It establishes only that the mechanically
+verified artifact is deployed and reachable. Both human gates listed above
+remain open, and nothing on the live site should be read as human-accepted.

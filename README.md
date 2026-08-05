@@ -16,6 +16,10 @@ The repository is at the Foundations stage. No chapter has been commissioned.
 - [EPIC-01-FOUNDATIONS.md](EPIC-01-FOUNDATIONS.md) is the first delivery slice.
 - [KUJIRA-BOOTSTRAP.md](KUJIRA-BOOTSTRAP.md) contains the exact planning and
   decomposition prompts for Kujira.
+- [DECISIONS.md](DECISIONS.md) fixes the accepted learner, corpus, and
+  implementation choices.
+- [research/](research/) records source inspection and the owner-supplied seed
+  PGN.
 
 ## Delivery rule
 

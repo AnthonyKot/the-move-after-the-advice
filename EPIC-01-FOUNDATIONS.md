@@ -204,23 +204,24 @@ Kujira prefers `npm test` when it discovers a repository verification command.
 The script should delegate to `./verify.sh`, which remains the human-readable
 single entry point.
 
-## Human decisions to confirm before decomposition
+## Human decisions approved for decomposition
 
-These are intentionally unresolved.
+`DECISIONS.md` is the binding Foundations decision record. In summary:
 
-1. **Rating pool:** Which platform and approximate band does “600” mean?
-2. **Time control:** Rapid, blitz, or a narrower named control?
-3. **Corpus source:** The owner’s exported games, an open public corpus, a
-   deliberately constructed fixture set, or a documented mixture?
-4. **Engine policy:** No engine in Foundations, or a pinned engine used only for
-   reproducible position measurements?
-5. **Implementation language:** JavaScript throughout, Python for chess analysis
-   with a static JavaScript site, or another minimal combination?
-6. **Board renderer:** Local dependency, generated SVG/HTML, or an accessible
-   custom board component?
+1. **Rating pool:** Chess.com, with both game-time ratings in 400–1200.
+2. **Time control:** rated standard 10+0 (`TimeControl "600"`).
+3. **Corpus source:** a documented mixture of the owner-supplied 5+0 seed game,
+   a deterministic anonymised sample from a CC BY 4.0 Chess.com-game dataset,
+   and constructed checker controls. The blitz seed is deliberately excluded
+   from primary 10+0 measurements.
+4. **Engine policy:** no engine in Foundations.
+5. **Implementation language:** Node.js and browser JavaScript, using a pinned
+   local chess-rules dependency.
+6. **Board renderer:** generated semantic HTML and/or SVG with keyboard controls
+   and a text equivalent; no CDN dependency.
 
-The Epic must record these decisions. It must not allow an implementation agent
-to select them silently because a library happens to be familiar.
+An implementation agent must not replace these choices silently because a
+different library or data source happens to be familiar.
 
 ## Completion decision
 

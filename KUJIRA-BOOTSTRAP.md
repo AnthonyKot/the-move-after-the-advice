@@ -20,9 +20,10 @@ the-move-after-the-advice
 Use this initial context:
 
 ```text
-Read METAPLAN.md and EPIC-01-FOUNDATIONS.md in the project root completely.
-Treat METAPLAN.md as the authoritative product and editorial strategy, and the
-Epic document as the first delivery boundary.
+Read METAPLAN.md, DECISIONS.md, EPIC-01-FOUNDATIONS.md, and research/README.md
+in the project root completely. Treat METAPLAN.md as the authoritative product
+and editorial strategy, DECISIONS.md as the accepted Foundations choices, and
+the Epic document as the first delivery boundary.
 
 Draft a PRD for the complete evidence-backed chess book-site. Preserve the
 whole roadmap, but make Foundations and evidence the first mandatory outcome.
@@ -43,7 +44,8 @@ write chapters during Foundations.
 ```
 
 Review the generated PRD before saving. In particular, reject any requirement
-that silently selects a platform, corpus, engine, library, or diagnosis.
+that contradicts DECISIONS.md or silently changes the platform, corpus, engine,
+library, or diagnosis.
 
 ## Epic proposal
 
@@ -70,8 +72,9 @@ Implement EPIC-01-FOUNDATIONS.md. Establish the evidence boundary, corpus and
 claim schemas, static-site skeleton, structured sample position, deterministic
 chess-data checks, chapter constitution, initial analysis/manual-audit workflow,
 and one canonical npm test gate. Do not write a full chapter or promise rating
-improvement. Record unresolved product choices rather than allowing agents to
-choose them accidentally.
+improvement. Apply DECISIONS.md and preserve the seed game's primary-corpus
+exclusion. Record any new unresolved product choices rather than allowing agents
+to choose them accidentally.
 ```
 
 ## Decomposition instruction
@@ -79,8 +82,9 @@ choose them accidentally.
 In the Epic’s **Decompose** flow, use:
 
 ```text
-Read METAPLAN.md and EPIC-01-FOUNDATIONS.md. Decompose only Foundations into
-5–7 meaningful delivery Tasks, each no larger than two days.
+Read METAPLAN.md, DECISIONS.md, EPIC-01-FOUNDATIONS.md, research/README.md, and
+research/seed-game-172020746012.pgn. Decompose only Foundations into 5–7
+meaningful delivery Tasks, each no larger than two days.
 
 The first Task must establish package.json, npm test, verify.sh, the static-site
 scaffold, baseline structure/link checks, and one data-backed sample position so
@@ -89,6 +93,9 @@ Kujira auto-verification is meaningful after that run.
 Testing belongs in each implementation Task, not a standalone testing Task.
 Later Tasks must extend the same npm test gate. Use committed fixtures and make
 normal verification network-independent. Do not write a full book chapter.
+Treat the personal 5+0 game as qualitative/out-of-band evidence; do not include
+it in the primary 10+0 measurements. Make comparative-corpus acquisition
+optional, checksum-verified, and attributable; never commit the full workbook.
 
 Preserve dependencies among the site/verification scaffold, evidence schemas,
 chess legality checks, corpus analysis/manual audit, chapter constitution, and

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture About — HTML checker good fixture</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <h1>Fixture about page</h1>
+  <p>Links back to the home page and its <code>#main</code> landmark,
+  proving cross-document fragment resolution succeeds.</p>
+  <p><a href="index.html#main">Back to home, at its main landmark</a></p>
+  <h2 id="section-two">Second section</h2>
+  <p>Target of index.html's cross-document fragment link above.</p>
+</main>
+<footer>
+  <p>Fixture footer.</p>
+</footer>
+<script src="static/main.js" defer></script>
+</body>
+</html>

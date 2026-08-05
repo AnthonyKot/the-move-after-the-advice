@@ -179,6 +179,12 @@ function scanHtmlTags(html) {
     }
 
     if (!closing && !selfClosing && (name === 'script' || name === 'style')) {
+      // Emit the opening tag itself (its attributes, e.g. <script src="...">,
+      // are meaningful to callers like tools/html-links.js) but treat it as
+      // self-closing for balance-checking purposes: its raw text content is
+      // deliberately not tokenized, so there is no real closing </script>/
+      // </style> token for checkTagBalance to match against.
+      if (templateDepth === 0) tokens.push({ ...token, selfClosing: true });
       cursor = skipRawElement(name, cursor);
       continue;
     }

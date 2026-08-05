@@ -21,6 +21,10 @@ The repository is at the Foundations stage. No chapter has been commissioned.
 - [POLICIES.md](POLICIES.md) fixes source, licence, privacy, anonymisation,
   sampling, exclusion, and retention rules, plus the mechanically checkable
   Observed/Research-backed/Inferred/Hypothesis claim-labelling scheme.
+- [CONSTITUTION.md](CONSTITUTION.md) codifies METAPLAN.md's chapter contract
+  into an enforceable per-chapter directory/metadata contract, the fixed
+  ten-section order (including the pre-analysis hold), and the
+  provenance-reference rule its checker enforces.
 - [ROADMAP.md](ROADMAP.md) records the gated pilot chapter and the
   provisional 21-chapter spine as non-binding references, separate from
   Foundations' committed scope.
@@ -45,7 +49,11 @@ From a clean clone:
 npm install
 npm run build   # generates site/positions/*.html from
                  # data/fixtures/chess/good/positions/sample-positions.json,
-                 # validated by tools/chess-rules.js first
+                 # validated by tools/chess-rules.js first, and
+                 # site/chapters/{index,status}.html from every
+                 # content/chapters/*/metadata.json (currently none — see
+                 # "Current status" — validated by
+                 # checks/chapter-structure.js first)
 ```
 
 Then either open `site/index.html` directly in a browser (no server
@@ -67,7 +75,31 @@ the accessibility tree (`hidden`) until the hold form is submitted validly.
 
 `npm run build -- --check` regenerates the site in memory and fails without
 writing anything if the committed `site/positions/` output has drifted from
-the registered position data.
+the registered position data (`node tools/build-chapters.js --check` does
+the same for `site/chapters/`).
+
+## Book constitution and the chapter-structure checker
+
+[CONSTITUTION.md](CONSTITUTION.md) defines where a chapter lives
+(`content/chapters/<id>/metadata.json` + `chapter.html`), its metadata
+schema (title, advice, decision, lifecycle status, dependencies,
+provenance), and the fixed ten-section order every `chapter.html` must
+follow — including that the "hold" structurally precedes every later,
+analysis-revealing section.
+
+```bash
+node checks/chapter-structure.js
+```
+
+validates every chapter under `content/chapters/` (empty during
+Foundations — no chapter is commissioned yet) against that contract and
+against the source registry at `content/sources/sources.json`, exiting
+non-zero with an explicit per-chapter error list on any structural or
+provenance-reference failure. `data/fixtures/chapters/{good,bad/*}/` are
+committed test fixtures (not book content) proving the checker passes a
+valid chapter and fails on a deliberately missing section and on a
+deliberately dangling provenance reference — see
+`data/fixtures/chapters/README.md`.
 
 ## Verification
 
@@ -78,8 +110,9 @@ npm test
 ```
 
 `npm test` currently runs the chess-rules validator's unit tests, the
-chess-legality CLI's tests, and the site generator's tests (including a
-drift guard against `site/positions/`). The remaining Foundations gates
-(structural checker, provenance, HTML/link validity, corpus analysis) and
-the single `./verify.sh` entry point are established by later Tasks in this
-Epic.
+chess-legality CLI's tests, the site generator's tests (including a drift
+guard against `site/positions/`), and the chapter-structure checker's and
+chapter-surface generator's tests (including a drift guard against
+`site/chapters/`). The remaining Foundations gates (claim-label syntax,
+HTML/link validity, corpus analysis) and the single `./verify.sh` entry
+point are established by later Tasks in this Epic.

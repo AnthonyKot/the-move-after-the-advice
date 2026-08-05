@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+data/private/
+data/raw-private/
+*.log
+.DS_Store

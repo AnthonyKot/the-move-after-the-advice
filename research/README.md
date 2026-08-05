@@ -58,6 +58,13 @@ analysis, and manual audit. The dataset's `GameType` is often `Unknown` even
 when `TimeControl` is `600`, so the exact PGN-style time-control field—not that
 derived label—is the inclusion criterion.
 
+The workbook was re-acquired on 2026-08-06 from Mendeley Data's public file
+endpoint into `/tmp`; its byte size and SHA-256 matched the values above. Task
+#5 then applied the predeclared filter/quota/hash procedure documented in
+`data/fixtures/corpus/README.md`, legally replayed the selected UCI move lists,
+and committed eight anonymised SAN PGNs plus row-level source records. The raw
+workbook was not copied into the repository and is not needed by verification.
+
 ## Required attribution for derived fixtures
 
 Every derived fixture/source record must retain the dataset title, authors,

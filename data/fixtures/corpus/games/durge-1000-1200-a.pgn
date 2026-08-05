@@ -1,0 +1,22 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[WhiteElo "1069"]
+[BlackElo "1066"]
+[TimeControl "600"]
+[Termination "Game drawn by insufficient material"]
+
+1. e4 d6 2. Bd3 Nf6 3. Nf3 g6 4. O-O Bg7 5. Nc3 O-O 6. a4 Be6 7. b3 Qd7
+8. Bb2 Nc6 9. Bb5 a6 10. Bxc6 bxc6 11. d3 Nh5 12. Ng5 Nf4 13. Qf3 Nh5 14. h3 f5
+15. Nxe6 Qxe6 16. Qe2 fxe4 17. dxe4 Bd4 18. Kh1 Bxf2 19. Rxf2 Ng3+ 20. Kg1 Nxe2+
+21. Rxe2 c5 22. Nd5 Ra7 23. c4 c6 24. Ne3 Rb7 25. Ng4 g5 26. Re3 h5 27. Nh2 g4
+28. hxg4 hxg4 29. Rf1 Rxf1+ 30. Nxf1 d5 31. exd5 Qf7 32. dxc6 Rc7 33. Rg3 Qf4
+34. Kh2 e6 35. Ne3 Rh7+ 36. Kg1 Qxg3 37. Nf1 Qxb3 38. Be5 Qxc4 39. c7 Qxa4
+40. c8=Q+ Kf7 41. Qc7+ Kg8 42. Qd8+ Kf7 43. Qf6+ Ke8 44. Qg6+ Kd8 45. Bf6+ Re7
+46. Qg8+ Qe8 47. Bxe7+ Kxe7 48. Qxe8+ Kxe8 49. Ne3 Kd7 50. Nxg4 Kd6 51. Ne3 a5
+52. Nc4+ Kd5 53. Nxa5 e5 54. g4 c4 55. g5 c3 56. Nb3 Kc4 57. g6 Kxb3 58. g7 c2
+59. g8=Q+ Kb2 60. Qb8+ Kc1 61. Qxe5 Kb1 62. Qe1+ c1=Q 63. Qxc1+ Kxc1 1/2-1/2

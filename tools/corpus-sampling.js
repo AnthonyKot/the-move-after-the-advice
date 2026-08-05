@@ -1,5 +1,7 @@
 'use strict';
 
+const crypto = require('node:crypto');
+
 /**
  * Corpus sampling and exclusion layer (Task #5, FR-8, POLICIES.md §4-§5,
  * DECISIONS.md "Comparative corpus").
@@ -133,7 +135,11 @@ function evaluateStatelessCriteria(record) {
  * a raw list of game records, in the committed deterministic order (sorted
  * by id — never manual cherry-picking, POLICIES.md §4).
  *
- * @param {Array<{id: string, source: string, exampleType: string, pgnText: string}>} rawRecords
+ * Derived PGNs deliberately use the role labels White/Black. Their
+ * `contributorKeys` come from the private acquisition pass and preserve the
+ * two-games-per-source-player cap without committing usernames.
+ *
+ * @param {Array<{id: string, source: string, exampleType: string, pgnText: string, contributorKeys?: string[]}>} rawRecords
  * @returns {{
  *   consideredCount: number,
  *   included: Array<{id: string, ratingBand: string, whiteElo: number, blackElo: number}>,
@@ -165,8 +171,9 @@ function sampleCorpus(rawRecords) {
       continue;
     }
 
-    const whiteKey = headers.White;
-    const blackKey = headers.Black;
+    const [whiteKey, blackKey] = Array.isArray(raw.contributorKeys) && raw.contributorKeys.length === 2
+      ? raw.contributorKeys
+      : [headers.White, headers.Black];
     const whiteCount = usernameCounts.get(whiteKey) || 0;
     const blackCount = usernameCounts.get(blackKey) || 0;
     if (whiteCount >= MAX_GAMES_PER_USERNAME || blackCount >= MAX_GAMES_PER_USERNAME) {
@@ -201,6 +208,68 @@ function sampleCorpus(rawRecords) {
   };
 }
 
+const DERIVED_SOURCE_FIELDS = [
+  'parent_source',
+  'title',
+  'authors',
+  'version',
+  'url',
+  'doi',
+  'licence',
+  'licence_url',
+  'retrieved_date',
+  'sha256',
+  'source_row',
+  'selection_key',
+  'transformation',
+];
+
+/**
+ * Validate the provenance contract for every committed corpus fixture.
+ * In particular, a derived fixture must carry the complete CC BY attribution
+ * and row/key information required by POLICIES.md §8-§9; merely registering
+ * the parent dataset is not enough.
+ */
+function validateCorpusProvenance(manifest, sources) {
+  const errors = [];
+  const byId = new Map();
+  for (const source of sources || []) {
+    if (byId.has(source.id)) errors.push(`duplicate source id: ${source.id}`);
+    byId.set(source.id, source);
+  }
+
+  for (const entry of manifest || []) {
+    const source = byId.get(entry.source);
+    if (!source) {
+      errors.push(`${entry.id}: source ${JSON.stringify(entry.source)} is not registered`);
+      continue;
+    }
+    if (entry.exampleType !== 'derived') continue;
+    if (source.kind !== 'derived') errors.push(`${entry.id}: derived fixture source kind must be "derived"`);
+    for (const field of DERIVED_SOURCE_FIELDS) {
+      if (typeof source[field] !== 'string' || source[field].trim() === '') {
+        errors.push(`${entry.id}: derived source is missing ${field}`);
+      }
+    }
+    if (source.anonymised !== true) errors.push(`${entry.id}: derived source must set anonymised=true`);
+    if (!Array.isArray(entry.contributorKeys) || entry.contributorKeys.length !== 2) {
+      errors.push(`${entry.id}: derived manifest entry needs two opaque contributorKeys`);
+    }
+    if (source.source_row !== entry.sourceRow) errors.push(`${entry.id}: source_row does not match manifest sourceRow`);
+    if (source.selection_key !== entry.selectionKey) {
+      errors.push(`${entry.id}: selection_key does not match manifest selectionKey`);
+    }
+    const rowMatch = /^AllGames!(\d+)$/.exec(entry.sourceRow || '');
+    if (!rowMatch) {
+      errors.push(`${entry.id}: sourceRow must use AllGames!<row>`);
+    } else {
+      const expectedKey = crypto.createHash('sha256').update(`AllGames:${rowMatch[1]}`).digest('hex');
+      if (entry.selectionKey !== expectedKey) errors.push(`${entry.id}: selectionKey is not SHA-256(AllGames:<row>)`);
+    }
+  }
+  return errors;
+}
+
 module.exports = {
   RATING_BANDS,
   REQUIRED_TIME_CONTROL,
@@ -212,4 +281,5 @@ module.exports = {
   ratingBandFor,
   evaluateStatelessCriteria,
   sampleCorpus,
+  validateCorpusProvenance,
 };

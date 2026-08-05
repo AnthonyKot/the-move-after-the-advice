@@ -3,11 +3,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 
 const {
   validateHtmlDocument,
   collectLinkTargets,
+  isWithinRoot,
   validateSiteDir,
 } = require('./html-links');
 const { scanHtmlTags } = require('./html-parser');
@@ -103,6 +106,45 @@ test('validateSiteDir: passes the good fixture site, including cross-document fr
 
 test('validateSiteDir: returns [] for a directory that does not exist', () => {
   assert.deepEqual(validateSiteDir(path.join(FIXTURES_ROOT, 'does-not-exist')), []);
+});
+
+test('isWithinRoot: rejects a path that exists but sits outside the published artifact', () => {
+  assert.equal(isWithinRoot(GOOD_SITE, path.join(GOOD_SITE, 'about.html')), true);
+  assert.equal(isWithinRoot(GOOD_SITE, path.join(GOOD_SITE, '..', 'README.md')), false);
+});
+
+test('validateSiteDir: rejects root-absolute and artifact-escaping links', (t) => {
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'chess-book-links-'));
+  t.after(() => fs.rmSync(parent, { recursive: true, force: true }));
+  const siteRoot = path.join(parent, 'site');
+  fs.mkdirSync(siteRoot);
+  fs.writeFileSync(path.join(parent, 'outside.html'), '<!doctype html><title>Outside</title>');
+  fs.writeFileSync(
+    path.join(siteRoot, 'index.html'),
+    '<!doctype html><html><head><title>T</title></head><body>' +
+      '<a href="/absolute.html">absolute</a><a href="../outside.html">outside</a>' +
+      '</body></html>'
+  );
+
+  const [result] = validateSiteDir(siteRoot);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((error) => error.includes('root-absolute path')));
+  assert.ok(result.errors.some((error) => error.includes('escapes the published artifact root')));
+});
+
+test('validateSiteDir: accepts query strings on an internal page', () => {
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'chess-book-query-'));
+  try {
+    fs.writeFileSync(
+      path.join(parent, 'index.html'),
+      '<!doctype html><html><head><title>T</title></head><body>' +
+        '<a href="index.html?mode=practice">practice</a></body></html>'
+    );
+    const [result] = validateSiteDir(parent);
+    assert.deepEqual(result.errors, []);
+  } finally {
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
 });
 
 // ---------------------------------------------------------------------------

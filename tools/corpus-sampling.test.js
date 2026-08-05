@@ -10,6 +10,7 @@ const {
   ratingBandFor,
   evaluateStatelessCriteria,
   sampleCorpus,
+  validateCorpusProvenance,
 } = require('./corpus-sampling');
 
 const REPO_ROOT = path.join(__dirname, '..');
@@ -168,6 +169,7 @@ test('committed corpus manifest: every fixture reaches its self-documented expec
     id: entry.id,
     source: entry.source,
     exampleType: entry.exampleType,
+    contributorKeys: entry.contributorKeys,
     pgnText: fs.readFileSync(path.join(REPO_ROOT, entry.pgnFile), 'utf8'),
   }));
   const sampling = sampleCorpus(rawRecords);
@@ -194,14 +196,16 @@ test('committed corpus manifest: every fixture reaches its self-documented expec
   }
 });
 
-test('committed corpus sources registry: every fixture "source" id resolves to a registered record', () => {
+test('committed corpus sources registry: every fixture satisfies the full provenance contract', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(CORPUS_DIR, 'manifest.json'), 'utf8'));
   const sources = JSON.parse(fs.readFileSync(path.join(CORPUS_DIR, 'sources.json'), 'utf8'));
-  const registeredIds = new Set(sources.map((s) => s.id));
-  for (const entry of manifest) {
-    assert.ok(
-      registeredIds.has(entry.source),
-      `${entry.id}: source "${entry.source}" does not resolve to any record in data/fixtures/corpus/sources.json`
-    );
-  }
+  assert.deepEqual(validateCorpusProvenance(manifest, sources), []);
+});
+
+test('corpus provenance negative control: a derived source missing its DOI is rejected', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(CORPUS_DIR, 'manifest.json'), 'utf8'));
+  const sources = JSON.parse(fs.readFileSync(path.join(CORPUS_DIR, 'sources.json'), 'utf8'));
+  const target = manifest.find((entry) => entry.exampleType === 'derived');
+  const broken = sources.map((source) => source.id === target.source ? { ...source, doi: '' } : source);
+  assert.ok(validateCorpusProvenance(manifest, broken).some((error) => error.includes('missing doi')));
 });

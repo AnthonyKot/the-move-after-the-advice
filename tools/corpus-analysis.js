@@ -20,12 +20,14 @@
  * replayPgnPlies is rejected before any material/forcing/clock analysis
  * runs on it.
  *
- * What this module proves: a captured piece's value, whether a legal
- * forcing move (capture or check) existed and was or was not played, the
+ * What this module proves: captured material totals, whether an immediate
+ * capture/recapture sequence is worth presenting to a reviewer as a material
+ * loss candidate, whether a legal forcing move (capture or check) existed
+ * and was or was not played, the
  * ply at which each side first castles or finishes developing its minor
  * pieces, and the clock reading (when a PGN carries `%clk` comments) after
  * each ply. It says nothing about whether a flagged event was actually a
- * mistake, whether a missed forcing move would have helped, or what caused
+ * mistake, whether an available-but-unplayed forcing move would have helped, or what caused
  * any of it — see analysis/README.md "What this module does not prove".
  */
 
@@ -80,25 +82,22 @@ function otherColor(color) {
 }
 
 /**
- * Classify every capture in a replayed move list into one of three narrow,
- * mechanical categories, by comparing each capture to the ply immediately
- * before it:
+ * Select narrow material-loss candidates by comparing a capture to the ply
+ * immediately before it:
  *
- *  - "hung-piece": the previous ply moved a piece onto this exact square
- *    without capturing anything (so the piece captured here had just been
- *    placed en prise, uncontested, by its own side).
- *  - "captured-standing-piece": the previous ply did not move to this
- *    square at all — the captured piece had already been sitting exposed
- *    before the immediately preceding move (a hang from an earlier point in
- *    the game that this pass does not localise further).
- *  - "value-losing-recapture": the previous ply *also* captured on this
+ *  - "immediate-capture": the previous ply moved a piece onto this exact
+ *    square without capturing, and the opponent captured it immediately.
+ *    This is only a review candidate; it may still be a sound sacrifice.
+ *  - "unequal-immediate-recapture": the previous ply *also* captured on this
  *    exact square, and this capture takes a more valuable piece than the
  *    previous one gave up — i.e. an uneven trade that lost net material for
  *    whoever captured first.
  *
- * A same-square recapture of equal or lesser value is a fair or favourable
- * trade and is not flagged. This is deliberately not a full static-exchange
- * evaluation (no engine, no search of further recaptures) — see
+ * Ordinary captures of pieces that were already standing on a square are
+ * accounted for in captureSummary, but are not called loss events. A
+ * same-square recapture of equal or lesser value is also not selected. This
+ * is deliberately not a full static-exchange evaluation (no engine, no
+ * search of further recaptures) — see
  * analysis/README.md for the acknowledged limitation.
  *
  * @param {Array<object>} verboseHistory chess.js verbose move history
@@ -123,7 +122,7 @@ function classifyMaterialEvents(verboseHistory) {
         capturedBy: move.color === 'w' ? 'white' : 'black',
         attributedTo: prev.color === 'w' ? 'white' : 'black',
         valueLost: capturedValue,
-        type: 'hung-piece',
+        type: 'immediate-capture',
         square: move.to,
       });
     } else if (prevSameSquare && prevIsCapture) {
@@ -135,23 +134,24 @@ function classifyMaterialEvents(verboseHistory) {
           capturedBy: move.color === 'w' ? 'white' : 'black',
           attributedTo: prev.color === 'w' ? 'white' : 'black',
           valueLost: capturedValue - prevValue,
-          type: 'value-losing-recapture',
+          type: 'unequal-immediate-recapture',
           square: move.to,
         });
       }
-    } else {
-      events.push({
-        ply,
-        san: move.san,
-        capturedBy: move.color === 'w' ? 'white' : 'black',
-        attributedTo: otherColor(move.color) === 'w' ? 'white' : 'black',
-        valueLost: capturedValue,
-        type: 'captured-standing-piece',
-        square: move.to,
-      });
     }
   }
   return events;
+}
+
+function summarizeCaptures(verboseHistory) {
+  const summary = { count: 0, materialCapturedByWhite: 0, materialCapturedByBlack: 0 };
+  for (const move of verboseHistory) {
+    if (!isCaptureMove(move)) continue;
+    summary.count += 1;
+    const field = move.color === 'w' ? 'materialCapturedByWhite' : 'materialCapturedByBlack';
+    summary[field] += PIECE_VALUES[move.captured] || 0;
+  }
+  return summary;
 }
 
 // ---------------------------------------------------------------------------
@@ -318,6 +318,7 @@ function analyzeGame(game) {
   const analysis = {
     plyCount: verboseHistory.length,
     finalMaterialBalance: materialFromFen(finalFen),
+    captureSummary: summarizeCaptures(verboseHistory),
     materialEvents: classifyMaterialEvents(verboseHistory),
     forcingMoves: analyzeForcingMoves(verboseHistory),
     openingExit: analyzeOpeningExit(verboseHistory),
@@ -333,6 +334,7 @@ module.exports = {
   isCaptureMove,
   isForcingMove,
   classifyMaterialEvents,
+  summarizeCaptures,
   analyzeForcingMoves,
   analyzeOpeningExit,
   parseClockComments,

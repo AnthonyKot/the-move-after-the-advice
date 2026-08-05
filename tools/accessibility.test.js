@@ -31,7 +31,13 @@ function tokensOf(html) {
 
 test('checkNavLabels: passes a labelled nav, fails an unlabelled one', () => {
   assert.deepEqual(checkNavLabels(tokensOf('<nav aria-label="Primary"></nav>')), []);
+  assert.deepEqual(
+    checkNavLabels(tokensOf('<h2 id="chapters-label">Chapters</h2><nav aria-labelledby="chapters-label"></nav>')),
+    []
+  );
   assert.equal(checkNavLabels(tokensOf('<nav></nav>')).length, 1);
+  assert.equal(checkNavLabels(tokensOf('<nav aria-label=""></nav>')).length, 1);
+  assert.equal(checkNavLabels(tokensOf('<nav aria-labelledby="missing"></nav>')).length, 1);
 });
 
 test('checkFormLabels: accepts explicit for/id, implicit wrapping, and aria-label', () => {
@@ -41,12 +47,18 @@ test('checkFormLabels: accepts explicit for/id, implicit wrapping, and aria-labe
   );
   assert.deepEqual(checkFormLabels(tokensOf('<label>B <input type="text"></label>')), []);
   assert.deepEqual(checkFormLabels(tokensOf('<input type="text" aria-label="C">')), []);
+  assert.deepEqual(
+    checkFormLabels(tokensOf('<span id="c-label">C</span><input type="text" aria-labelledby="c-label">')),
+    []
+  );
 });
 
 test('checkFormLabels: flags an unlabelled input/textarea/select', () => {
   assert.equal(checkFormLabels(tokensOf('<input type="text" id="x">')).length, 1);
   assert.equal(checkFormLabels(tokensOf('<textarea id="y"></textarea>')).length, 1);
   assert.equal(checkFormLabels(tokensOf('<select id="z"></select>')).length, 1);
+  assert.equal(checkFormLabels(tokensOf('<input type="text" aria-label="">')).length, 1);
+  assert.equal(checkFormLabels(tokensOf('<input type="text" aria-labelledby="missing">')).length, 1);
 });
 
 test('checkFormLabels: exempts hidden/submit/button/reset/image inputs', () => {
@@ -76,6 +88,14 @@ test('checkAriaHiddenFocusable: flags a focusable element inside aria-hidden="tr
   assert.deepEqual(
     checkAriaHiddenFocusable(tokensOf('<button>outside, fine</button>')),
     []
+  );
+  assert.equal(
+    checkAriaHiddenFocusable(tokensOf('<button aria-hidden="true">hidden itself</button>')).length,
+    1
+  );
+  assert.equal(
+    checkAriaHiddenFocusable(tokensOf('<span aria-hidden="true" tabindex="0">focusable span</span>')).length,
+    1
   );
 });
 

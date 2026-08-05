@@ -48,6 +48,21 @@ test('scanText: does not flag the real disclaimer sentence', () => {
   assert.deepEqual(findings, []);
 });
 
+test('scanText: a disclaimer cannot hide a contradictory promise later in the sentence', () => {
+  const findings = scanText('We do not promise miracles, but this will increase your rating.');
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].patternId, 'will-raise-rating');
+});
+
+test('scanText: "no matter what" and "not only" are not treated as claim negation', () => {
+  assert.equal(scanText('No matter what, you will gain 200 Elo.').length, 1);
+  assert.equal(scanText('This will not only increase your rating but also save time.').length, 1);
+});
+
+test('scanText: does not confuse generic points with rating points', () => {
+  assert.deepEqual(scanText('This exercise lets you earn 100 practice points.'), []);
+});
+
 test('scanText: does not flag incidental, non-promising mentions of rating', () => {
   const findings = scanText(
     'The seed reader remains stuck near 600 rating on a defined pool. This book is written for a 400-1200 rating band.'
@@ -55,10 +70,12 @@ test('scanText: does not flag incidental, non-promising mentions of rating', () 
   assert.deepEqual(findings, []);
 });
 
-test('isNegated: true only when negation and "promise" co-occur', () => {
-  assert.equal(isNegated('No chapter promises a specific rating improvement.'), true);
-  assert.equal(isNegated('This chapter promises a specific rating improvement.'), false);
-  assert.equal(isNegated('No chapter mentions ratings at all.'), false);
+test('isNegated: applies a nearby negation but not one cancelled by a contrast', () => {
+  const denied = 'We do not guarantee a rating improvement.';
+  assert.equal(isNegated(denied, denied.indexOf('guarantee')), true);
+  const contradicted = 'We do not promise miracles, but this will increase your rating.';
+  assert.equal(isNegated(contradicted, contradicted.indexOf('will increase')), false);
+  assert.equal(isNegated('This will increase your rating.', 5), false);
 });
 
 // ---------------------------------------------------------------------------

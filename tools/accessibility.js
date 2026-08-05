@@ -13,18 +13,21 @@
  *
  * For every *.html file under a root directory (default: site/), checks:
  *
- *   - every `<nav>` has an accessible name (`aria-label`/`aria-labelledby`);
+ *   - every `<nav>` has a non-empty accessible-name attribute
+ *     (`aria-label`, or `aria-labelledby` resolving to existing ids);
  *   - every form control (`<input>` other than hidden/submit/button/
  *     reset/image, `<textarea>`, `<select>`) has an accessible name: a
  *     `<label for="...">` referencing its id, an ancestor `<label>`
- *     (implicit labelling), `aria-label`, or `aria-labelledby`;
+ *     (implicit labelling), a non-empty `aria-label`, or an
+ *     `aria-labelledby` list resolving to existing ids;
  *   - every `<img>` has an `alt` attribute (`alt=""` is fine for decorative
  *     images — the point is that it must be an explicit decision, not an
  *     omission);
  *   - heading levels never skip (e.g. `<h1>` directly to `<h3>`);
- *   - no interactive element (`<a>` with an `href`, `<button>`, `<input>`,
- *     `<textarea>`, `<select>`) sits inside an `aria-hidden="true"`
- *     subtree, which would hide it from assistive technology while leaving
+ *   - no interactive/focusable element (`<a>` with an `href`, `<button>`,
+ *     `<input>`, `<textarea>`, `<select>`, non-negative `tabindex`, or
+ *     `contenteditable`) has `aria-hidden="true"` itself or sits inside such
+ *     a subtree, which would hide it from assistive technology while leaving
  *     it reachable by keyboard/mouse.
  */
 
@@ -41,9 +44,21 @@ function relPath(p) {
 
 function checkNavLabels(tokens) {
   const errors = [];
+  const ids = new Set(
+    tokens
+      .filter((t) => !t.closing && t.attributes.has('id'))
+      .map((t) => t.attributes.get('id'))
+      .filter(Boolean)
+  );
   for (const t of tokens) {
     if (t.closing || t.name !== 'nav') continue;
-    if (!t.attributes.get('aria-label') && !t.attributes.get('aria-labelledby')) {
+    const ariaLabel = (t.attributes.get('aria-label') || '').trim();
+    const labelledBy = (t.attributes.get('aria-labelledby') || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    const labelledByResolves = labelledBy.length > 0 && labelledBy.every((id) => ids.has(id));
+    if (!ariaLabel && !labelledByResolves) {
       errors.push('<nav> is missing an "aria-label" or "aria-labelledby"');
     }
   }
@@ -55,6 +70,12 @@ const NON_LABELLABLE_INPUT_TYPES = new Set(['hidden', 'submit', 'button', 'reset
 
 function checkFormLabels(tokens) {
   const errors = [];
+  const ids = new Set(
+    tokens
+      .filter((t) => !t.closing && t.attributes.has('id'))
+      .map((t) => t.attributes.get('id'))
+      .filter(Boolean)
+  );
   const labelForIds = new Set();
   for (const t of tokens) {
     if (!t.closing && t.name === 'label' && t.attributes.has('for')) {
@@ -75,7 +96,14 @@ function checkFormLabels(tokens) {
       const exempt = t.name === 'input' && NON_LABELLABLE_INPUT_TYPES.has(type);
       if (!exempt) {
         const id = t.attributes.get('id');
-        const hasAria = t.attributes.has('aria-label') || t.attributes.has('aria-labelledby');
+        const ariaLabel = (t.attributes.get('aria-label') || '').trim();
+        const labelledBy = (t.attributes.get('aria-labelledby') || '')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        const hasAria = Boolean(ariaLabel) || (
+          labelledBy.length > 0 && labelledBy.every((labelId) => ids.has(labelId))
+        );
         const labelledByFor = Boolean(id) && labelForIds.has(id);
         const insideLabel = openStack.includes('label');
         if (!hasAria && !labelledByFor && !insideLabel) {
@@ -137,13 +165,19 @@ function checkAriaHiddenFocusable(tokens) {
       continue;
     }
 
+    const tabIndex = t.attributes.get('tabindex');
+    const hasFocusableTabIndex = tabIndex !== undefined && tabIndex.trim() !== '-1';
+    const isContentEditable = t.attributes.has('contenteditable') &&
+      (t.attributes.get('contenteditable') || '').toLowerCase() !== 'false';
     const isInteractive =
-      t.name === 'a' ? t.attributes.has('href') : INTERACTIVE_TAGS.has(t.name);
-    if (isInteractive && hiddenDepth > 0) {
+      (t.name === 'a' ? t.attributes.has('href') : INTERACTIVE_TAGS.has(t.name)) ||
+      hasFocusableTabIndex ||
+      isContentEditable;
+    const isHiddenTrue = (t.attributes.get('aria-hidden') || '').toLowerCase() === 'true';
+    if (isInteractive && (hiddenDepth > 0 || isHiddenTrue)) {
       errors.push(`<${t.name}> is focusable but sits inside an aria-hidden="true" region`);
     }
 
-    const isHiddenTrue = (t.attributes.get('aria-hidden') || '').toLowerCase() === 'true';
     if (!t.selfClosing && !VOID_ELEMENTS.has(t.name)) {
       stack.push({ name: t.name, hiddenTrue: isHiddenTrue });
       if (isHiddenTrue) hiddenDepth += 1;

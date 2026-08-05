@@ -24,9 +24,9 @@
  * and events, stratified by rating band with sample size and exclusions
  * stated alongside every count (POLICIES.md §4). It does not itself label
  * any learner-diagnosis hypothesis Supported/Contradicted/Unresolved —
- * that judgement requires human audit and is recorded in analysis/AUDIT.md,
- * not computed here (NFR-4: derived analysis and manual audit must stay
- * distinguishable, never silently merged).
+ * that judgement requires review. analysis/AUDIT.md is an AI-prepared audit
+ * candidate and analysis/audit-status.json records whether a named human has
+ * signed it off (NFR-4: derived analysis and manual audit stay distinct).
  */
 
 const fs = require('fs');
@@ -50,6 +50,7 @@ function loadRawRecords(manifest) {
     id: entry.id,
     source: entry.source,
     exampleType: entry.exampleType,
+    contributorKeys: entry.contributorKeys,
     pgnText: fs.readFileSync(path.join(REPO_ROOT, entry.pgnFile), 'utf8'),
   }));
 }
@@ -74,7 +75,7 @@ function summariseGame(manifestEntry, headers, analysisResult) {
   if (!analysisResult.ok) {
     return { ...base, ok: false, errors: analysisResult.errors };
   }
-  const forcingMissed = analysisResult.analysis.forcingMoves.filter(
+  const forcingOptionsUnplayed = analysisResult.analysis.forcingMoves.filter(
     (row) => !row.playedWasForcing && row.forcingAlternatives.length > 0
   );
   return {
@@ -82,9 +83,10 @@ function summariseGame(manifestEntry, headers, analysisResult) {
     ok: true,
     plyCount: analysisResult.analysis.plyCount,
     finalMaterialBalance: analysisResult.analysis.finalMaterialBalance,
+    captureSummary: analysisResult.analysis.captureSummary,
     materialEvents: analysisResult.analysis.materialEvents,
-    forcingMissed,
-    forcingMissedCount: forcingMissed.length,
+    forcingOptionsUnplayed,
+    forcingOptionsUnplayedCount: forcingOptionsUnplayed.length,
     openingExit: analysisResult.analysis.openingExit,
     clock: analysisResult.analysis.clock,
   };
@@ -98,8 +100,8 @@ function buildBandSummary(games) {
       gameCount: bandGames.length,
       gamesWithAnyMaterialEvent: bandGames.filter((g) => g.materialEvents.length > 0).length,
       materialEventCount: bandGames.reduce((sum, g) => sum + g.materialEvents.length, 0),
-      gamesWithForcingMissed: bandGames.filter((g) => g.forcingMissedCount > 0).length,
-      forcingMissedCount: bandGames.reduce((sum, g) => sum + g.forcingMissedCount, 0),
+      gamesWithUnplayedForcingOptions: bandGames.filter((g) => g.forcingOptionsUnplayedCount > 0).length,
+      unplayedForcingOptionCount: bandGames.reduce((sum, g) => sum + g.forcingOptionsUnplayedCount, 0),
       gamesWithClockData: bandGames.filter((g) => g.clock.hasClockData).length,
       gamesWithBothSidesCastled: bandGames.filter(
         (g) => g.openingExit.white.castledPly !== null && g.openingExit.black.castledPly !== null
@@ -151,7 +153,7 @@ function buildReport() {
       'material-accounting',
       'forcing-move-generation',
       'clock-metadata-when-present',
-      'human-audit (see analysis/AUDIT.md, not computed by this file)',
+      'audit-candidate (see analysis/AUDIT.md; human sign-off is recorded separately)',
     ],
     corpusManifest: 'data/fixtures/corpus/manifest.json',
     sourcesRegistry: 'data/fixtures/corpus/sources.json',
@@ -166,11 +168,11 @@ function buildReport() {
     bandSummary,
     qualitativeSeedGame,
     limitations: [
-      'The comparative corpus here is a small, constructed fixture set (POLICIES.md §4 "constructed ... to exercise a specific checker property"), not a sample drawn from src-durge2025-dataset: that third-party workbook was not locally acquired in this environment (see data/fixtures/corpus/sources.json and analysis/README.md). No statistic below should be read as describing the real Chess.com 400-1200/10+0 population.',
+      'The comparative corpus is a deterministic convenience sample of eight anonymised rows derived from src-durge2025-dataset, not a random or population-representative sample. Findings describe these eight games only.',
       'Material-event classification is a narrow two-ply lookback over capture squares and values, not a full static-exchange evaluation; it can misjudge multi-move combinations and never claims to explain why a move was played (FR-12).',
-      'Forcing-move counts include every legal capture or check, regardless of whether taking it would actually have been good — "available" is not "recommended".',
-      'Clock metadata is present only for the two fixtures that carry %clk comments; its absence elsewhere is recorded honestly as "not available", not treated as zero.',
-      'Sample size is tiny (8 primary games) and was not drawn by any random process — it validates the workflow, per DECISIONS.md, and is not population-representative.',
+      'Forcing-option counts include every legal capture or check, regardless of whether taking it would actually have been good — "available and unplayed" is not "missed" or "recommended".',
+      'The source workbook does not carry per-move %clk comments, so clock-based learner hypotheses remain unresolved rather than being inferred from termination text.',
+      'Sample size is tiny (8 primary games), selected by predeclared strata/outcome/termination quotas and a deterministic row hash. It validates the workflow and challenges hypotheses; it is not population-representative.',
     ],
   };
 }

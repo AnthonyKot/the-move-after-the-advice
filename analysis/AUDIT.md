@@ -1,242 +1,123 @@
-# Corpus analysis: human audit
+# Corpus analysis audit candidate
 
-Status: initial audit for Task #5, EPIC-01-FOUNDATIONS.md "Initial analysis
-and manual audit". This is a human (reviewer) audit of the machine-readable
-result in [`corpus-analysis-results.json`](corpus-analysis-results.json),
-produced by `tools/build-corpus-analysis.js` from the committed fixtures in
-[`data/fixtures/corpus/`](../data/fixtures/corpus/). See
-[`README.md`](README.md) for what the workflow proves and does not prove,
-and read that "Limitations" section before this one — every finding below
-inherits it.
+**Review status: PENDING HUMAN SIGN-OFF.** Prepared by Codex (AI) on
+2026-08-06 from the deterministic output. This document is not a human audit
+until the sign-off block at the end names a human reviewer and records an
+acceptance decision. See `audit-status.json` for the machine-readable state.
 
-Every claim below carries exactly one of the four POLICIES.md §7 labels
-(`Observed`, `Research-backed`, `Inferred`, `Hypothesis`), so raw evidence,
-derived analysis, manual audit, and hypothesis stay distinguishable
-(NFR-4) rather than silently merged.
+## 1. Evidence inspected
 
-## 1. Sample and exclusions
+The primary sample contains eight anonymised, legally replayed 10+0 games,
+two in each lower-player rating band. It includes White wins, Black wins,
+draws, checkmate, resignation, timeout, repetition, and insufficient-material
+terminations [Observed: src-durge2025-dataset and the eight
+src-durge2025-allgames-* records in data/fixtures/corpus/sources.json].
 
-Of 15 raw fixture records considered, 8 were included in the primary
-sample (2 per DECISIONS.md rating-band stratum: 400-599, 600-799, 800-999,
-1000-1200) and 7 were excluded, each for exactly one isolated,
-self-documented reason
-[Observed: data/fixtures/corpus/manifest.json cross-checked against
-`corpus-analysis-results.json`'s `sampling` object]:
+Seven additional records were excluded for one declared boundary each,
+including the owner-supplied 5+0 seed game
+[Observed: data/fixtures/corpus/manifest.json and
+analysis/corpus-analysis-results.json → sampling].
 
-| Excluded fixture | Reason |
-|---|---|
-| `exclusion-wrong-event` | `Event` was not `"Live Chess"` |
-| `exclusion-rating-out-of-band` | a rating was outside [400, 1200] |
-| `exclusion-wrong-time-control-seed` | `TimeControl` was `"300"`, not `"600"` — **this is the real owner-supplied seed game**, correctly excluded from the primary sample per DECISIONS.md |
-| `exclusion-bot-flagged` | the record was bot-flagged |
-| `exclusion-illegal-pgn` | the move sequence did not parse/replay legally |
-| `exclusion-missing-termination` | the `Termination` header was missing |
-| `exclusion-duplicate-contributor-cap` | a third game from a username already at the 2-game cap |
+The sample is deterministic but tiny and quota-selected. Findings below
+describe these eight games only, not Chess.com's 400-1200 population
+[Inferred: from the Observed sample size and selection process documented in
+data/fixtures/corpus/README.md].
 
-This is the fixture corpus described in `data/fixtures/corpus/README.md` —
-**constructed**, not a real sample of `src-durge2025-dataset` (see
-`analysis/README.md` "Limitations"). Every count and rate below states its
-denominator here and nowhere else needs to be trusted separately
-(POLICIES.md §4).
+## 2. End-to-end classification proposed for human confirmation
 
-## 2. One classification, audited end to end
+**Game:** `durge-400-599-b`, source `src-durge2025-allgames-10818`.
+**Candidate:** immediate capture at ply 10, `5...Kxf7`, attributed to White.
 
-**Fixture:** `comparative-600-799-a`
-(`src-fixture-corpus-comparative-600-799-a`), White 610 / Black 780.
-**Classification under audit:** the `hung-piece` material event at ply 8.
+Relevant sequence:
 
-**PGN:** `1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. Ng5 hxg5 0-1`
-
-Walking through it by hand, ply by ply, against the position after each
-move:
-
-1. `1. e4 e5 2. Nf3 Nc6 3. Bc4` — an ordinary Italian-style opening. No
-   piece is attacked.
-2. `3... h6` — Black plays a flank pawn move. It does not capture and does
-   not itself put anything en prise.
-3. `4. Ng5` — White's knight jumps from f3 to g5 (ply 7). This is **not** a
-   capture (g5 was empty). Critically, g5 is attacked by Black's h6 pawn,
-   played on the *previous* ply, and nothing White controls defends g5:
-   White's bishop is on c4 (does not reach g5), and no other White piece is
-   in range. The knight is therefore already hanging the moment it lands.
-4. `4... hxg5` (ply 8) — Black's h-pawn captures the knight. This is a
-   capture whose target square (g5) is exactly the square White's own
-   previous move (ply 7, `Ng5`) moved *to*, and that previous move was
-   **not itself a capture**. By `classifyMaterialEvents`'s definition
-   (`tools/corpus-analysis.js`), this is exactly the `hung-piece` case: a
-   piece was placed on a square and taken, uncontested, on the very next
-   ply.
-
-Checked against the machine output
-(`corpus-analysis-results.json → primarySampleGames[id="comparative-600-799-a"] → materialEvents`):
-
-```json
-{
-  "ply": 8,
-  "san": "hxg5",
-  "capturedBy": "black",
-  "attributedTo": "white",
-  "valueLost": 3,
-  "type": "hung-piece",
-  "square": "g5"
-}
+```text
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Ng5 f6 5. Nf7 Kxf7
 ```
 
-This matches the hand walkthrough exactly: a knight (value 3) was captured
-on g5, attributed to White (the side that moved there without capturing),
-classified `hung-piece`
-[Observed: src-fixture-corpus-comparative-600-799-a — a manually re-derived,
-independent verification of `tools/corpus-analysis.js`'s output for this
-one fixture, not merely a re-print of it].
+Manual replay:
 
-**What this audit does *not* claim:** it does not claim White's 4.Ng5 was
-played *because* White missed the h6-pawn's attack, only that the capture
-is mechanically consistent with an uncontested hang. The reason for the
-move is unknown and unknowable from move-list data alone — the same
-boundary `analysis/README.md` states for this whole workflow
-[Inferred: from the Observed capture sequence above; no claim is made about
-White's reasoning, per FR-12].
+1. White's knight begins on g1, reaches f3 and then g5.
+2. Black plays `4...f6`, moving the f7 pawn to f6 and leaving f7 empty.
+3. White plays `5.Nf7`, moving the knight from g5 to the now-empty f7 square;
+   this move captures nothing.
+4. Black immediately plays the legal `5...Kxf7`, capturing that knight.
+5. The machine output records a value-three `immediate-capture` candidate at
+   ply 10, matching the move sequence exactly
+   [Observed: src-durge2025-allgames-10818 and
+   corpus-analysis-results.json → primarySampleGames[id="durge-400-599-b"]].
 
-## 3. Per-band findings
+This proves only that a knight moved to an empty square and was captured on
+the next ply. It does not prove that the move was irrational, that White failed
+to calculate, or that no compensation existed
+[Inferred: the sequence is Observed; intent and full positional value are not].
 
-| Band | Games | Material events | Missed forcing-move instances | Both sides castled | Games with clock data |
-|---|---|---|---|---|---|
-| 400-599 | 2 | 3 (both games) | 1 | 0 | 1 |
-| 600-799 | 2 | 1 (1 game) | 12 (both games) | 1 | 0 |
-| 800-999 | 2 | 0 | 0 | 0 | 0 |
-| 1000-1200 | 2 | 0 | 19 (both games) | 1 | 1 |
+**Human-review question:** does the source PGN and reconstructed position agree
+with all five statements above, and is “immediate material-loss sequence” an
+honest description without calling it an engine-verified blunder?
 
-[Observed: corpus-analysis-results.json → bandSummary, cross-checked
-against primarySampleGames for each band above]
+## 3. Mechanical sample summary
 
-Two things stand out enough to note explicitly, each labelled for what it
-actually is:
+| Band | Games | Immediate material candidates | Available-but-unplayed forcing options | Both sides castled | Games with `%clk` |
+|---|---:|---:|---:|---:|---:|
+| 400-599 | 2 | 2 | 9 | 0 | 0 |
+| 600-799 | 2 | 8 | 60 | 1 | 0 |
+| 800-999 | 2 | 7 | 66 | 0 | 0 |
+| 1000-1200 | 2 | 8 | 64 | 2 | 0 |
 
-- Both 400-599 games show a material event (the `comparative-400-599-a`
-  Scholar's-mate-pattern capture, and the `comparative-400-599-b`
-  queen-for-pawn `value-losing-recapture`, worth 8) — a queen-for-pawn
-  swing is the largest single-event material loss anywhere in this corpus
-  [Observed: corpus-analysis-results.json → primarySampleGames].
-- The seed game (see §4) shows the *same* white player offering the
-  identical repeated forcing move (`Qxd6`) as an unplayed alternative ten
-  separate times across the game, and eventually loses the queen to a
-  same-square recapture in the final position
-  [Observed: exclusion-wrong-time-control-seed's analysis in
-  corpus-analysis-results.json → qualitativeSeedGame]. This is the single
-  strongest *qualitative* signal in this whole corpus for a "missed
-  forcing move" pattern, but it is one blitz game from one player, not
-  primary-sample evidence — see §4.
+[Observed: corpus-analysis-results.json → bandSummary].
 
-## 4. The qualitative seed game (excluded from the primary sample)
+These are candidate counts, not error rates. In particular, the forcing-option
+column counts legal captures/checks that existed but were not played; it does
+not say those moves were good or that the player overlooked them
+[Inferred: from the Observed legal-move enumeration and the analyzer's stated
+non-evaluative method].
 
-`corpus-analysis-results.json → qualitativeSeedGame` analyses the real,
-owner-supplied seed game (`src-seed-172020746012`) purely for qualitative,
-boundary-testing interest. It is **excluded from every count in §3 and §5**
-per DECISIONS.md — it is 5+0 blitz, not 10+0.
+## 4. Proposed hypothesis verdicts
 
-For that one game only: White (636) had a legal forcing alternative
-available and unplayed at 11 of the 19 plies White moved — 10 of those 11
-specifically offering the same move, `Qxd6` — castled only on move 15
-(ply 29, queenside), and the game ends with White's queen captured by a
-same-square recapture after a long tactical sequence, finishing material
-19-28 in Black's favour
-[Observed: src-seed-172020746012, corpus-analysis-results.json →
-qualitativeSeedGame]. This is consistent with — but does not, on one game,
-establish — the "missed forcing move" and "delayed castling" hypotheses
-below
-[Inferred: from the Observed sequence in src-seed-172020746012; a single
-blitz game cannot establish a general pattern for the 10+0 seed learner].
+These verdicts are deliberately scoped so Supported and Contradicted mean
+“supported/contradicted by this eight-game sample,” never a population claim.
+They remain proposed until human sign-off.
 
-## 5. Learner-diagnosis hypotheses
+### H1 — At least one sampled game contains an immediate material-loss sequence
 
-Per FR-8 and the Epic's "Corpus analysis" acceptance criteria, each
-candidate hypothesis below (drawn from ROADMAP.md's Part I/II slogans) is
-marked exactly one of **Supported**, **Contradicted**, or **Unresolved**
-against this workflow's small, constructed corpus plus the one qualitative
-seed game.
+**Supported (sample only).** `durge-400-599-b` contains the knight sequence
+audited in §2 [Observed: src-durge2025-allgames-10818]. Generalising its
+frequency to learners in the rating band remains a separate hypothesis
+[Hypothesis: testable with a larger deterministic sample and the same manual
+confirmation protocol].
 
-### H1 — "Learners in this band lose material in one uncontested move"
-(maps to ROADMAP.md Part I, "Stop blundering")
+### H2 — An unplayed legal check or capture means the player failed to consider it
 
-**Unresolved.** Material events did occur in half the primary-sample games
-(3 of 8), concentrated in the lower two bands (400-599, 600-799) and absent
-in the upper two (800-999, 1000-1200)
-[Observed: corpus-analysis-results.json → bandSummary]. That pattern is
-suggestive but the corpus is constructed, not sampled from real play, and
-each band has only two games — far too small to support or refute a rate
-claim about real players
-[Hypothesis: testable by re-running this exact workflow once
-src-durge2025-dataset is actually acquired and sampled per DECISIONS.md's
-inclusion criteria, comparing material-event rate across the same four
-bands with a real denominator].
+**Unresolved.** The analyzer can prove only that an option existed and was not
+played. It cannot observe consideration or judge the option's quality
+[Hypothesis: testable only with think-aloud/annotation evidence or a separately
+approved move-quality method, not move-list legality alone].
 
-### H2 — "Learners decline available forcing moves (checks/captures)"
-(maps to ROADMAP.md Part I, "Checks, captures, threats")
+### H3 — Every game in this sample shows both players delaying castling beyond move ten
 
-**Supported**, narrowly, by the one classification this Task can support
-with an end-to-end audit: `comparative-1000-1200-a`'s ply 12 (`6...Bb6`)
-mechanically declines a legal, free capture (`Bxb4`) that was available
-[Observed: corpus-analysis-results.json →
-primarySampleGames[id="comparative-1000-1200-a"] → forcingMissed, ply 12]
-— manually confirmed by replaying the position after `6. b4`: Black's
-bishop on c5 could play `Bxb4` (nothing prevents it; the move is in
-`tools/corpus-analysis.js`'s own legal-forcing-move list for that ply), and
-Black played `Bb6` instead. The same pattern recurs, far more dramatically,
-in the qualitative seed game (§4, ten declined `Qxd6` opportunities)
-[Observed: src-seed-172020746012]. This is real, Observed evidence that the
-*option* is being declined in both the constructed fixture and the one real
-game available; it is **not** evidence about *why*, nor about how often
-real 10+0 players in this band do the same
-[Inferred: from the two Observed instances above; generalising beyond them
-requires the real dataset, per H1's Hypothesis note].
+**Contradicted (sample only).** In `durge-1000-1200-a`, White castles on ply 7
+and Black on ply 10; `durge-1000-1200-b` also has White castling on ply 7
+[Observed: corpus-analysis-results.json → openingExit]. This counterexample
+contradicts the universal sample claim, but does not establish a population
+distribution.
 
-### H3 — "Learners exit the opening late (delayed castling/development)"
-(maps to ROADMAP.md Part II, "Control the centre" / "Castle early")
+### H4 — Material-loss candidates occur more often under low-clock conditions
 
-**Unresolved**, and partially contradicted by this corpus's own contrast
-fixtures. Two primary-sample games do castle both sides at a conventional
-point (ply 9/13-14)
-[Observed: corpus-analysis-results.json → primarySampleGames,
-comparative-600-799-b and comparative-1000-1200-a], and one
-(`comparative-800-999-b`) reaches full minor-piece development on both
-sides (ply 11/12) without castling at all — a case this workflow can
-observe but not judge, since "fully developed" and "castled" are two
-different, independently tracked markers, not a single verdict
-[Observed: corpus-analysis-results.json →
-primarySampleGames[id="comparative-800-999-b"] → openingExit]. The
-qualitative seed game castles very late (ply 29 of 38) after most of its
-material swings had already happened, which is *consistent with* a "late
-exit" story for that one game
-[Inferred: from the Observed castledPly in src-seed-172020746012], but
-eight small constructed games plus one blitz game cannot establish a
-band-wide pattern
-[Hypothesis: testable with a real 10+0 sample, comparing castledPly/
-fullyDevelopedPly distributions across bands].
+**Unresolved.** None of the eight derived PGNs contains per-move `%clk`
+metadata. Timeout termination alone does not reveal the clock at earlier moves
+[Observed: corpus-analysis-results.json → clock; Hypothesis: testable with a
+clock-bearing 10+0 source sampled under the same policy].
 
-### H4 — "Learners blunder more under time pressure"
-(maps to ROADMAP.md Part I, "Slow down")
+## 5. Human sign-off
 
-**Unresolved — insufficient data**, honestly. Clock metadata (`%clk`) is
-present for only 2 of the 8 primary-sample games and for neither game with
-a `value-losing-recapture`/`hung-piece` event at low remaining time
-[Observed: corpus-analysis-results.json → primarySampleGames, `clock`
-fields]. The seed game (blitz, out of the primary sample) carries no clock
-comments at all
-[Observed: research/seed-game-172020746012.pgn has no `%clk` annotations].
-This workflow's clock-metadata code path is exercised and correct (see
-`tools/corpus-analysis.test.js`), but there is currently not enough
-clock-bearing data, real or constructed, to support or contradict this
-hypothesis at all
-[Hypothesis: testable once real 10+0 games with `%clk` comments are
-sampled — Chess.com's own PGN export for rated games typically includes
-them, unlike this Task's owner-supplied seed export].
+Complete only after directly checking the source record, PGN, generated JSON,
+and §2 board sequence.
 
-## 6. What this audit does not establish
+- Human reviewer: **PENDING**
+- Review date: **PENDING**
+- Decision (`ACCEPT` or `REJECT`): **PENDING**
+- Notes: **PENDING**
 
-None of §5's verdicts should be read past what they say. This is a
-workflow-validation exercise over a tiny, constructed corpus plus one real
-blitz game, exactly as DECISIONS.md's "Known limitations" and this
-directory's `README.md` describe. In particular, this audit does **not**
-claim to know the seed learner's dominant error class (explicitly out of
-scope per EPIC-01-FOUNDATIONS.md and the PRD's Out of Scope section), and
-no rating-improvement claim is made or implied anywhere above.
+Until these fields are completed consistently with `audit-status.json`, this
+artifact is an audit candidate and cannot satisfy the human-audit acceptance
+criterion by itself.

@@ -164,12 +164,13 @@ must be stated rather than implied.
   It is now pinned at **1.4.0** (see "Implementation policy" above); this
   limitation is about trusting a third-party library's correctness, not
   about the pin being undecided.
-- **This record does not yet pin a SHA-256 for the comparative dataset
-  acquisition.** That is deferred to the Task that first acquires the
-  dataset, per the pinning and retention rules in
-  [POLICIES.md](POLICIES.md); until then, "pinned" describes the policy for
-  that dataset, not yet a recorded value. (The `chess.js` pin, by contrast,
-  is recorded above.)
+- **The comparative workbook is checksum-pinned but deliberately absent from
+  the repository.** Task #5 re-acquired it on 2026-08-06, verified its
+  15,431,242-byte size and SHA-256
+  `5ba5594427dc01ecb3a70d96698b24d0b8bd9540abd9a60dfdf813db0d503ab1`,
+  derived eight minimal anonymised fixtures, and discarded the temporary raw
+  copy. Reproduction therefore requires optional network acquisition before
+  the committed offline gate can be compared with the source workbook.
 
 ## Revisit triggers
 

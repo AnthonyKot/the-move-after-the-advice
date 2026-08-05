@@ -1,0 +1,13 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[WhiteElo "609"]
+[BlackElo "508"]
+[TimeControl "600"]
+[Termination "White won by checkmate"]
+
+1. e4 a5 2. Qh5 Ra6 3. Bc4 Rc6 4. Qxf7# 1-0

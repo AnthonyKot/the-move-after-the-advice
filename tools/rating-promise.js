@@ -8,7 +8,7 @@
  * EPIC-01-FOUNDATIONS.md Task #6. Scans the *visible text* (tags stripped,
  * entities decoded — see tools/html-parser.js's htmlToText) of every page
  * for sentence-level patterns that assert a specific, unqualified rating
- * improvement: a numeric point/Elo gain tied to a gain verb, a specific
+ * improvement: a numeric rating-point/Elo gain tied to a gain verb, a specific
  * numeric rating target, a "guarantee" tied to rating, or an unqualified
  * "your rating will ...".
  *
@@ -17,6 +17,8 @@
  * page's prose is tasteful. A sentence that both matches a promise pattern
  * and explicitly negates a promise (e.g. about.html's "No chapter promises
  * a specific rating improvement.") is not flagged — see isNegated().
+ * Negation is evaluated against each matched claim rather than exempting an
+ * entire sentence that can contain a disclaimer followed by a promise.
  */
 
 const fs = require('fs');
@@ -34,8 +36,8 @@ const PROMISE_PATTERNS = [
   {
     id: 'numeric-gain-verb',
     regex:
-      /\b(gain|gains|gained|add|adds|added|earn|earns|earned|boost|boosts|boosted|raise|raises|raised|increase|increases|increased)\b[^.?!\n]{0,40}?\b\d{2,4}\+?\s*(elo|points?|rating points?)\b/i,
-    describe: 'a numeric rating/point gain tied to a gain verb',
+      /\b(gain|gains|gained|add|adds|added|earn|earns|earned|boost|boosts|boosted|raise|raises|raised|increase|increases|increased)\b[^.?!\n]{0,40}?\b\d{2,4}\+?\s*(elo|rating points?)\b/i,
+    describe: 'a numeric rating-point/Elo gain tied to a gain verb',
   },
   {
     id: 'reach-numeric-rating',
@@ -49,7 +51,7 @@ const PROMISE_PATTERNS = [
   },
   {
     id: 'will-raise-rating',
-    regex: /\bwill\s+(raise|boost|increase|improve|skyrocket)\s+your\s+rating\b/i,
+    regex: /\bwill\s+(?:not\s+only\s+)?(raise|boost|increase|improve|skyrocket)\s+your\s+rating\b/i,
     describe: 'an unqualified "will [verb] your rating"',
   },
   {
@@ -60,13 +62,26 @@ const PROMISE_PATTERNS = [
 ];
 
 /**
- * True if `sentence` explicitly negates a promise (e.g. "No chapter
- * promises a specific rating improvement", "does not promise ..."), so a
- * disclaimer sentence that happens to contain promise-adjacent words is
- * never flagged as the violation it is warning against.
+ * True if the text immediately before one matched claim negates it. A
+ * contrast word after the negation ("not guaranteed, but it will...") ends
+ * that protection so a contradictory positive claim is still detected.
  */
-function isNegated(sentence) {
-  return /\bpromis/i.test(sentence) && /\b(no|not|never|n't|cannot|can't)\b/i.test(sentence);
+function isNegated(sentence, matchIndex = sentence.length) {
+  const rawPrefix = sentence.slice(Math.max(0, matchIndex - 60), matchIndex);
+  const clauseBoundary = Math.max(
+    rawPrefix.lastIndexOf(','),
+    rawPrefix.lastIndexOf(';'),
+    rawPrefix.lastIndexOf(':')
+  );
+  const prefix = rawPrefix.slice(clauseBoundary + 1);
+  const negation = /\b(no|not|never|cannot|can't|won't|doesn't|isn't|aren't|n't)\b/ig;
+  let lastNegation = null;
+  for (const match of prefix.matchAll(negation)) lastNegation = match;
+  if (!lastNegation) return false;
+
+  const afterNegation = prefix.slice(lastNegation.index + lastNegation[0].length);
+  if (/^\s+only\b/i.test(afterNegation)) return false;
+  return !/\b(but|however|yet|although|though)\b/i.test(afterNegation);
 }
 
 function splitSentences(text) {
@@ -83,9 +98,10 @@ function splitSentences(text) {
 function scanText(text) {
   const findings = [];
   for (const sentence of splitSentences(text)) {
-    if (isNegated(sentence)) continue;
     for (const pattern of PROMISE_PATTERNS) {
-      if (pattern.regex.test(sentence)) {
+      const match = pattern.regex.exec(sentence);
+      pattern.regex.lastIndex = 0;
+      if (match && !isNegated(sentence, match.index)) {
         findings.push({ sentence, patternId: pattern.id, describe: pattern.describe });
       }
     }

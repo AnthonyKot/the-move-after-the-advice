@@ -1,0 +1,15 @@
+{
+  "status": "pending-human-signoff",
+  "preparedBy": "Codex (AI)",
+  "preparedAt": "2026-08-06",
+  "humanReviewer": null,
+  "reviewedAt": null,
+  "decision": null,
+  "artifact": "analysis/AUDIT.md",
+  "requiredChecks": [
+    "Confirm the source record and PGN resolve to the same derived AllGames row.",
+    "Replay the section 2 move sequence and confirm the immediate-capture description.",
+    "Confirm Supported, Contradicted, and Unresolved verdicts are scoped to the eight-game sample.",
+    "Confirm no constructed fixture is used as Observed evidence about learners."
+  ]
+}

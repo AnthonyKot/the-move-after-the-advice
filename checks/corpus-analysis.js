@@ -30,11 +30,13 @@
 const fs = require('fs');
 const path = require('path');
 
-const { sampleCorpus } = require('../tools/corpus-sampling');
+const { sampleCorpus, validateCorpusProvenance } = require('../tools/corpus-sampling');
 const { checkDrift } = require('../tools/build-corpus-analysis');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const DEFAULT_MANIFEST = path.join(REPO_ROOT, 'data', 'fixtures', 'corpus', 'manifest.json');
+const AUDIT_PATH = path.join(REPO_ROOT, 'analysis', 'AUDIT.md');
+const AUDIT_STATUS_PATH = path.join(REPO_ROOT, 'analysis', 'audit-status.json');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -42,6 +44,32 @@ function readJson(file) {
 
 function relPath(p) {
   return path.relative(REPO_ROOT, p);
+}
+
+function validateAuditStatus(status, auditText) {
+  const errors = [];
+  if (!['pending-human-signoff', 'accepted'].includes(status.status)) {
+    errors.push(`unrecognised audit status: ${JSON.stringify(status.status)}`);
+  }
+  if (status.status === 'accepted') {
+    if (!status.humanReviewer || !status.reviewedAt || status.decision !== 'ACCEPT') {
+      errors.push('accepted audit needs humanReviewer, reviewedAt, and decision="ACCEPT"');
+    }
+  } else if (status.humanReviewer || status.reviewedAt || status.decision) {
+    errors.push('pending audit must not carry partial human acceptance fields');
+  }
+  if (!/PENDING HUMAN SIGN-OFF/.test(auditText) && status.status === 'pending-human-signoff') {
+    errors.push('pending audit must visibly disclose PENDING HUMAN SIGN-OFF');
+  }
+  if (/This is a human \(reviewer\) audit/.test(auditText)) {
+    errors.push('audit artifact falsely claims an unspecified human reviewer');
+  }
+  for (const verdict of ['Supported', 'Contradicted', 'Unresolved']) {
+    if (!new RegExp(`\\*\\*${verdict}(?: \\(sample only\\))?\\.`).test(auditText)) {
+      errors.push(`audit artifact has no explicit ${verdict} verdict`);
+    }
+  }
+  return errors;
 }
 
 /**
@@ -56,6 +84,7 @@ function checkManifestExpectations(manifestPath) {
     id: entry.id,
     source: entry.source,
     exampleType: entry.exampleType,
+    contributorKeys: entry.contributorKeys,
     pgnText: fs.readFileSync(path.join(REPO_ROOT, entry.pgnFile), 'utf8'),
   }));
   const sampling = sampleCorpus(rawRecords);
@@ -103,6 +132,14 @@ function parseArgs(argv) {
 function run(argv) {
   const { manifestPath } = parseArgs(argv);
   const results = checkManifestExpectations(manifestPath);
+  const manifest = readJson(manifestPath);
+  const sourcesPath = path.join(path.dirname(manifestPath), 'sources.json');
+  const provenanceErrors = fs.existsSync(sourcesPath)
+    ? validateCorpusProvenance(manifest, readJson(sourcesPath))
+    : [`sources registry is missing: ${relPath(sourcesPath)}`];
+  const auditErrors = fs.existsSync(AUDIT_STATUS_PATH) && fs.existsSync(AUDIT_PATH)
+    ? validateAuditStatus(readJson(AUDIT_STATUS_PATH), fs.readFileSync(AUDIT_PATH, 'utf8'))
+    : ['audit artifact or audit-status.json is missing'];
 
   for (const result of results) {
     const status = result.ok ? 'PASS' : 'FAIL';
@@ -110,6 +147,19 @@ function run(argv) {
     if (!result.ok) {
       for (const error of result.errors) console.log(`    - ${error}`);
     }
+  }
+
+  if (provenanceErrors.length === 0) {
+    console.log('[PASS] every corpus fixture satisfies its provenance contract');
+  } else {
+    console.log('[FAIL] corpus provenance contract');
+    for (const error of provenanceErrors) console.log(`    - ${error}`);
+  }
+  if (auditErrors.length === 0) {
+    console.log('[PASS] audit status is explicit and includes Supported/Contradicted/Unresolved verdicts');
+  } else {
+    console.log('[FAIL] corpus audit contract');
+    for (const error of auditErrors) console.log(`    - ${error}`);
   }
 
   const isDefaultManifest = path.resolve(manifestPath) === path.resolve(DEFAULT_MANIFEST);
@@ -127,7 +177,7 @@ function run(argv) {
   const failures = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failures.length}/${results.length} corpus fixtures reached their expected outcome.`);
 
-  return { results, failures, driftErrors };
+  return { results, failures, driftErrors, provenanceErrors, auditErrors };
 }
 
 function main(argv) {
@@ -139,9 +189,14 @@ function main(argv) {
     process.exitCode = 1;
     return;
   }
-  if (outcome.failures.length > 0 || outcome.driftErrors.length > 0) {
+  if (
+    outcome.failures.length > 0 ||
+    outcome.driftErrors.length > 0 ||
+    outcome.provenanceErrors.length > 0 ||
+    outcome.auditErrors.length > 0
+  ) {
     console.error(
-      `\ncorpus-analysis: ${outcome.failures.length} fixture(s) did not reach their expected outcome; ${outcome.driftErrors.length} generated file(s) drifted.`
+      `\ncorpus-analysis: ${outcome.failures.length} fixture outcome failure(s); ${outcome.provenanceErrors.length} provenance failure(s); ${outcome.auditErrors.length} audit failure(s); ${outcome.driftErrors.length} generated file(s) drifted.`
     );
     process.exitCode = 1;
   }
@@ -151,4 +206,4 @@ if (require.main === module) {
   main(process.argv.slice(2));
 }
 
-module.exports = { checkManifestExpectations, run, main };
+module.exports = { checkManifestExpectations, validateAuditStatus, run, main };

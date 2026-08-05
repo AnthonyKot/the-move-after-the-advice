@@ -28,10 +28,12 @@ The repository is at the Foundations stage. No chapter has been commissioned.
 - [ROADMAP.md](ROADMAP.md) records the gated pilot chapter and the
   provisional 21-chapter spine as non-binding references, separate from
   Foundations' committed scope.
+- [STATUS.md](STATUS.md) records completed Foundations work, verification
+  evidence, and the remaining human/publication gates.
 - [research/](research/) records source inspection and the owner-supplied seed
   PGN.
 - [analysis/](analysis/) holds the initial, engine-free corpus analysis
-  workflow's machine-readable result and human-audited artifact (see
+  workflow's machine-readable result and explicitly unsigned audit candidate (see
   "Corpus analysis" below).
 
 ## Delivery rule
@@ -111,7 +113,7 @@ engine-free corpus analysis workflow required by FR-8: no chess engine is
 used anywhere in it (DECISIONS.md "Analysis policy"). It relies only on
 legal move reconstruction (reusing `tools/chess-rules.js`), material
 accounting, forcing-move generation, clock metadata when present, and
-human audit.
+a separately recorded human audit gate.
 
 ```bash
 node tools/build-corpus-analysis.js          # (re)generates analysis/corpus-analysis-results.json
@@ -121,15 +123,15 @@ node checks/corpus-analysis.js               # gate: fixture expectations + drif
 
 runs the sampling policy (DECISIONS.md/POLICIES.md §4-§5) and the analysis
 over the small, committed fixture corpus at
-[`data/fixtures/corpus/`](data/fixtures/corpus/README.md) — 8 constructed
-comparative games (2 per rating-band stratum) plus 7 self-documented
-exclusion controls, one of which is the real owner-supplied seed game,
-proven to be mechanically excluded rather than silently folded into the
-10+0 sample. [`analysis/AUDIT.md`](analysis/AUDIT.md) is the human-audited
-artifact: one material-event classification walked through end to end by
-hand, and the ROADMAP.md-derived learner-diagnosis hypotheses this small
-corpus supports, contradicts, or leaves unresolved — each labelled per
-POLICIES.md §7's Observed/Research-backed/Inferred/Hypothesis scheme.
+[`data/fixtures/corpus/`](data/fixtures/corpus/README.md) — 8 anonymised,
+legally replayed 10+0 games derived from the registered CC BY 4.0 dataset
+(2 per rating-band stratum) plus 7 self-documented exclusion controls. The
+owner-supplied 5+0 seed is proven to be excluded rather than silently folded
+into the primary sample. [`analysis/AUDIT.md`](analysis/AUDIT.md) is an
+AI-prepared audit candidate with one real-game classification walked through
+end to end and explicit sample-scoped Supported/Contradicted/Unresolved
+verdicts. It remains pending until a named human completes the sign-off block;
+`analysis/audit-status.json` records that state mechanically.
 
 ## Verification
 
@@ -163,8 +165,9 @@ flags):
    chapter-structure checker" above.
 2. **HTML / link validity** (`checks/html-links.js`) — every `site/**/*.html`
    file has a valid doctype, balanced tags, no duplicate ids, every
-   internal `href`/`src` resolves to a real file, every `#fragment`
-   resolves to a real `id`, and no asset tag (`<script>`/`<link
+   internal `href`/`src` stays inside the relocatable `site/` artifact and
+   resolves to a real file, every `#fragment` resolves to a real `id`, and
+   no asset tag (`<script>`/`<link
    rel=stylesheet>`/`<img>`) loads from an absolute/external URL (the
    no-CDN-dependency rule, NFR-1).
 3. **Metadata checks** (`checks/metadata.js`) — every page has a non-empty
@@ -178,12 +181,13 @@ flags):
    to one (re-running `checks/chapter-structure.js`'s resolution under this
    gate's own name).
 6. **Accessibility semantics checks** (`checks/accessibility.js`) — every
-   `<nav>` has an accessible name, every form control has an associated
-   label, every `<img>` has an `alt`, heading levels never skip, and no
-   focusable element is hidden inside an `aria-hidden="true"` region.
+   `<nav>` has a non-empty, resolvable accessible name, every form control
+   has an associated label, every `<img>` has an `alt`, heading levels never
+   skip, and no focusable element is itself hidden by or placed inside an
+   `aria-hidden="true"` region.
 7. **No-unqualified-rating-improvement-promise scan**
    (`checks/rating-promise.js`, FR-10) — scans every page's visible text
-   for a small set of concretely bad phrasings (a numeric point/Elo gain
+   for a small set of concretely bad phrasings (a numeric rating-point/Elo gain
    tied to a gain verb, a specific numeric rating target, a "guarantee"
    tied to rating, an unqualified "your rating will …"), across `site/`
    and `content/chapters/`.
@@ -206,3 +210,11 @@ inner loop while developing a single checker; it does not run the
 `checks/*.js` CLIs' default (real-tree) invocations that `verify.sh`
 itself adds on top of the unit-test suite, so a clean `npm test` run is
 still required before treating a change as verified.
+
+## Publication
+
+The committed `site/` directory is the complete portable publication
+artifact. On every relevant push to `main`,
+`.github/workflows/pages.yml` installs the pinned dependencies, runs the
+canonical verification gate, and deploys `site/` to GitHub Pages. The
+workflow will not publish a revision whose verification fails.

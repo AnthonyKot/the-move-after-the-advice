@@ -1,0 +1,16 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[WhiteElo "804"]
+[BlackElo "797"]
+[TimeControl "600"]
+[Termination "White won by resignation"]
+
+1. e4 e5 2. Qf3 Nc6 3. Bc4 Nf6 4. d3 Nd4 5. Qd1 Qe7 6. c3 Ne6 7. Bg5 d6
+8. Bxf6 Qxf6 9. Bxe6 Qxe6 10. Nd2 Bd7 11. Ngf3 O-O-O 12. O-O Kb8 13. a4 d5
+14. a5 a6 15. b4 dxe4 16. dxe4 Bb5 17. Re1 c5 18. bxc5 Bxc5 19. c4 Bxc4
+20. Rc1 b5 21. axb6 Bxb6 22. Rxc4 Qxc4 23. Nxc4 Rxd1 24. Rxd1 1-0

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chessboard">
+  <rect width="64" height="64" rx="8" fill="#f0ead9"/>
+  <path d="M8 8h24v24H8zm24 24h24v24H32z" fill="#a98c66"/>
+  <path d="M32 8h24v24H32zM8 32h24v24H8z" fill="#fdfdfb"/>
+  <path d="M24 45h18v5H22zm4-5 3-17 11 8-5 9z" fill="#1a1a1a"/>
+</svg>

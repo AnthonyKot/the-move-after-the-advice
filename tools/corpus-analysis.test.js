@@ -11,6 +11,7 @@ const {
   isCaptureMove,
   isForcingMove,
   classifyMaterialEvents,
+  summarizeCaptures,
   analyzeForcingMoves,
   analyzeOpeningExit,
   parseClockComments,
@@ -22,6 +23,7 @@ const { serialise, buildReport, checkDrift } = require('./build-corpus-analysis'
 const REPO_ROOT = path.join(__dirname, '..');
 const CORPUS_DIR = path.join(REPO_ROOT, 'data', 'fixtures', 'corpus');
 const CLI = path.join(REPO_ROOT, 'checks', 'corpus-analysis.js');
+const { validateAuditStatus } = require('../checks/corpus-analysis');
 
 function readGame(id) {
   return fs.readFileSync(path.join(CORPUS_DIR, 'games', `${id}.pgn`), 'utf8');
@@ -63,27 +65,27 @@ test('isCaptureMove: en passant counts as a capture', () => {
 });
 
 // ---------------------------------------------------------------------------
-// classifyMaterialEvents — the three narrow, mechanical categories
+// classifyMaterialEvents — narrow review candidates, not every capture
 // ---------------------------------------------------------------------------
 
-test('classifyMaterialEvents: a piece moved onto a square and captured next ply is a hung-piece', () => {
+test('classifyMaterialEvents: a piece moved onto a square and captured next ply is an immediate-capture candidate', () => {
   const history = [
     { color: 'w', san: 'Ng5', from: 'f3', to: 'g5', piece: 'n', flags: 'n' },
     { color: 'b', san: 'hxg5', from: 'h6', to: 'g5', piece: 'p', flags: 'c', captured: 'n' },
   ];
   const events = classifyMaterialEvents(history);
   assert.equal(events.length, 1);
-  assert.equal(events[0].type, 'hung-piece');
+  assert.equal(events[0].type, 'immediate-capture');
   assert.equal(events[0].attributedTo, 'white');
   assert.equal(events[0].valueLost, 3);
 });
 
-test('classifyMaterialEvents: a same-square recapture of greater value is a value-losing-recapture', () => {
+test('classifyMaterialEvents: a same-square recapture of greater value is an unequal-immediate-recapture candidate', () => {
   // A leading non-capturing setup ply is included so the recapture pair
   // being tested is not itself at index 0 — index 0 has no previous ply by
   // definition (see the dedicated "first ply" test below), which would
   // otherwise make the first capture read as its own, separate
-  // captured-standing-piece event instead of isolating the recapture check.
+  // ordinary capture instead of isolating the recapture check.
   const history = [
     { color: 'b', san: 'Nc6', from: 'b8', to: 'c6', piece: 'n', flags: 'n' },
     // White's Qxe5+ itself captures a separately-standing pawn — its own,
@@ -94,7 +96,7 @@ test('classifyMaterialEvents: a same-square recapture of greater value is a valu
   const events = classifyMaterialEvents(history);
   const recapture = events.find((e) => e.ply === 3);
   assert.ok(recapture, 'expected the ply-3 recapture to be classified');
-  assert.equal(recapture.type, 'value-losing-recapture');
+  assert.equal(recapture.type, 'unequal-immediate-recapture');
   assert.equal(recapture.attributedTo, 'white');
   assert.equal(recapture.valueLost, 8); // gave up a queen(9) to win a pawn(1)
 });
@@ -102,39 +104,42 @@ test('classifyMaterialEvents: a same-square recapture of greater value is a valu
 test('classifyMaterialEvents: a same-square recapture of equal value is a fair trade and adds no event of its own', () => {
   const history = [
     { color: 'b', san: 'Nc6', from: 'b8', to: 'c6', piece: 'n', flags: 'n' },
-    // White's Nxd5 captures a (separately standing) black piece — that
-    // capture is its own event, unrelated to what this test checks.
+    // White's Nxd5 captures a separately standing black piece; ordinary
+    // captures are counted by captureSummary, not called loss candidates.
     { color: 'w', san: 'Nxd5', from: 'f3', to: 'd5', piece: 'n', flags: 'c', captured: 'n' },
     // Black's equal-value recapture on the same square is a fair trade: it
     // must add no *further* event beyond White's capture above.
     { color: 'b', san: 'Qxd5', from: 'd8', to: 'd5', piece: 'q', flags: 'c', captured: 'n' },
   ];
   const events = classifyMaterialEvents(history);
-  assert.equal(events.length, 1);
-  assert.equal(events[0].ply, 2);
-  assert.ok(
-    !events.some((e) => e.ply === 3),
-    'the equal-value recapture at ply 3 must not itself be flagged as a material event'
-  );
+  assert.deepEqual(events, []);
 });
 
-test('classifyMaterialEvents: a capture of a piece that was not the target of the previous ply is captured-standing-piece', () => {
+test('classifyMaterialEvents: an ordinary capture of a standing piece is not mislabeled as a loss candidate', () => {
   const history = [
     { color: 'b', san: 'Nf6', from: 'g8', to: 'f6', piece: 'n', flags: 'n' },
     { color: 'w', san: 'Qxf7#', from: 'h5', to: 'f7', piece: 'q', flags: 'c', captured: 'p' },
   ];
   const events = classifyMaterialEvents(history);
-  assert.equal(events.length, 1);
-  assert.equal(events[0].type, 'captured-standing-piece');
-  assert.equal(events[0].attributedTo, 'black');
-  assert.equal(events[0].valueLost, 1);
+  assert.deepEqual(events, []);
 });
 
-test('classifyMaterialEvents: the very first ply of a game can never be a hung-piece or recapture (no previous ply)', () => {
+test('classifyMaterialEvents: the first ply cannot be an immediate sequence candidate', () => {
   const history = [{ color: 'w', san: 'Bxf7+', from: 'c4', to: 'f7', piece: 'b', flags: 'c', captured: 'p' }];
   const events = classifyMaterialEvents(history);
-  assert.equal(events.length, 1);
-  assert.equal(events[0].type, 'captured-standing-piece');
+  assert.deepEqual(events, []);
+});
+
+test('summarizeCaptures: ordinary captures remain included in neutral material accounting', () => {
+  const history = [
+    { color: 'w', flags: 'c', captured: 'p' },
+    { color: 'b', flags: 'c', captured: 'q' },
+  ];
+  assert.deepEqual(summarizeCaptures(history), {
+    count: 2,
+    materialCapturedByWhite: 1,
+    materialCapturedByBlack: 9,
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -147,12 +152,11 @@ test('analyzeGame: rejects a pgn that does not replay legally (negative control,
   assert.ok(result.errors.some((e) => e.includes('does not replay legally')));
 });
 
-test('analyzeGame: comparative-600-799-a — manually audited hung-piece classification (4.Ng5?? hxg5)', () => {
-  // This is the classification manually walked through end-to-end in
-  // analysis/AUDIT.md: White's knight moves to g5 (ply 7, not a capture),
+test('analyzeGame: constructed control isolates an immediate-capture candidate (4.Ng5 hxg5)', () => {
+  // White's knight moves to g5 (ply 7, not a capture),
   // Black's h6 pawn captures it on the very next ply (ply 8, same square),
-  // so the knight was hanging uncontested for exactly one ply — a
-  // hung-piece by definition, worth a knight (3).
+  // so the mechanical review candidate is worth a knight (3); the analyzer
+  // deliberately does not decide whether the sequence was a sound sacrifice.
   const result = analyzeGame({ id: 'comparative-600-799-a', pgnText: readGame('comparative-600-799-a') });
   assert.equal(result.ok, true);
   assert.deepEqual(result.analysis.materialEvents, [
@@ -162,17 +166,17 @@ test('analyzeGame: comparative-600-799-a — manually audited hung-piece classif
       capturedBy: 'black',
       attributedTo: 'white',
       valueLost: 3,
-      type: 'hung-piece',
+      type: 'immediate-capture',
       square: 'g5',
     },
   ]);
 });
 
-test('analyzeGame: comparative-400-599-b — a queen captured by recapture is a value-losing-recapture worth 8', () => {
+test('analyzeGame: comparative-400-599-b — a queen captured by recapture is an unequal-immediate-recapture worth 8', () => {
   const result = analyzeGame({ id: 'comparative-400-599-b', pgnText: readGame('comparative-400-599-b') });
   assert.equal(result.ok, true);
-  const recapture = result.analysis.materialEvents.find((e) => e.type === 'value-losing-recapture');
-  assert.ok(recapture, 'expected a value-losing-recapture event');
+  const recapture = result.analysis.materialEvents.find((e) => e.type === 'unequal-immediate-recapture');
+  assert.ok(recapture, 'expected an unequal-immediate-recapture candidate');
   assert.equal(recapture.valueLost, 8);
   assert.equal(recapture.attributedTo, 'white');
 });
@@ -186,7 +190,7 @@ test('analyzeGame: comparative-800-999-b — both sides reach fullyDevelopedPly 
   assert.equal(result.analysis.openingExit.black.castledPly, null);
 });
 
-test('analyzeGame: comparative-1000-1200-a — a declined free capture is recorded as a missed forcing alternative', () => {
+test('analyzeGame: comparative control records an available but unplayed forcing option without calling it a mistake', () => {
   const result = analyzeGame({ id: 'comparative-1000-1200-a', pgnText: readGame('comparative-1000-1200-a') });
   assert.equal(result.ok, true);
   const ply12 = result.analysis.forcingMoves.find((m) => m.ply === 12);
@@ -196,12 +200,12 @@ test('analyzeGame: comparative-1000-1200-a — a declined free capture is record
   assert.ok(ply12.forcingAlternatives.includes('Bxb4'), 'expected Bxb4 to be listed as a declined capture');
 });
 
-test('analyzeGame: comparative-1000-1200-b and comparative-400-599-a carry %clk clock data; other fixtures honestly report none', () => {
+test('analyzeGame: constructed clock control parses %clk while a derived fixture honestly reports none', () => {
   const withClock = analyzeGame({ id: 'comparative-1000-1200-b', pgnText: readGame('comparative-1000-1200-b') });
   assert.equal(withClock.analysis.clock.hasClockData, true);
   assert.ok(withClock.analysis.clock.samples.length > 0);
 
-  const withoutClock = analyzeGame({ id: 'comparative-600-799-a', pgnText: readGame('comparative-600-799-a') });
+  const withoutClock = analyzeGame({ id: 'durge-400-599-a', pgnText: readGame('durge-400-599-a') });
   assert.equal(withoutClock.analysis.clock.hasClockData, false);
   assert.deepEqual(withoutClock.analysis.clock.samples, []);
 });
@@ -241,10 +245,26 @@ test('buildReport: is deterministic — building twice produces byte-identical s
   assert.equal(serialise(buildReport()), serialise(buildReport()));
 });
 
-test('buildReport: never used a chess engine and always cites the human-audit artifact', () => {
+test('buildReport: never used a chess engine and calls the unsigned audit an audit candidate', () => {
   const report = buildReport();
   assert.equal(report.engineUsed, false);
-  assert.ok(report.methods.some((m) => m.includes('human-audit')));
+  assert.ok(report.methods.some((m) => m.includes('audit-candidate')));
+});
+
+test('audit contract: pending AI-prepared artifact is honest and covers all three verdicts', () => {
+  const status = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'analysis', 'audit-status.json'), 'utf8'));
+  const audit = fs.readFileSync(path.join(REPO_ROOT, 'analysis', 'AUDIT.md'), 'utf8');
+  assert.deepEqual(validateAuditStatus(status, audit), []);
+  assert.equal(status.status, 'pending-human-signoff');
+});
+
+test('audit contract negative control: accepted without a named human is rejected', () => {
+  const audit = fs.readFileSync(path.join(REPO_ROOT, 'analysis', 'AUDIT.md'), 'utf8');
+  const errors = validateAuditStatus(
+    { status: 'accepted', humanReviewer: null, reviewedAt: null, decision: null },
+    audit
+  );
+  assert.ok(errors.some((error) => error.includes('accepted audit needs')));
 });
 
 test('drift guard: committed analysis/corpus-analysis-results.json matches the generator (run `node tools/build-corpus-analysis.js` to regenerate)', () => {

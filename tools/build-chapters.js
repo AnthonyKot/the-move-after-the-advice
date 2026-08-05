@@ -106,6 +106,7 @@ function pageShell({ title, bodyHtml }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} — The Move After the Advice</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>

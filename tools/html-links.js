@@ -12,8 +12,8 @@
  *   - balanced tag nesting (tools/html-parser.js's checkTagBalance);
  *   - no duplicate `id` attributes (invalid HTML, and a hazard for
  *     `for=`/`aria-labelledby`/fragment links);
- *   - every internal `href`/`src` (relative, not `mailto:`/`tel:`/a scheme)
- *     resolves to a file that actually exists on disk;
+ *   - every internal `href`/`src` is relocatable (not root-absolute), stays
+ *     inside the published artifact root, and resolves to a file that exists;
  *   - every `#fragment` (same-document or cross-document) resolves to a
  *     real `id` in its target document;
  *   - `<script src>`, `<link rel="stylesheet" href>`, and `<img src>` never
@@ -57,6 +57,16 @@ function splitFragment(value) {
   const idx = value.indexOf('#');
   if (idx === -1) return [value, null];
   return [value.slice(0, idx), value.slice(idx + 1)];
+}
+
+function stripQuery(value) {
+  const idx = value.indexOf('?');
+  return idx === -1 ? value : value.slice(0, idx);
+}
+
+function isWithinRoot(rootDir, targetPath) {
+  const relative = path.relative(path.resolve(rootDir), path.resolve(targetPath));
+  return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative));
 }
 
 /**
@@ -139,6 +149,7 @@ function collectLinkTargets(tokens) {
  * @returns {Array<{file: string, ok: boolean, errors: string[]}>}
  */
 function validateSiteDir(rootDir) {
+  const absoluteRoot = path.resolve(rootDir);
   const files = findHtmlFiles(rootDir);
   const docs = new Map(); // absolute path -> {tokens, ids, errors}
 
@@ -179,8 +190,22 @@ function validateSiteDir(rootDir) {
         continue;
       }
 
+      if (value.startsWith('/') || value.startsWith('\\')) {
+        doc.errors.push(
+          `${label} uses a root-absolute path; published artifact links must be relative and relocatable`
+        );
+        continue;
+      }
+
       const [rawPath, fragment] = splitFragment(value);
-      const resolvedPath = path.resolve(path.dirname(file), rawPath);
+      const pathPart = stripQuery(rawPath);
+      const resolvedPath = pathPart === '' ? file : path.resolve(path.dirname(file), pathPart);
+      if (!isWithinRoot(absoluteRoot, resolvedPath)) {
+        doc.errors.push(
+          `${label} escapes the published artifact root (${relPath(absoluteRoot)}); links must remain inside it`
+        );
+        continue;
+      }
       if (!fs.existsSync(resolvedPath)) {
         doc.errors.push(`${label} does not resolve to an existing file (looked for ${relPath(resolvedPath)})`);
         continue;
@@ -202,6 +227,7 @@ function validateSiteDir(rootDir) {
 
 module.exports = {
   findHtmlFiles,
+  isWithinRoot,
   validateHtmlDocument,
   collectLinkTargets,
   validateSiteDir,

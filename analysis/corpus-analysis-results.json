@@ -6,7 +6,7 @@
     "material-accounting",
     "forcing-move-generation",
     "clock-metadata-when-present",
-    "human-audit (see analysis/AUDIT.md, not computed by this file)"
+    "audit-candidate (see analysis/AUDIT.md; human sign-off is recorded separately)"
   ],
   "corpusManifest": "data/fixtures/corpus/manifest.json",
   "sourcesRegistry": "data/fixtures/corpus/sources.json",
@@ -30,7 +30,7 @@
       {
         "id": "exclusion-duplicate-contributor-cap",
         "reasons": [
-          "duplicate contributor beyond 2-game cap (\"Player-9c2b\")"
+          "duplicate contributor beyond 2-game cap (\"contributor-08\")"
         ]
       },
       {
@@ -68,188 +68,532 @@
   "primarySampleGames": [
     {
       "ratingBand": "1000-1200",
-      "id": "comparative-1000-1200-a",
-      "source": "src-fixture-corpus-comparative-1000-1200-a",
-      "exampleType": "constructed",
-      "whiteElo": 1050,
-      "blackElo": 1120,
+      "id": "durge-1000-1200-a",
+      "source": "src-durge2025-allgames-27373",
+      "exampleType": "derived",
+      "whiteElo": 1069,
+      "blackElo": 1066,
       "timeControl": "600",
       "result": "1/2-1/2",
-      "termination": "Game drawn by agreement",
+      "termination": "Game drawn by insufficient material",
       "ok": true,
-      "plyCount": 20,
+      "plyCount": 126,
       "finalMaterialBalance": {
-        "white": 39,
-        "black": 39
+        "white": 0,
+        "black": 0
       },
-      "materialEvents": [],
-      "forcingMissed": [
+      "captureSummary": {
+        "count": 30,
+        "materialCapturedByWhite": 47,
+        "materialCapturedByBlack": 55
+      },
+      "materialEvents": [
+        {
+          "ply": 37,
+          "san": "Rxf2",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "f2"
+        },
+        {
+          "ply": 55,
+          "san": "hxg4",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "g4"
+        },
+        {
+          "ply": 58,
+          "san": "Rxf1+",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 5,
+          "type": "immediate-capture",
+          "square": "f1"
+        },
+        {
+          "ply": 61,
+          "san": "exd5",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "d5"
+        },
+        {
+          "ply": 125,
+          "san": "Qxc1+",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 9,
+          "type": "immediate-capture",
+          "square": "c1"
+        }
+      ],
+      "forcingOptionsUnplayed": [
+        {
+          "ply": 3,
+          "color": "white",
+          "san": "Bd3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb5+"
+          ]
+        },
         {
           "ply": 5,
           "color": "white",
-          "san": "Bc4",
+          "san": "Nf3",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe5"
+            "Bb5+"
+          ]
+        },
+        {
+          "ply": 6,
+          "color": "black",
+          "san": "g6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4"
           ]
         },
         {
           "ply": 7,
           "color": "white",
-          "san": "c3",
+          "san": "O-O",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Bb5+"
           ]
         },
         {
           "ply": 8,
           "color": "black",
-          "san": "Nf6",
+          "san": "Bg7",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf2+"
+            "Nxe4"
           ]
         },
         {
           "ply": 9,
           "color": "white",
-          "san": "d3",
+          "san": "Nc3",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Bb5+"
           ]
         },
         {
           "ply": 10,
           "color": "black",
-          "san": "d6",
+          "san": "O-O",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4",
-            "Bxf2+"
-          ]
-        },
-        {
-          "ply": 11,
-          "color": "white",
-          "san": "b4",
-          "playedWasForcing": false,
-          "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Nxe4"
           ]
         },
         {
           "ply": 12,
           "color": "black",
-          "san": "Bb6",
+          "san": "Be6",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxb4",
-            "Nxe4",
-            "Bxf2+",
-            "Bxb4"
-          ]
-        },
-        {
-          "ply": 13,
-          "color": "white",
-          "san": "O-O",
-          "playedWasForcing": false,
-          "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Nxe4"
           ]
         },
         {
           "ply": 14,
           "color": "black",
-          "san": "O-O",
+          "san": "Qd7",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf2+",
-            "Nxb4",
+            "Bxb3",
             "Nxe4"
-          ]
-        },
-        {
-          "ply": 15,
-          "color": "white",
-          "san": "Nbd2",
-          "playedWasForcing": false,
-          "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
           ]
         },
         {
           "ply": 16,
           "color": "black",
-          "san": "a6",
+          "san": "Nc6",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf2+",
-            "Nxb4",
+            "Qxa4",
+            "Bxb3",
             "Nxe4"
-          ]
-        },
-        {
-          "ply": 17,
-          "color": "white",
-          "san": "a4",
-          "playedWasForcing": false,
-          "forcingAlternatives": [
-            "Bxa6",
-            "Bxf7+",
-            "Nxe5"
           ]
         },
         {
           "ply": 18,
           "color": "black",
-          "san": "Ba7",
+          "san": "a6",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf2+",
-            "Nxb4",
+            "Bxb3",
             "Nxe4"
           ]
         },
         {
-          "ply": 19,
-          "color": "white",
-          "san": "Re1",
-          "playedWasForcing": false,
-          "forcingAlternatives": [
-            "Bxa6",
-            "Bxf7+",
-            "Nxe5"
-          ]
-        },
-        {
-          "ply": 20,
+          "ply": 22,
           "color": "black",
-          "san": "Re8",
+          "san": "Nh5",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf2+",
-            "Nxb4",
+            "Bxb3",
             "Nxe4"
+          ]
+        },
+        {
+          "ply": 24,
+          "color": "black",
+          "san": "Nf4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc3",
+            "Bxb3"
+          ]
+        },
+        {
+          "ply": 25,
+          "color": "white",
+          "san": "Qf3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe6",
+            "Nxf7",
+            "Nxh7"
+          ]
+        },
+        {
+          "ply": 26,
+          "color": "black",
+          "san": "Nh5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc3",
+            "Bxb3",
+            "Nh3+",
+            "Nxg2",
+            "Ne2+",
+            "Nxd3"
+          ]
+        },
+        {
+          "ply": 27,
+          "color": "white",
+          "san": "h3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe6",
+            "Nxf7",
+            "Nxh7",
+            "Qxf7+",
+            "Qxh5"
+          ]
+        },
+        {
+          "ply": 28,
+          "color": "black",
+          "san": "f5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc3",
+            "Bxh3",
+            "Bxb3"
+          ]
+        },
+        {
+          "ply": 31,
+          "color": "white",
+          "san": "Qe2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "exf5",
+            "Qxf5",
+            "Qxh5"
+          ]
+        },
+        {
+          "ply": 34,
+          "color": "black",
+          "san": "Bd4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxf2",
+            "Bxc3",
+            "Qxh3",
+            "Qxe4",
+            "Qxb3"
+          ]
+        },
+        {
+          "ply": 35,
+          "color": "white",
+          "san": "Kh1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxa6",
+            "Qxh5"
+          ]
+        },
+        {
+          "ply": 42,
+          "color": "black",
+          "san": "c5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Qxh3",
+            "Qxe4",
+            "Qxb3"
+          ]
+        },
+        {
+          "ply": 44,
+          "color": "black",
+          "san": "Ra7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Qxh3",
+            "Qxe4",
+            "Qxd5"
+          ]
+        },
+        {
+          "ply": 45,
+          "color": "white",
+          "san": "c4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxc7",
+            "Nxe7+",
+            "Nf6+"
+          ]
+        },
+        {
+          "ply": 46,
+          "color": "black",
+          "san": "c6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Qxh3",
+            "Qxe4",
+            "Qxd5"
+          ]
+        },
+        {
+          "ply": 47,
+          "color": "white",
+          "san": "Ne3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe7+",
+            "Nf6+"
+          ]
+        },
+        {
+          "ply": 48,
+          "color": "black",
+          "san": "Rb7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Qxh3",
+            "Qxe4",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 50,
+          "color": "black",
+          "san": "g5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Rxb3",
+            "Qxg4",
+            "Qxe4",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 51,
+          "color": "white",
+          "san": "Re3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nf6+",
+            "Nh6+"
+          ]
+        },
+        {
+          "ply": 52,
+          "color": "black",
+          "san": "h5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Rxb3",
+            "Qxg4",
+            "Qxe4",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 53,
+          "color": "white",
+          "san": "Nh2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nf6+",
+            "Nh6+"
+          ]
+        },
+        {
+          "ply": 54,
+          "color": "black",
+          "san": "g4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf1+",
+            "Rxb3",
+            "Qxh3",
+            "Qxe4",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 57,
+          "color": "white",
+          "san": "Rf1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxg4"
+          ]
+        },
+        {
+          "ply": 60,
+          "color": "black",
+          "san": "d5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxb3",
+            "Qxe4",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 62,
+          "color": "black",
+          "san": "Qf7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxb3",
+            "cxd5",
+            "Qxe3+",
+            "Qxd5"
+          ]
+        },
+        {
+          "ply": 64,
+          "color": "black",
+          "san": "Rc7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxb3",
+            "Qf2+",
+            "Qxf1+",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 65,
+          "color": "white",
+          "san": "Rg3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxe7"
+          ]
+        },
+        {
+          "ply": 66,
+          "color": "black",
+          "san": "Qf4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc6",
+            "Qf2+",
+            "Qxf1+",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 67,
+          "color": "white",
+          "san": "Kh2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxg4+"
+          ]
+        },
+        {
+          "ply": 68,
+          "color": "black",
+          "san": "e6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc6",
+            "Qh6+",
+            "Qxg3+",
+            "Qxf1",
+            "Qxc4"
+          ]
+        },
+        {
+          "ply": 73,
+          "color": "white",
+          "san": "Nf1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxg4"
+          ]
+        },
+        {
+          "ply": 109,
+          "color": "white",
+          "san": "g5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxc4"
+          ]
+        },
+        {
+          "ply": 113,
+          "color": "white",
+          "san": "g6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Na5+",
+            "Nd2+"
           ]
         }
       ],
-      "forcingMissedCount": 15,
+      "forcingOptionsUnplayedCount": 42,
       "openingExit": {
         "white": {
-          "castledPly": 13,
-          "fullyDevelopedPly": null
+          "castledPly": 7,
+          "fullyDevelopedPly": 15
         },
         "black": {
-          "castledPly": 14,
-          "fullyDevelopedPly": null
+          "castledPly": 10,
+          "fullyDevelopedPly": 16
         }
       },
       "clock": {
@@ -259,26 +603,59 @@
     },
     {
       "ratingBand": "1000-1200",
-      "id": "comparative-1000-1200-b",
-      "source": "src-fixture-corpus-comparative-1000-1200-b",
-      "exampleType": "constructed",
-      "whiteElo": 1010,
-      "blackElo": 1190,
+      "id": "durge-1000-1200-b",
+      "source": "src-durge2025-allgames-16208",
+      "exampleType": "derived",
+      "whiteElo": 1033,
+      "blackElo": 1042,
       "timeControl": "600",
       "result": "0-1",
-      "termination": "Black won - White's time expired",
+      "termination": "Black won by resignation",
       "ok": true,
-      "plyCount": 10,
+      "plyCount": 44,
       "finalMaterialBalance": {
-        "white": 39,
-        "black": 39
+        "white": 11,
+        "black": 19
       },
-      "materialEvents": [],
-      "forcingMissed": [
+      "captureSummary": {
+        "count": 18,
+        "materialCapturedByWhite": 20,
+        "materialCapturedByBlack": 28
+      },
+      "materialEvents": [
+        {
+          "ply": 14,
+          "san": "Nxd4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "d4"
+        },
+        {
+          "ply": 15,
+          "san": "Nxd4",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "d4"
+        },
+        {
+          "ply": 24,
+          "san": "Nxc5",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 3,
+          "type": "immediate-capture",
+          "square": "c5"
+        }
+      ],
+      "forcingOptionsUnplayed": [
         {
           "ply": 5,
           "color": "white",
-          "san": "Bb5",
+          "san": "Bc4",
           "playedWasForcing": false,
           "forcingAlternatives": [
             "Nxe5"
@@ -287,108 +664,248 @@
         {
           "ply": 7,
           "color": "white",
-          "san": "Ba4",
+          "san": "O-O",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxa6",
-            "Bxc6",
+            "Bxf7+",
             "Nxe5"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "d5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxf2",
+            "Nxd2"
           ]
         },
         {
           "ply": 9,
           "color": "white",
-          "san": "O-O",
+          "san": "Bb3",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxc6",
+            "Bb5+",
+            "Bxd5",
             "Nxe5"
           ]
         },
         {
           "ply": 10,
           "color": "black",
-          "san": "Be7",
+          "san": "Nc6",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4"
+            "Nxf2",
+            "Nxd2"
+          ]
+        },
+        {
+          "ply": 11,
+          "color": "white",
+          "san": "Re1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxd5",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 12,
+          "color": "black",
+          "san": "Bc5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxf2",
+            "Nxd2"
+          ]
+        },
+        {
+          "ply": 13,
+          "color": "white",
+          "san": "d4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxd5",
+            "Nxe5",
+            "Rxe4"
+          ]
+        },
+        {
+          "ply": 17,
+          "color": "white",
+          "san": "Be3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ba4+",
+            "Bxd5",
+            "Qxd4",
+            "Rxe4"
+          ]
+        },
+        {
+          "ply": 20,
+          "color": "black",
+          "san": "Bf5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd5",
+            "Nxf2",
+            "Bxa1"
+          ]
+        },
+        {
+          "ply": 21,
+          "color": "white",
+          "san": "c4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bc6+",
+            "Bxb7",
+            "Bxf7+",
+            "Bxe4",
+            "Bxa7"
+          ]
+        },
+        {
+          "ply": 22,
+          "color": "black",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd5",
+            "Nxf2",
+            "Bxa1"
+          ]
+        },
+        {
+          "ply": 23,
+          "color": "white",
+          "san": "Bc5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxb7",
+            "Bxf7+",
+            "Bxe4",
+            "Bxa7"
+          ]
+        },
+        {
+          "ply": 26,
+          "color": "black",
+          "san": "Bg6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd5",
+            "Bxb1",
+            "Bxe5",
+            "Bxa1"
+          ]
+        },
+        {
+          "ply": 27,
+          "color": "white",
+          "san": "Bf3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxb7",
+            "Bxf7+"
+          ]
+        },
+        {
+          "ply": 34,
+          "color": "black",
+          "san": "Rfd8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa2"
+          ]
+        },
+        {
+          "ply": 35,
+          "color": "white",
+          "san": "Be2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxf7",
+            "Rxb7"
+          ]
+        },
+        {
+          "ply": 38,
+          "color": "black",
+          "san": "Rac8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rd1+",
+            "Bxc4"
+          ]
+        },
+        {
+          "ply": 41,
+          "color": "white",
+          "san": "Bg4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxf7",
+            "Rxa1",
+            "Bxc4"
+          ]
+        },
+        {
+          "ply": 42,
+          "color": "black",
+          "san": "Bd4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rd1+"
+          ]
+        },
+        {
+          "ply": 43,
+          "color": "white",
+          "san": "Ra4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxf7",
+            "Bxc8"
+          ]
+        },
+        {
+          "ply": 44,
+          "color": "black",
+          "san": "Be6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+"
           ]
         }
       ],
-      "forcingMissedCount": 4,
+      "forcingOptionsUnplayedCount": 22,
       "openingExit": {
         "white": {
-          "castledPly": 9,
+          "castledPly": 7,
           "fullyDevelopedPly": null
         },
         "black": {
-          "castledPly": null,
-          "fullyDevelopedPly": null
+          "castledPly": 22,
+          "fullyDevelopedPly": 20
         }
       },
       "clock": {
-        "hasClockData": true,
-        "samples": [
-          {
-            "ply": 1,
-            "color": "white",
-            "secondsRemaining": 598
-          },
-          {
-            "ply": 2,
-            "color": "black",
-            "secondsRemaining": 595
-          },
-          {
-            "ply": 3,
-            "color": "white",
-            "secondsRemaining": 520
-          },
-          {
-            "ply": 4,
-            "color": "black",
-            "secondsRemaining": 590
-          },
-          {
-            "ply": 5,
-            "color": "white",
-            "secondsRemaining": 370
-          },
-          {
-            "ply": 6,
-            "color": "black",
-            "secondsRemaining": 584
-          },
-          {
-            "ply": 7,
-            "color": "white",
-            "secondsRemaining": 185
-          },
-          {
-            "ply": 8,
-            "color": "black",
-            "secondsRemaining": 579
-          },
-          {
-            "ply": 9,
-            "color": "white",
-            "secondsRemaining": 42
-          },
-          {
-            "ply": 10,
-            "color": "black",
-            "secondsRemaining": 573
-          }
-        ]
+        "hasClockData": false,
+        "samples": []
       }
     },
     {
       "ratingBand": "400-599",
-      "id": "comparative-400-599-a",
-      "source": "src-fixture-corpus-comparative-400-599-a",
-      "exampleType": "constructed",
-      "whiteElo": 480,
-      "blackElo": 460,
+      "id": "durge-400-599-a",
+      "source": "src-durge2025-allgames-6905",
+      "exampleType": "derived",
+      "whiteElo": 609,
+      "blackElo": 508,
       "timeControl": "600",
       "result": "1-0",
       "termination": "White won by checkmate",
@@ -398,118 +915,27 @@
         "white": 39,
         "black": 38
       },
-      "materialEvents": [
-        {
-          "ply": 7,
-          "san": "Qxf7#",
-          "capturedBy": "white",
-          "attributedTo": "black",
-          "valueLost": 1,
-          "type": "captured-standing-piece",
-          "square": "f7"
-        }
-      ],
-      "forcingMissed": [
+      "captureSummary": {
+        "count": 1,
+        "materialCapturedByWhite": 1,
+        "materialCapturedByBlack": 0
+      },
+      "materialEvents": [],
+      "forcingOptionsUnplayed": [
         {
           "ply": 5,
           "color": "white",
-          "san": "Qh5",
+          "san": "Bc4",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf7+"
+            "Qxf7+",
+            "Qxh7",
+            "Qxa5",
+            "Bxa6"
           ]
         }
       ],
-      "forcingMissedCount": 1,
-      "openingExit": {
-        "white": {
-          "castledPly": null,
-          "fullyDevelopedPly": null
-        },
-        "black": {
-          "castledPly": null,
-          "fullyDevelopedPly": null
-        }
-      },
-      "clock": {
-        "hasClockData": true,
-        "samples": [
-          {
-            "ply": 1,
-            "color": "white",
-            "secondsRemaining": 597
-          },
-          {
-            "ply": 2,
-            "color": "black",
-            "secondsRemaining": 594
-          },
-          {
-            "ply": 3,
-            "color": "white",
-            "secondsRemaining": 590
-          },
-          {
-            "ply": 4,
-            "color": "black",
-            "secondsRemaining": 581
-          },
-          {
-            "ply": 5,
-            "color": "white",
-            "secondsRemaining": 584
-          },
-          {
-            "ply": 6,
-            "color": "black",
-            "secondsRemaining": 560
-          },
-          {
-            "ply": 7,
-            "color": "white",
-            "secondsRemaining": 579
-          }
-        ]
-      }
-    },
-    {
-      "ratingBand": "400-599",
-      "id": "comparative-400-599-b",
-      "source": "src-fixture-corpus-comparative-400-599-b",
-      "exampleType": "constructed",
-      "whiteElo": 560,
-      "blackElo": 505,
-      "timeControl": "600",
-      "result": "0-1",
-      "termination": "White resigned",
-      "ok": true,
-      "plyCount": 6,
-      "finalMaterialBalance": {
-        "white": 30,
-        "black": 38
-      },
-      "materialEvents": [
-        {
-          "ply": 5,
-          "san": "Qxe5+",
-          "capturedBy": "white",
-          "attributedTo": "black",
-          "valueLost": 1,
-          "type": "captured-standing-piece",
-          "square": "e5"
-        },
-        {
-          "ply": 6,
-          "san": "Nxe5",
-          "capturedBy": "black",
-          "attributedTo": "white",
-          "valueLost": 8,
-          "type": "value-losing-recapture",
-          "square": "e5"
-        }
-      ],
-      "forcingMissed": [],
-      "forcingMissedCount": 0,
+      "forcingOptionsUnplayedCount": 1,
       "openingExit": {
         "white": {
           "castledPly": null,
@@ -526,37 +952,51 @@
       }
     },
     {
-      "ratingBand": "600-799",
-      "id": "comparative-600-799-a",
-      "source": "src-fixture-corpus-comparative-600-799-a",
-      "exampleType": "constructed",
-      "whiteElo": 610,
-      "blackElo": 780,
+      "ratingBand": "400-599",
+      "id": "durge-400-599-b",
+      "source": "src-durge2025-allgames-10818",
+      "exampleType": "derived",
+      "whiteElo": 466,
+      "blackElo": 487,
       "timeControl": "600",
       "result": "0-1",
-      "termination": "White resigned",
+      "termination": "Black won by resignation",
       "ok": true,
-      "plyCount": 8,
+      "plyCount": 18,
       "finalMaterialBalance": {
-        "white": 36,
+        "white": 35,
         "black": 39
+      },
+      "captureSummary": {
+        "count": 2,
+        "materialCapturedByWhite": 0,
+        "materialCapturedByBlack": 4
       },
       "materialEvents": [
         {
-          "ply": 8,
-          "san": "hxg5",
+          "ply": 6,
+          "san": "exd4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "d4"
+        },
+        {
+          "ply": 10,
+          "san": "Kxf7",
           "capturedBy": "black",
           "attributedTo": "white",
           "valueLost": 3,
-          "type": "hung-piece",
-          "square": "g5"
+          "type": "immediate-capture",
+          "square": "f7"
         }
       ],
-      "forcingMissed": [
+      "forcingOptionsUnplayed": [
         {
           "ply": 5,
           "color": "white",
-          "san": "Bc4",
+          "san": "d4",
           "playedWasForcing": false,
           "forcingAlternatives": [
             "Nxe5"
@@ -568,15 +1008,80 @@
           "san": "Ng5",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Nxd4",
+            "Qxd4"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "f6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxg5",
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "Nf7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxh7",
+            "Qxd4",
+            "Qh5+"
+          ]
+        },
+        {
+          "ply": 15,
+          "color": "white",
+          "san": "Qd5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxg6+",
+            "Qxh7",
+            "Qe5+",
+            "Bf7+",
+            "Bxg8"
+          ]
+        },
+        {
+          "ply": 16,
+          "color": "black",
+          "san": "Qe7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 17,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc6",
+            "Qxd7+",
+            "Qf7+",
+            "Qxg8",
+            "Qxd4"
+          ]
+        },
+        {
+          "ply": 18,
+          "color": "black",
+          "san": "Nb4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxe4"
           ]
         }
       ],
-      "forcingMissedCount": 2,
+      "forcingOptionsUnplayedCount": 8,
       "openingExit": {
         "white": {
-          "castledPly": null,
+          "castledPly": 17,
           "fullyDevelopedPly": null
         },
         "black": {
@@ -591,26 +1096,835 @@
     },
     {
       "ratingBand": "600-799",
-      "id": "comparative-600-799-b",
-      "source": "src-fixture-corpus-comparative-600-799-b",
-      "exampleType": "constructed",
-      "whiteElo": 720,
-      "blackElo": 660,
+      "id": "durge-600-799-a",
+      "source": "src-durge2025-allgames-18684",
+      "exampleType": "derived",
+      "whiteElo": 804,
+      "blackElo": 797,
       "timeControl": "600",
       "result": "1-0",
-      "termination": "Black's time expired",
+      "termination": "White won by resignation",
       "ok": true,
-      "plyCount": 16,
+      "plyCount": 47,
       "finalMaterialBalance": {
-        "white": 39,
-        "black": 39
+        "white": 15,
+        "black": 13
       },
-      "materialEvents": [],
-      "forcingMissed": [
+      "captureSummary": {
+        "count": 16,
+        "materialCapturedByWhite": 26,
+        "materialCapturedByBlack": 24
+      },
+      "materialEvents": [
+        {
+          "ply": 35,
+          "san": "bxc5",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "c5"
+        },
+        {
+          "ply": 38,
+          "san": "Bxc4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "c4"
+        },
+        {
+          "ply": 44,
+          "san": "Qxc4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "c4"
+        },
+        {
+          "ply": 45,
+          "san": "Nxc4",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 4,
+          "type": "unequal-immediate-recapture",
+          "square": "c4"
+        }
+      ],
+      "forcingOptionsUnplayed": [
         {
           "ply": 5,
           "color": "white",
+          "san": "Bc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxf7+"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "d3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Qxf6"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "Nd4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "Qd1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+",
+            "Qxf6"
+          ]
+        },
+        {
+          "ply": 10,
+          "color": "black",
+          "san": "Qe7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+",
+            "Nxe4",
+            "Nf3+",
+            "Nxc2+"
+          ]
+        },
+        {
+          "ply": 11,
+          "color": "white",
+          "san": "c3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf7+"
+          ]
+        },
+        {
+          "ply": 12,
+          "color": "black",
+          "san": "Ne6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4",
+            "Nf3+",
+            "Nc2+"
+          ]
+        },
+        {
+          "ply": 13,
+          "color": "white",
+          "san": "Bg5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxe6"
+          ]
+        },
+        {
+          "ply": 14,
+          "color": "black",
+          "san": "d6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxg5",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 19,
+          "color": "white",
+          "san": "Nd2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qa4+"
+          ]
+        },
+        {
+          "ply": 20,
+          "color": "black",
+          "san": "Bd7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxa2"
+          ]
+        },
+        {
+          "ply": 22,
+          "color": "black",
+          "san": "O-O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxa2"
+          ]
+        },
+        {
+          "ply": 23,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 24,
+          "color": "black",
+          "san": "Kb8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxa2"
+          ]
+        },
+        {
+          "ply": 25,
+          "color": "white",
+          "san": "a4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 26,
+          "color": "black",
+          "san": "d5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxa4"
+          ]
+        },
+        {
+          "ply": 27,
+          "color": "white",
+          "san": "a5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "exd5",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 28,
+          "color": "black",
+          "san": "a6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "dxe4"
+          ]
+        },
+        {
+          "ply": 29,
+          "color": "white",
+          "san": "b4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "exd5",
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 32,
+          "color": "black",
           "san": "Bb5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxb4"
+          ]
+        },
+        {
+          "ply": 33,
+          "color": "white",
+          "san": "Re1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 34,
+          "color": "black",
+          "san": "c5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd2",
+            "Bxb4"
+          ]
+        },
+        {
+          "ply": 37,
+          "color": "white",
+          "san": "c4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 39,
+          "color": "white",
+          "san": "Rc1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5",
+            "Nxc4"
+          ]
+        },
+        {
+          "ply": 40,
+          "color": "black",
+          "san": "b5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd2",
+            "Bxf2+"
+          ]
+        }
+      ],
+      "forcingOptionsUnplayedCount": 25,
+      "openingExit": {
+        "white": {
+          "castledPly": 23,
+          "fullyDevelopedPly": 21
+        },
+        "black": {
+          "castledPly": 22,
+          "fullyDevelopedPly": 36
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "600-799",
+      "id": "durge-600-799-b",
+      "source": "src-durge2025-allgames-12062",
+      "exampleType": "derived",
+      "whiteElo": 631,
+      "blackElo": 820,
+      "timeControl": "600",
+      "result": "0-1",
+      "termination": "Black won on time",
+      "ok": true,
+      "plyCount": 90,
+      "finalMaterialBalance": {
+        "white": 16,
+        "black": 2
+      },
+      "captureSummary": {
+        "count": 22,
+        "materialCapturedByWhite": 37,
+        "materialCapturedByBlack": 23
+      },
+      "materialEvents": [
+        {
+          "ply": 4,
+          "san": "dxc4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "c4"
+        },
+        {
+          "ply": 18,
+          "san": "Nxd5",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "d5"
+        },
+        {
+          "ply": 32,
+          "san": "Bxd2+",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 3,
+          "type": "immediate-capture",
+          "square": "d2"
+        },
+        {
+          "ply": 70,
+          "san": "Qxf7",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 9,
+          "type": "immediate-capture",
+          "square": "f7"
+        }
+      ],
+      "forcingOptionsUnplayed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Nc3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qa4+"
+          ]
+        },
+        {
+          "ply": 6,
+          "color": "black",
+          "san": "Nf6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd4"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "e4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qa4+"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "Nc6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd4",
+            "Nxe4"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "d5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc4"
+          ]
+        },
+        {
+          "ply": 10,
+          "color": "black",
+          "san": "Nb4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd5",
+            "Nxe4",
+            "Nxd5"
+          ]
+        },
+        {
+          "ply": 14,
+          "color": "black",
+          "san": "e6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe4",
+            "Nxd5"
+          ]
+        },
+        {
+          "ply": 20,
+          "color": "black",
+          "san": "Qe7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 22,
+          "color": "black",
+          "san": "Rc8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxe4+",
+            "Qb4+"
+          ]
+        },
+        {
+          "ply": 23,
+          "color": "white",
+          "san": "Bb5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc8+",
+            "Qxc7",
+            "Qxa7"
+          ]
+        },
+        {
+          "ply": 24,
+          "color": "black",
+          "san": "c6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxb5",
+            "Qxe4+",
+            "Qb4+"
+          ]
+        },
+        {
+          "ply": 25,
+          "color": "white",
+          "san": "Bd3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc8+",
+            "Qxd7+",
+            "Qxc6",
+            "Qxa7",
+            "Bxc6"
+          ]
+        },
+        {
+          "ply": 26,
+          "color": "black",
+          "san": "Qd8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxe4+",
+            "Qb4+"
+          ]
+        },
+        {
+          "ply": 27,
+          "color": "white",
+          "san": "Nf3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc8",
+            "Qxd7+",
+            "Qxc6",
+            "Qxa7"
+          ]
+        },
+        {
+          "ply": 28,
+          "color": "black",
+          "san": "Rb8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qa5+",
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 35,
+          "color": "white",
+          "san": "Qe3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxd7+"
+          ]
+        },
+        {
+          "ply": 36,
+          "color": "black",
+          "san": "Qa5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd2",
+            "Rb1+",
+            "Rxa2"
+          ]
+        },
+        {
+          "ply": 40,
+          "color": "black",
+          "san": "c5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd2"
+          ]
+        },
+        {
+          "ply": 41,
+          "color": "white",
+          "san": "Nc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc5"
+          ]
+        },
+        {
+          "ply": 42,
+          "color": "black",
+          "san": "Rb7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxc4",
+            "Rxf2"
+          ]
+        },
+        {
+          "ply": 46,
+          "color": "black",
+          "san": "Bc6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 50,
+          "color": "black",
+          "san": "h6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 51,
+          "color": "white",
+          "san": "e5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qc8+",
+            "Qe8+",
+            "Qxh6"
+          ]
+        },
+        {
+          "ply": 52,
+          "color": "black",
+          "san": "g6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 55,
+          "color": "white",
+          "san": "Qe7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qf8+",
+            "Qg8+",
+            "Qxh8+",
+            "Qxf7+",
+            "Bxg6"
+          ]
+        },
+        {
+          "ply": 56,
+          "color": "black",
+          "san": "Rb8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 57,
+          "color": "white",
+          "san": "e6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qf8+",
+            "Qxf7+",
+            "Qf6+",
+            "Bxg6"
+          ]
+        },
+        {
+          "ply": 58,
+          "color": "black",
+          "san": "Rf8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxb7",
+            "Qxe6",
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 63,
+          "color": "white",
+          "san": "Nd6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qb8+",
+            "Qe8+",
+            "Qg7+",
+            "Qh8+",
+            "Bxg6"
+          ]
+        },
+        {
+          "ply": 64,
+          "color": "black",
+          "san": "Rd7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxf2",
+            "Qxf2+"
+          ]
+        },
+        {
+          "ply": 73,
+          "color": "white",
+          "san": "Rfe1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bc4+",
+            "Bxg6+"
+          ]
+        },
+        {
+          "ply": 75,
+          "color": "white",
+          "san": "Bc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxg6",
+            "Re6+"
+          ]
+        },
+        {
+          "ply": 79,
+          "color": "white",
+          "san": "h3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf6+",
+            "Rxh6",
+            "Rd5+",
+            "Be6+",
+            "Bd3+",
+            "g4+",
+            "Re5+"
+          ]
+        },
+        {
+          "ply": 87,
+          "color": "white",
+          "san": "Re4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rd8+",
+            "Rf7+",
+            "Re8+",
+            "Rf6+",
+            "Rxh6",
+            "hxg4"
+          ]
+        },
+        {
+          "ply": 88,
+          "color": "black",
+          "san": "h5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "gxh3"
+          ]
+        }
+      ],
+      "forcingOptionsUnplayedCount": 35,
+      "openingExit": {
+        "white": {
+          "castledPly": 39,
+          "fullyDevelopedPly": 31
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": 30
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "800-999",
+      "id": "durge-800-999-a",
+      "source": "src-durge2025-allgames-10632",
+      "exampleType": "derived",
+      "whiteElo": 855,
+      "blackElo": 863,
+      "timeControl": "600",
+      "result": "1/2-1/2",
+      "termination": "Game drawn by repetition",
+      "ok": true,
+      "plyCount": 120,
+      "finalMaterialBalance": {
+        "white": 6,
+        "black": 6
+      },
+      "captureSummary": {
+        "count": 26,
+        "materialCapturedByWhite": 33,
+        "materialCapturedByBlack": 33
+      },
+      "materialEvents": [
+        {
+          "ply": 26,
+          "san": "Kxf6",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "f6"
+        },
+        {
+          "ply": 35,
+          "san": "Bxd4",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 3,
+          "type": "immediate-capture",
+          "square": "d4"
+        },
+        {
+          "ply": 47,
+          "san": "Rxc4",
+          "capturedBy": "white",
+          "attributedTo": "black",
+          "valueLost": 3,
+          "type": "immediate-capture",
+          "square": "c4"
+        },
+        {
+          "ply": 48,
+          "san": "bxc4",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 2,
+          "type": "unequal-immediate-recapture",
+          "square": "c4"
+        },
+        {
+          "ply": 88,
+          "san": "gxf5",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 1,
+          "type": "immediate-capture",
+          "square": "f5"
+        }
+      ],
+      "forcingOptionsUnplayed": [
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "Nc3",
           "playedWasForcing": false,
           "forcingAlternatives": [
             "Nxe5"
@@ -619,18 +1933,25 @@
         {
           "ply": 7,
           "color": "white",
-          "san": "Ba4",
+          "san": "Bb5",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxa6",
-            "Bxc6",
             "Nxe5"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "Nge7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxf2+"
           ]
         },
         {
           "ply": 9,
           "color": "white",
-          "san": "O-O",
+          "san": "a3",
           "playedWasForcing": false,
           "forcingAlternatives": [
             "Bxc6",
@@ -640,16 +1961,17 @@
         {
           "ply": 10,
           "color": "black",
-          "san": "Be7",
+          "san": "Kf8",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4"
+            "Bxf2+",
+            "Bxa3"
           ]
         },
         {
           "ply": 11,
           "color": "white",
-          "san": "Re1",
+          "san": "b4",
           "playedWasForcing": false,
           "forcingAlternatives": [
             "Bxc6",
@@ -659,128 +1981,674 @@
         {
           "ply": 12,
           "color": "black",
-          "san": "b5",
+          "san": "a6",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4"
+            "Nxb4",
+            "Bxf2+",
+            "Bxb4"
+          ]
+        },
+        {
+          "ply": 17,
+          "color": "white",
+          "san": "Bb2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 19,
+          "color": "white",
+          "san": "Nd5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5"
+          ]
+        },
+        {
+          "ply": 21,
+          "color": "white",
+          "san": "d4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxc7",
+            "Nxf6",
+            "Nxe5",
+            "Bxe5"
+          ]
+        },
+        {
+          "ply": 22,
+          "color": "black",
+          "san": "d6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxd4",
+            "exd4"
+          ]
+        },
+        {
+          "ply": 29,
+          "color": "white",
+          "san": "O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5",
+            "Bxe5+"
+          ]
+        },
+        {
+          "ply": 31,
+          "color": "white",
+          "san": "Rad1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "cxb6",
+            "Nxe5",
+            "Bxe5+"
+          ]
+        },
+        {
+          "ply": 32,
+          "color": "black",
+          "san": "Bb7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd1"
+          ]
+        },
+        {
+          "ply": 33,
+          "color": "white",
+          "san": "Nh4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxe5",
+            "Bxe5+",
+            "Rd6+",
+            "Rxd8"
+          ]
+        },
+        {
+          "ply": 34,
+          "color": "black",
+          "san": "Nd4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxd1"
+          ]
+        },
+        {
+          "ply": 37,
+          "color": "white",
+          "san": "Nf3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "e5+",
+            "Nxg6",
+            "Rxd4"
+          ]
+        },
+        {
+          "ply": 43,
+          "color": "white",
+          "san": "Ng5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf7+"
+          ]
+        },
+        {
+          "ply": 45,
+          "color": "white",
+          "san": "Rb1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ne6+",
+            "Nxh7",
+            "Rf7+"
+          ]
+        },
+        {
+          "ply": 46,
+          "color": "black",
+          "san": "Bc4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rd1+"
+          ]
+        },
+        {
+          "ply": 54,
+          "color": "black",
+          "san": "Rd5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rd1+"
+          ]
+        },
+        {
+          "ply": 57,
+          "color": "white",
+          "san": "Kh2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc7+"
+          ]
+        },
+        {
+          "ply": 59,
+          "color": "white",
+          "san": "Rb1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc7+"
+          ]
+        },
+        {
+          "ply": 63,
+          "color": "white",
+          "san": "g4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc2"
+          ]
+        },
+        {
+          "ply": 65,
+          "color": "white",
+          "san": "Kg2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc2"
+          ]
+        },
+        {
+          "ply": 66,
+          "color": "black",
+          "san": "c5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rg3+",
+            "Rxh3",
+            "Rxa3"
+          ]
+        },
+        {
+          "ply": 67,
+          "color": "white",
+          "san": "Kf1",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc2"
+          ]
+        },
+        {
+          "ply": 68,
+          "color": "black",
+          "san": "c4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxh3",
+            "Rxa3"
+          ]
+        },
+        {
+          "ply": 69,
+          "color": "white",
+          "san": "Ke2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rxc2"
+          ]
+        },
+        {
+          "ply": 74,
+          "color": "black",
+          "san": "Kg7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re3+",
+            "Ra2+"
+          ]
+        },
+        {
+          "ply": 75,
+          "color": "white",
+          "san": "f4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rc7+"
+          ]
+        },
+        {
+          "ply": 76,
+          "color": "black",
+          "san": "h6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re3+",
+            "Ra2+"
+          ]
+        },
+        {
+          "ply": 83,
+          "color": "white",
+          "san": "Rc6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rc8+",
+            "Rh7+"
+          ]
+        },
+        {
+          "ply": 84,
+          "color": "black",
+          "san": "Kh7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re3+",
+            "Ra2+"
+          ]
+        },
+        {
+          "ply": 87,
+          "color": "white",
+          "san": "f5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rc8+",
+            "Rh7+"
+          ]
+        },
+        {
+          "ply": 92,
+          "color": "black",
+          "san": "Rf2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ra3+",
+            "Rd2+"
+          ]
+        },
+        {
+          "ply": 93,
+          "color": "white",
+          "san": "Ke4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rc8+",
+            "Rh7+"
+          ]
+        },
+        {
+          "ply": 94,
+          "color": "black",
+          "san": "a4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf4+",
+            "Rxf5",
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 95,
+          "color": "white",
+          "san": "Ra7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rc8+",
+            "Rh7+"
+          ]
+        },
+        {
+          "ply": 96,
+          "color": "black",
+          "san": "h5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf4+",
+            "Rxf5",
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 98,
+          "color": "black",
+          "san": "h4",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf4+",
+            "Rxf5",
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 99,
+          "color": "white",
+          "san": "Ra3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ra8+"
+          ]
+        },
+        {
+          "ply": 100,
+          "color": "black",
+          "san": "Rh2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Rf4+",
+            "Rxf5",
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 101,
+          "color": "white",
+          "san": "f6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ra8+"
+          ]
+        },
+        {
+          "ply": 102,
+          "color": "black",
+          "san": "Kg8",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 103,
+          "color": "white",
+          "san": "Ke5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "f7+",
+            "Ra8+",
+            "Rg3+"
+          ]
+        },
+        {
+          "ply": 104,
+          "color": "black",
+          "san": "Kf7",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 107,
+          "color": "white",
+          "san": "Ke6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ra8+",
+            "Rf7+"
+          ]
+        },
+        {
+          "ply": 108,
+          "color": "black",
+          "san": "Rf2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Re2+"
+          ]
+        },
+        {
+          "ply": 109,
+          "color": "white",
+          "san": "Ra3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Ra8#",
+            "Rf7+"
+          ]
+        }
+      ],
+      "forcingOptionsUnplayedCount": 50,
+      "openingExit": {
+        "white": {
+          "castledPly": 29,
+          "fullyDevelopedPly": 17
+        },
+        "black": {
+          "castledPly": null,
+          "fullyDevelopedPly": 32
+        }
+      },
+      "clock": {
+        "hasClockData": false,
+        "samples": []
+      }
+    },
+    {
+      "ratingBand": "800-999",
+      "id": "durge-800-999-b",
+      "source": "src-durge2025-allgames-17273",
+      "exampleType": "derived",
+      "whiteElo": 909,
+      "blackElo": 904,
+      "timeControl": "600",
+      "result": "1-0",
+      "termination": "White won by checkmate",
+      "ok": true,
+      "plyCount": 35,
+      "finalMaterialBalance": {
+        "white": 23,
+        "black": 23
+      },
+      "captureSummary": {
+        "count": 12,
+        "materialCapturedByWhite": 16,
+        "materialCapturedByBlack": 16
+      },
+      "materialEvents": [
+        {
+          "ply": 10,
+          "san": "Bxg3",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 3,
+          "type": "immediate-capture",
+          "square": "g3"
+        },
+        {
+          "ply": 30,
+          "san": "Rxh7",
+          "capturedBy": "black",
+          "attributedTo": "white",
+          "valueLost": 4,
+          "type": "unequal-immediate-recapture",
+          "square": "h7"
+        }
+      ],
+      "forcingOptionsUnplayed": [
+        {
+          "ply": 4,
+          "color": "black",
+          "san": "d5",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 5,
+          "color": "white",
+          "san": "e3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc7"
+          ]
+        },
+        {
+          "ply": 6,
+          "color": "black",
+          "san": "Nf6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 7,
+          "color": "white",
+          "san": "Nf3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxc7",
+            "Bb5+"
+          ]
+        },
+        {
+          "ply": 8,
+          "color": "black",
+          "san": "Bd6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bb4+"
+          ]
+        },
+        {
+          "ply": 9,
+          "color": "white",
+          "san": "Bg3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Bxd6",
+            "Bb5+"
           ]
         },
         {
           "ply": 13,
           "color": "white",
-          "san": "Bb3",
+          "san": "c3",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxb5",
-            "Nxe5"
+            "Bb5+",
+            "Rxh7"
           ]
         },
         {
           "ply": 14,
           "color": "black",
-          "san": "O-O",
+          "san": "Ne4",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4"
+            "Qxg3"
           ]
         },
         {
           "ply": 15,
           "color": "white",
-          "san": "c3",
+          "san": "Ne5",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Bxf7+",
-            "Nxe5"
+            "Qa4+",
+            "Bb5+",
+            "Rxh7"
           ]
         },
         {
           "ply": 16,
           "color": "black",
-          "san": "d6",
+          "san": "c5",
           "playedWasForcing": false,
           "forcingAlternatives": [
-            "Nxe4"
+            "Qxe5",
+            "Nxg3",
+            "Nxf2",
+            "Nxc3"
+          ]
+        },
+        {
+          "ply": 17,
+          "color": "white",
+          "san": "Nd2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxf7",
+            "dxc5",
+            "Qa4+",
+            "Bb5+",
+            "Rxh7"
+          ]
+        },
+        {
+          "ply": 22,
+          "color": "black",
+          "san": "Nc6",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxe5",
+            "Qxd4"
+          ]
+        },
+        {
+          "ply": 23,
+          "color": "white",
+          "san": "Qc2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Nxc6",
+            "Nxf7",
+            "Rxh7"
+          ]
+        },
+        {
+          "ply": 27,
+          "color": "white",
+          "san": "O-O-O",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qa4+",
+            "Qxe4",
+            "Bb5+",
+            "Rxh7"
+          ]
+        },
+        {
+          "ply": 28,
+          "color": "black",
+          "san": "e3",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qg5+",
+            "Qf4+",
+            "Qxg3",
+            "Qxc3"
+          ]
+        },
+        {
+          "ply": 32,
+          "color": "black",
+          "san": "e2",
+          "playedWasForcing": false,
+          "forcingAlternatives": [
+            "Qxg3",
+            "Qxc3+",
+            "exf2"
           ]
         }
       ],
-      "forcingMissedCount": 10,
+      "forcingOptionsUnplayedCount": 16,
       "openingExit": {
         "white": {
-          "castledPly": 9,
-          "fullyDevelopedPly": null
-        },
-        "black": {
-          "castledPly": 14,
-          "fullyDevelopedPly": null
-        }
-      },
-      "clock": {
-        "hasClockData": false,
-        "samples": []
-      }
-    },
-    {
-      "ratingBand": "800-999",
-      "id": "comparative-800-999-a",
-      "source": "src-fixture-corpus-comparative-800-999-a",
-      "exampleType": "constructed",
-      "whiteElo": 830,
-      "blackElo": 810,
-      "timeControl": "600",
-      "result": "0-1",
-      "termination": "Black won by checkmate",
-      "ok": true,
-      "plyCount": 4,
-      "finalMaterialBalance": {
-        "white": 39,
-        "black": 39
-      },
-      "materialEvents": [],
-      "forcingMissed": [],
-      "forcingMissedCount": 0,
-      "openingExit": {
-        "white": {
-          "castledPly": null,
+          "castledPly": 27,
           "fullyDevelopedPly": null
         },
         "black": {
           "castledPly": null,
           "fullyDevelopedPly": null
-        }
-      },
-      "clock": {
-        "hasClockData": false,
-        "samples": []
-      }
-    },
-    {
-      "ratingBand": "800-999",
-      "id": "comparative-800-999-b",
-      "source": "src-fixture-corpus-comparative-800-999-b",
-      "exampleType": "constructed",
-      "whiteElo": 930,
-      "blackElo": 895,
-      "timeControl": "600",
-      "result": "1/2-1/2",
-      "termination": "Game drawn by agreement",
-      "ok": true,
-      "plyCount": 12,
-      "finalMaterialBalance": {
-        "white": 39,
-        "black": 39
-      },
-      "materialEvents": [],
-      "forcingMissed": [],
-      "forcingMissedCount": 0,
-      "openingExit": {
-        "white": {
-          "castledPly": null,
-          "fullyDevelopedPly": 11
-        },
-        "black": {
-          "castledPly": null,
-          "fullyDevelopedPly": 12
         }
       },
       "clock": {
@@ -792,39 +2660,39 @@
   "bandSummary": {
     "400-599": {
       "gameCount": 2,
-      "gamesWithAnyMaterialEvent": 2,
-      "materialEventCount": 3,
-      "gamesWithForcingMissed": 1,
-      "forcingMissedCount": 1,
-      "gamesWithClockData": 1,
+      "gamesWithAnyMaterialEvent": 1,
+      "materialEventCount": 2,
+      "gamesWithUnplayedForcingOptions": 2,
+      "unplayedForcingOptionCount": 9,
+      "gamesWithClockData": 0,
       "gamesWithBothSidesCastled": 0
     },
     "600-799": {
       "gameCount": 2,
-      "gamesWithAnyMaterialEvent": 1,
-      "materialEventCount": 1,
-      "gamesWithForcingMissed": 2,
-      "forcingMissedCount": 12,
+      "gamesWithAnyMaterialEvent": 2,
+      "materialEventCount": 8,
+      "gamesWithUnplayedForcingOptions": 2,
+      "unplayedForcingOptionCount": 60,
       "gamesWithClockData": 0,
       "gamesWithBothSidesCastled": 1
     },
     "800-999": {
       "gameCount": 2,
-      "gamesWithAnyMaterialEvent": 0,
-      "materialEventCount": 0,
-      "gamesWithForcingMissed": 0,
-      "forcingMissedCount": 0,
+      "gamesWithAnyMaterialEvent": 2,
+      "materialEventCount": 7,
+      "gamesWithUnplayedForcingOptions": 2,
+      "unplayedForcingOptionCount": 66,
       "gamesWithClockData": 0,
       "gamesWithBothSidesCastled": 0
     },
     "1000-1200": {
       "gameCount": 2,
-      "gamesWithAnyMaterialEvent": 0,
-      "materialEventCount": 0,
-      "gamesWithForcingMissed": 2,
-      "forcingMissedCount": 19,
-      "gamesWithClockData": 1,
-      "gamesWithBothSidesCastled": 1
+      "gamesWithAnyMaterialEvent": 2,
+      "materialEventCount": 8,
+      "gamesWithUnplayedForcingOptions": 2,
+      "unplayedForcingOptionCount": 64,
+      "gamesWithClockData": 0,
+      "gamesWithBothSidesCastled": 2
     }
   },
   "qualitativeSeedGame": {
@@ -842,90 +2710,23 @@
       "white": 19,
       "black": 28
     },
+    "captureSummary": {
+      "count": 13,
+      "materialCapturedByWhite": 11,
+      "materialCapturedByBlack": 20
+    },
     "materialEvents": [
-      {
-        "ply": 6,
-        "san": "Bxc3",
-        "capturedBy": "black",
-        "attributedTo": "white",
-        "valueLost": 3,
-        "type": "captured-standing-piece",
-        "square": "c3"
-      },
-      {
-        "ply": 20,
-        "san": "Bxe4",
-        "capturedBy": "black",
-        "attributedTo": "white",
-        "valueLost": 1,
-        "type": "captured-standing-piece",
-        "square": "e4"
-      },
-      {
-        "ply": 21,
-        "san": "Bxf6",
-        "capturedBy": "white",
-        "attributedTo": "black",
-        "valueLost": 3,
-        "type": "captured-standing-piece",
-        "square": "f6"
-      },
-      {
-        "ply": 24,
-        "san": "Bxf3",
-        "capturedBy": "black",
-        "attributedTo": "white",
-        "valueLost": 3,
-        "type": "captured-standing-piece",
-        "square": "f3"
-      },
-      {
-        "ply": 28,
-        "san": "Qxh3",
-        "capturedBy": "black",
-        "attributedTo": "white",
-        "valueLost": 1,
-        "type": "captured-standing-piece",
-        "square": "h3"
-      },
-      {
-        "ply": 30,
-        "san": "Qxg4",
-        "capturedBy": "black",
-        "attributedTo": "white",
-        "valueLost": 1,
-        "type": "captured-standing-piece",
-        "square": "g4"
-      },
-      {
-        "ply": 33,
-        "san": "Rxg7",
-        "capturedBy": "white",
-        "attributedTo": "black",
-        "valueLost": 1,
-        "type": "captured-standing-piece",
-        "square": "g7"
-      },
-      {
-        "ply": 37,
-        "san": "Rxf7",
-        "capturedBy": "white",
-        "attributedTo": "black",
-        "valueLost": 1,
-        "type": "captured-standing-piece",
-        "square": "f7"
-      },
       {
         "ply": 38,
         "san": "Qxf7",
         "capturedBy": "black",
         "attributedTo": "white",
         "valueLost": 4,
-        "type": "value-losing-recapture",
+        "type": "unequal-immediate-recapture",
         "square": "f7"
       }
     ],
-    "forcingMissed": [
+    "forcingOptionsUnplayed": [
       {
         "ply": 9,
         "color": "white",
@@ -1105,7 +2906,7 @@
         ]
       }
     ],
-    "forcingMissedCount": 17,
+    "forcingOptionsUnplayedCount": 17,
     "openingExit": {
       "white": {
         "castledPly": 29,
@@ -1128,10 +2929,10 @@
     "statement": "Retained only as qualitative, boundary-testing evidence about one blitz (5+0) game, per DECISIONS.md \"Personal seed game\" — never folded into the 10+0 primary sample statistics above."
   },
   "limitations": [
-    "The comparative corpus here is a small, constructed fixture set (POLICIES.md §4 \"constructed ... to exercise a specific checker property\"), not a sample drawn from src-durge2025-dataset: that third-party workbook was not locally acquired in this environment (see data/fixtures/corpus/sources.json and analysis/README.md). No statistic below should be read as describing the real Chess.com 400-1200/10+0 population.",
+    "The comparative corpus is a deterministic convenience sample of eight anonymised rows derived from src-durge2025-dataset, not a random or population-representative sample. Findings describe these eight games only.",
     "Material-event classification is a narrow two-ply lookback over capture squares and values, not a full static-exchange evaluation; it can misjudge multi-move combinations and never claims to explain why a move was played (FR-12).",
-    "Forcing-move counts include every legal capture or check, regardless of whether taking it would actually have been good — \"available\" is not \"recommended\".",
-    "Clock metadata is present only for the two fixtures that carry %clk comments; its absence elsewhere is recorded honestly as \"not available\", not treated as zero.",
-    "Sample size is tiny (8 primary games) and was not drawn by any random process — it validates the workflow, per DECISIONS.md, and is not population-representative."
+    "Forcing-option counts include every legal capture or check, regardless of whether taking it would actually have been good — \"available and unplayed\" is not \"missed\" or \"recommended\".",
+    "The source workbook does not carry per-move %clk comments, so clock-based learner hypotheses remain unresolved rather than being inferred from termination text.",
+    "Sample size is tiny (8 primary games), selected by predeclared strata/outcome/termination quotas and a deterministic row hash. It validates the workflow and challenges hypotheses; it is not population-representative."
   ]
 }

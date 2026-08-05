@@ -5,7 +5,8 @@
   "description": "Evidence-backed chess book-site: Foundations Epic (chess legality validation module).",
   "license": "UNLICENSED",
   "scripts": {
-    "test": "node --test",
+    "test": "./verify.sh",
+    "unit": "node --test",
     "build": "node tools/build-site.js && node tools/build-chapters.js && node tools/build-corpus-analysis.js"
   },
   "dependencies": {

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "malformed-pgn-does-not-parse",
+    "file": "malformed.pgn",
+    "source": "constructed:negative-control",
+    "exampleType": "constructed",
+    "expectedInvalid": true,
+    "expectedInvalidReason": "\"Zz9 garbage\" is not a legal move or valid PGN movetext token, so the game must fail to parse.",
+    "claims": [{ "afterPly": "final", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" }]
+  },
+  {
+    "id": "legal-pgn-but-claim-is-wrong",
+    "file": "wrong-claimed-position.pgn",
+    "source": "constructed:negative-control",
+    "exampleType": "constructed",
+    "expectedInvalid": true,
+    "expectedInvalidReason": "the PGN (1.e4 e5 2.Nf3 Nc6) is fully legal, but this fixture deliberately claims it reaches the starting position instead of the real position after 2...Nc6.",
+    "claims": [
+      { "afterPly": "final", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" }
+    ]
+  }
+]

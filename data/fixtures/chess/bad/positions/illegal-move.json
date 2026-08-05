@@ -1,0 +1,13 @@
+[
+  {
+    "id": "pawn-cannot-jump-three-squares",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "sideToMove": "white",
+    "prompt": "NEGATIVE CONTROL: a pawn cannot advance three squares on its first move.",
+    "move": "e5",
+    "source": "constructed:negative-control",
+    "exampleType": "constructed",
+    "expectedInvalid": true,
+    "expectedInvalidReason": "e5 is not reachable in one move from e2 (pawns move at most two squares only from their starting rank, and only to an empty e3/e4)."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "declared-side-to-move-contradicts-fen",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "sideToMove": "black",
+    "prompt": "NEGATIVE CONTROL: the FEN's active colour field is 'w', but sideToMove claims black.",
+    "move": "e5",
+    "source": "constructed:negative-control",
+    "exampleType": "constructed",
+    "expectedInvalid": true,
+    "expectedInvalidReason": "sideToMove must be explicit AND consistent with the FEN's active-colour field; this fixture deliberately declares the wrong side."
+  }
+]

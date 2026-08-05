@@ -1,0 +1,13 @@
+[
+  {
+    "id": "fen-is-not-a-fen-string",
+    "fen": "this is not a fen string",
+    "sideToMove": "white",
+    "prompt": "NEGATIVE CONTROL: the fen field is prose, not a FEN.",
+    "move": "e4",
+    "source": "constructed:negative-control",
+    "exampleType": "constructed",
+    "expectedInvalid": true,
+    "expectedInvalidReason": "the fen field does not have the required piece-placement/side/castling/en-passant/halfmove/fullmove structure and must fail to parse."
+  }
+]

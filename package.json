@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "test": "node --test",
-    "build": "node tools/build-site.js"
+    "build": "node tools/build-site.js && node tools/build-chapters.js"
   },
   "dependencies": {
     "chess.js": "1.4.0"

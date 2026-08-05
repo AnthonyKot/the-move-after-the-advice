@@ -204,6 +204,7 @@ function pageShell({ title, bodyHtml, depth }) {
       <li><a href="${rootPrefix}index.html">Home</a></li>
       <li><a href="${rootPrefix}about.html">About &amp; method</a></li>
       <li><a href="${rootPrefix}positions/index.html">Sample positions</a></li>
+      <li><a href="${rootPrefix}chapters/index.html">Chapters</a></li>
     </ul>
   </nav>
 </header>

@@ -13,10 +13,18 @@ The published site is at
 
 ## Current status
 
-The repository is at the Foundations stage. No chapter has been commissioned.
+Foundations is complete and human-accepted. One chapter has been commissioned
+since — `content/chapters/learn-openings/`, the pilot — and it is at
+`status: revision`: it passes every deterministic gate and awaits human
+acceptance. Nothing further may be commissioned until that gate closes. See
+[STATUS.md](STATUS.md) for the verification evidence and what it does and does
+not establish.
 
 - [METAPLAN.md](METAPLAN.md) is the durable product and editorial strategy.
 - [EPIC-01-FOUNDATIONS.md](EPIC-01-FOUNDATIONS.md) is the first delivery slice.
+- [EPIC-02-PILOT-LEARN-OPENINGS.md](EPIC-02-PILOT-LEARN-OPENINGS.md) is the
+  pilot chapter, and its diagnostic output is in
+  [content/chapters/learn-openings/PILOT-FINDINGS.md](content/chapters/learn-openings/PILOT-FINDINGS.md).
 - [KUJIRA-BOOTSTRAP.md](KUJIRA-BOOTSTRAP.md) contains the exact planning and
   decomposition prompts for Kujira.
 - [DECISIONS.md](DECISIONS.md) fixes the accepted learner, corpus, and

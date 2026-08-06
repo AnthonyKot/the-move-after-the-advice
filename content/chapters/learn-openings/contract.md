@@ -1,10 +1,17 @@
 # Chapter contract — `learn-openings`
 
-**Stage:** amended by Task 2 ("Write"). `metadata.json` `status` is `draft`.
+**Stage:** amended by Task 2 ("Write") and Task 4 ("Revise and integrate").
+`metadata.json` `status` is `revision`.
 Task 1 ("Research and contract") wrote everything below; Task 2 changed six
-things in it deliberately, because writing the prose proved parts of it
-wrong. Every change is listed with its reason in **§15**, and each amended
-passage is marked `[amended by Task 2 — see §15]` where it stands.
+things in it deliberately, because writing the prose proved parts of it wrong,
+and Task 4 changed four more, because an independent review proved parts of it
+wrong again. Every change is listed with its reason in **§15** (Task 2) and
+**§17** (Task 4), and each amended passage is marked where it stands.
+
+Task 4's disposition of every review finding is in
+[REVISION.md](REVISION.md). Findings against the contract, the checkers or the
+site scaffold — the Epic's second purpose — are in
+[PILOT-FINDINGS.md](PILOT-FINDINGS.md).
 
 **Authority.** This file is the research/contract writeup reserved by
 [CONSTITUTION.md](../../../CONSTITUTION.md) §2. It fixes what the chapter is
@@ -31,10 +38,10 @@ engine authority.
 | `title` | Learn openings |
 | `advice` | Improvement comes from studying openings: learn the right first moves and the rest of the game takes care of itself. |
 | `decision` | On the first move your preparation does not cover, which move do you play? |
-| `status` | `contract` (Task 1). Task 2 → `draft`, Task 3 → `adversarial-review`, Task 4 → `revision`. Never `accepted` by an agent. |
+| `status` | `revision` (Task 4). `contract` → `draft` → `adversarial-review` → `revision`, one step per Task. Never `accepted` by an agent. |
 | `dependencies` | `[]` |
 | `order` | omitted (the 21-chapter spine is non-binding) |
-| `provenance` | the eleven ids in §10 |
+| `provenance` | the thirteen ids in §12 |
 
 ## 2. The reader, and why the advice fails them
 
@@ -70,16 +77,26 @@ fairly before choosing.
 | **C** | **Forcing first.** Play the check or the capture; keep the initiative. | Forcing moves shorten the tree and are easy to find. | Refuted by `durge-400-599-b` ply 8: the position's **only** legal capture is `Qxg5`, and it loses the queen to `Bxg5` (§6.2). "Available" is not "good". |
 | **D** | **The chapter's answer: threat first, then a forcing move only if you can finish the sentence, then the least committal developing move.** | It is the only one of the four that orders B and C instead of choosing between them, and every step uses information a player has at the board. | Its own boundary is stated in §7. It is a procedure, not a guarantee, and it would not have found the move that won `durge-400-599-a` (§7.3). |
 
-The chapter argues for **D**. It must concede that **B** is right most of
-the time, and that D's whole contribution is the two steps that come before
-B.
+The chapter argues for **D**. It must concede that **B** is the strongest of
+the three alternatives, and that D's whole contribution is the two steps that
+come before B. *[Amended by Task 4 — see §17, A-7. This previously read "B is
+right most of the time", which is an unlabelled frequency claim about chess
+positions and is exactly what §9's N-1 forbids.]* The concession is made as
+`[Inferred: it is the only one of the three that produces a legal, developing
+move in every position; this book makes no claim about how often it produces a
+good one]`, and B's rebuttal argues from what B omits — it never asks what the
+opponent can do to you — rather than from the word *most*.
 
 ## 4. The procedure
 
-*[Steps 2, 3 and 4 amended by Task 2 — see §15, A-1 and A-2.]*
+*[Steps 2, 3 and 4 amended by Task 2 — see §15, A-1 and A-2. The framing
+sentence amended by Task 4 — see §17, A-8.]*
 
-Five steps. Each is performable at the board, in a 10+0 game, with no
-engine, no notes, and no memory of the line.
+Five steps. Each needs only the position and the rules — no engine, no notes,
+no memory of the line. Whether five steps fit in the time a reader has is not
+available from this evidence and may not be claimed: no game in the corpus
+carries `%clk` data (§9, N-2). This sentence previously said "performable at
+the board, in a 10+0 game", which N-2 forbids three paragraphs later.
 
 > **Step 0 — Notice.** You are out of book the moment you cannot say *why*
 > your next move is the move, from memory. That sentence is the trigger.
@@ -154,10 +171,14 @@ The hold position above, `durge-400-599-b` after 4.Ng5
 - Step 1: the knight on g5 now attacks f7 and h7. It is defended by exactly
   one white piece, the bishop on c1
   [Observed: src-durge2025-allgames-10818].
-- Step 2: White's only capture-or-check moves in this position are `Nxf7`,
-  `Nxh7` and `Qxd4`. `Nxf7` is the strongest-looking of the three: it
-  attacks the queen on d8 and the rook on h8 at once, without giving check
-  [Observed: src-durge2025-allgames-10818].
+- Step 2: *[Amended by Task 4 — see §17, A-9.]* White has no legal check at
+  all, and White's only **captures** are `Nxf7`, `Nxh7` and `Qxd4`. That is not
+  the whole forcing list under the definition A-1 widened: `Ne6` attacks the
+  queen on d8 with a knight, and is answered by `dxe6` or `fxe6`. `Nxf7` is the
+  strongest-looking: it attacks the queen on d8 and the rook on h8 at once,
+  without giving check [Observed: src-durge2025-allgames-10818]. The chapter
+  must state the list as captures-and-checks *plus* the third-clause case, and
+  may not label a capture-and-check enumeration as a forcing-move enumeration.
 - Step 3: played out, none of the three wins material. After 5.Nxf7 Kxf7
   White has no capture on f7 and is a knight down for a pawn; `Nxh7` is
   answered by `Rxh7`; `Qxd4` is answered by `Nxd4`
@@ -233,14 +254,23 @@ first, and that "there is a fork" is not the same fact as "the fork wins".
 
 ### 7.1 Where the procedure does not apply
 
+*[Boundary 1 and 2 amended, and boundary 3 added, by Task 4 — see §17, A-8
+and the note at the end of §17.]*
+
 1. **You are still in a line you actually know.** The procedure starts at
    step 0's trigger. Overriding memory you have with a five-step routine you
-   are performing badly under time is not the trade this chapter is asking
-   for.
+   are performing badly is not the trade this chapter is asking for. (The
+   phrase "badly under time" is withdrawn: N-2.)
 2. **The position is already lost or already won by force.** If a mate or a
-   material-winning sequence is on the board, step 2 collapses into "play
-   it", and step 5 never applies.
-3. **You cannot complete step 2 honestly.** If you cannot name a single
+   material-winning sequence is on the board, step **4** collapses into "play
+   it", and step 5 never applies. (Task 1 wrote step 2, which is the
+   *opponent's* forcing reply; playing your own winning sequence is step 4.)
+3. **Your step-2 list is only as good as your enumeration.** The procedure
+   tells the reader to name the opponent's strongest forcing reply; it does not
+   teach them to find forcing moves, and step 2's wide definition is easy to
+   under-enumerate. This chapter's own §6.1 under-enumerated it (§17, A-9),
+   which is the evidence that the boundary is real.
+4. **You cannot complete step 2 honestly.** If you cannot name a single
    forcing reply, the procedure has told you nothing, and you are back on
    principles (alternative B). The chapter must say so rather than pretend
    the procedure always produces a move.
@@ -374,7 +404,7 @@ and the committed PGNs; positions were replayed with `chess.js` 1.4.0.
 | C-18 | In the hold position `Bb4+` is Black's only legal check, and White has no legal check at all. | Exhaustive legal-move enumeration from the hold FEN and from it with the side to move flipped. Added by Task 2. | `[Observed: src-durge2025-allgames-10818]` |
 | C-19 | After the played 4...f6, `Qh5+` is legal for White; after 4...h6 it is not, and White still has no legal check. | Legal-move enumeration from both resulting positions. Added by Task 2. | `[Observed: src-durge2025-allgames-10818]` |
 | C-20 | In the constructed position after 4...Be7 5.Nxf7, Black is not in check, has 29 legal moves, none of which captures on f7, and after every one of them White still has `Nxd8` or `Nxh8`. | Exhaustive enumeration of all 29 replies and of White's answers to each. Added by Task 2 (§15, A-4). | `[Observed: src-constructed-learn-openings-threat-first]`, marked constructed |
-| C-21 | In the hold position, after 4...Nf6 the reply 5.e5 attacks the knight on f6. | Replay and legal-move enumeration from the hold FEN. Added by Task 2 to give step 5's "not where a pawn can attack it" test a checkable instance. | `[Observed: src-durge2025-allgames-10818]` |
+| C-21 | In the hold position, after 4...Nf6 the reply 5.e5 attacks the knight on f6 — **and e5 is defended by no white piece, is attacked by the knight on c6, and `Nxe5` is Black's only legal capture in that position.** | Replay and legal-move enumeration from the hold FEN. Added by Task 2; completed by Task 4 (§17, A-10), because the original licensed "the test failing, for free", which the position refutes. | `[Observed: src-durge2025-allgames-10818]` |
 
 **Sufficiency.** The corpus does contain enough opening-phase evidence for
 this chapter, but only because the chapter's subject is the *decision*, not
@@ -406,8 +436,9 @@ list alone, without an engine (N-5).
 
 ## 12. Source registration
 
-All eleven records are registered in `content/sources/sources.json` — the
-real registry, which this task moves from `[]` to eleven records. This is
+All thirteen records are registered in `content/sources/sources.json` — the
+real registry, which Task 1 moved from `[]` to eleven records and Task 4 took
+to thirteen (§17). This is
 **not** `data/fixtures/corpus/sources.json`, which is the corpus fixture
 registry and stays untouched.
 
@@ -424,6 +455,8 @@ registry and stays untouched.
 | `src-durge2025-allgames-16208` | `derived` | `durge-1000-1200-b` — C-1, C-2 and the sample-level claims |
 | `src-constructed-learn-openings-refuted-capture` | `constructed` | §6.2's variation |
 | `src-constructed-learn-openings-threat-first` | `constructed` | §6.3's position |
+| `src-analysis-corpus-results` | `derived` | *[Added by Task 4 — REVIEW.md F-V1.]* `analysis/corpus-analysis-results.json`; carries C-11's 199 forcing options and C-12's material-event counts, which live in that artifact and not in any PGN |
+| `src-audit-accepted-2026-08-06` | `derived` | *[Added by Task 4 — REVIEW.md F-V1.]* `analysis/AUDIT.md` and `analysis/audit-status.json`; carries C-6's clause that a named human reviewer checked and accepted the sequence, which no move list can evidence |
 
 Every record satisfies POLICIES.md §8 (`id`, `kind`, `title`, `licence`,
 `retrieved_date`, plus the conditional fields), checked mechanically by
@@ -432,8 +465,9 @@ POLICIES.md §9 attribution requirements plus the acquired file's SHA-256,
 and states that no endorsement by the dataset's authors or by Chess.com is
 implied.
 
-`metadata.json`'s `provenance` lists all eleven ids, so it is a superset of
-anything Task 2 cites inline (CONSTITUTION.md §5).
+`metadata.json`'s `provenance` lists all thirteen ids, so it is a superset of
+anything the chapter cites inline (CONSTITUTION.md §5). It is in fact an exact
+equality, verified independently by Task 3 and again after Task 4's edits.
 
 ## 13. Pilot findings so far (contract, checker, scaffold)
 
@@ -738,3 +772,97 @@ contract compliance), Task 2 asks it to look hardest at:
    in particular asks Task 3 to confirm a negative — that the rewritten
    alternative C leaks nothing about the hold — which is the kind of check
    only a reader who has not seen the answer can really perform.
+
+## 17. Task 4's amendments to this contract
+
+Task 4 ("Revise and integrate") applied the corrections in
+[REVIEW.md](REVIEW.md). Its disposition of every finding is in
+[REVISION.md](REVISION.md); its contract, checker and scaffold findings are in
+[PILOT-FINDINGS.md](PILOT-FINDINGS.md).
+
+Four things in this contract turned out to be wrong or unsupportable once the
+review was applied. Each is recorded here rather than absorbed silently into
+the prose, on the same rule Task 2 followed in §15.
+
+**A-7 — §3: "It must concede that B is right most of the time."**
+*Was:* the contract required the chapter to concede that alternative B
+(principles first) "is right most of the time".
+*Now:* the chapter states that B is the strongest of the three alternatives,
+labelled `[Inferred: it is the only one of the three that produces a legal,
+developing move in every position; this book makes no claim about how often it
+produces a good one]`.
+*Why:* "right most of the time" is an unlabelled frequency claim about chess
+positions, and N-1 forbids exactly that shape of claim (REVIEW.md F-O1). This
+contract required prose that this contract's own non-claims prohibit. The
+requirement, not the prose, was wrong.
+
+This forced a second change the review did not ask for: B's rebuttal was
+"*most* is doing a lot of work in that sentence", which rebutted the chapter's
+own unlabelled claim. With the claim gone the rebuttal had nothing to attack,
+so it was restated as the substantive objection — B answers the position without
+asking what the opponent can do to you, which is the chapter's actual argument
+against it and is stronger than the word-play it replaced.
+
+**A-8 — §4: "Each is performable at the board, in a 10+0 game, with no engine,
+no notes, and no memory of the line."**
+*Was:* as above, in the contract's own statement of the procedure.
+*Now:* "Each needs only the position and the rules — no engine, no notes, no
+memory of the line. Whether five steps fit in the time a reader has is not
+available from this evidence."
+*Why:* this is a clock claim, and N-2 — three paragraphs further down this same
+document — forbids it in terms ("The chapter may not say the procedure is 'fast
+enough for blitz' — that is a clock claim"). The contract contradicted itself,
+and the chapter inherited the contradiction verbatim (REVIEW.md F-O2). §7.1's
+boundary 1 carried the same phrase ("a five-step routine you are performing
+badly under time") and is corrected the same way.
+
+Nothing about the procedure changes. What is withdrawn is a claim about how
+long running it takes, which no game in this corpus can support because none
+carries `%clk` data.
+
+**A-9 — §6.1: step 2's enumeration was licensed as a forcing-move list.**
+*Was:* "Step 2: White's only capture-or-check moves in this position are
+`Nxf7`, `Nxh7` and `Qxd4`."
+*Now:* the same three, still described as captures — plus `Ne6`, a knight
+attacking the queen on d8, which is forcing under the definition A-1 widened,
+and which `dxe6`/`fxe6` refute.
+*Why:* A-1 widened "forcing" in §4 and nothing re-ran §6.1 against the wider
+definition. The contract's own evidence packet (C-16) is correctly worded — it
+says *capture-or-check* — and the chapter promoted it to a forcing-move
+enumeration and stamped it `[Observed]` (REVIEW.md F-C2). The data record did
+not support the sentence it was cited for.
+
+Worth recording as the pilot's lesson about a single execution amending its own
+contract mid-draft: **the risk that materialised was not self-serving edits, it
+was partial propagation.** The review found all six of Task 2's amendments to be
+genuine corrections, four of which made the chapter's job harder. What went
+wrong was that one of them was applied to a definition and not to the two places
+that used it.
+
+**A-10 — §10, C-21: the pawn test's worked instance.**
+*Was:* "In the hold position, after 4...Nf6 the reply 5.e5 attacks the knight on
+f6", licensed as step 5's checkable instance of "does not stand where a pawn can
+attack it for free".
+*Now:* the same Observed fact, plus the rest of it: `e5` is defended by no white
+piece, is attacked by the knight on c6, and `Nxe5` is Black's only legal capture
+in that position.
+*Why:* C-21 was true and incomplete, and the incompleteness inverted its
+meaning. The chapter drew "that is the test failing, in one move, **for free**"
+from it, which the position refutes (REVIEW.md F-C1). Re-derived with `chess.js`
+1.4.0. The corrected instance is better evidence for the chapter than the
+original: it shows step 5's test locating a candidate and step 3 disposing of
+it, which is the chapter's whole thesis applied to itself.
+
+**Also added, not an amendment.** §7.1 gains a fourth boundary — step 2 is only
+as good as the reader's enumeration, and enumerating forcing moves is a skill
+the procedure does not teach — proposed by REVIEW.md §5 outside its numbered
+findings. Its evidence is A-9: this chapter's own step-2 enumeration was
+incomplete.
+
+**Not amended, deliberately.** §9's non-claims N-1 to N-7 are unchanged and none
+was relaxed; A-7 and A-8 are cases of the contract's *other* sections being
+brought into line with them, not the reverse. §3's four alternatives and §5's
+choice of hold position survive (REVISION.md records why the hold position was
+kept rather than replaced, under F-P1). §11's exercise and predeclared criterion
+are unchanged. §12's eleven source records are unchanged; two were added
+(REVIEW.md F-V1), taking the registry to thirteen.

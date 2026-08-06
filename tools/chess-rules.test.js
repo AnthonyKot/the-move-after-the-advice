@@ -178,6 +178,77 @@ test('validatePgnFixture: rejects a claim referencing a ply beyond the game leng
 // committed corpus to the acceptance criteria, not just inline examples.
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// A move list that is legal is not thereby *described*. These cover the
+// fields added after the pilot chapter proved `legalMoves` was carrying four
+// incompatible meanings across five records (REVIEW.md finding F-D6).
+// ---------------------------------------------------------------------------
+
+test('validatePositionRecord: verifies a declared-complete legalMoves list against the position', () => {
+  // Exactly five legal moves exist here: Kg8, g6, g5, h6, h5.
+  const base = {
+    id: 'inline-complete',
+    fen: '7k/6pp/8/8/8/8/8/K5R1 b - - 0 1',
+    sideToMove: 'black',
+    move: 'Kg8',
+    legalMovesAreComplete: true,
+  };
+  const short = validatePositionRecord({ ...base, legalMoves: ['Kg8', 'g6', 'h6'] });
+  assert.equal(short.ok, false, 'a short list declared complete must be rejected');
+  assert.ok(short.errors.some((e) => e.includes('legalMovesAreComplete is true')));
+  assert.ok(short.errors.some((e) => e.includes('missing: g5, h5')));
+
+  const honest = validatePositionRecord({
+    ...base,
+    legalMoves: ['Kg8', 'g6', 'g5', 'h6', 'h5'],
+  });
+  assert.equal(honest.ok, true, honest.errors.join('; '));
+});
+
+test('validatePositionRecord: rejects a record that is both complete and a selection', () => {
+  const result = validatePositionRecord({
+    id: 'inline-both',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    sideToMove: 'white',
+    move: 'e4',
+    legalMoves: ['e4'],
+    legalMovesAreComplete: true,
+    selectionRule: 'the pawn moves I felt like listing',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes('cannot both declare')));
+});
+
+test('validatePositionRecord: rejects a selectionRule that says nothing', () => {
+  const result = validatePositionRecord({
+    id: 'inline-empty-rule',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    sideToMove: 'white',
+    move: 'e4',
+    legalMoves: ['e4'],
+    selectionRule: '   ',
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes('selectionRule must be a non-empty string')));
+});
+
+test('the pilot chapter positions: every record passes, and every curated list declares itself', () => {
+  const records = readJson(
+    path.join('..', '..', '..', 'content', 'chapters', 'learn-openings', 'positions.json')
+  );
+  assert.equal(records.length, 5);
+  for (const result of validatePositionsFile(records)) {
+    assert.equal(result.ok, true, `${result.id} unexpectedly failed: ${result.errors.join('; ')}`);
+  }
+  for (const record of records) {
+    const declared = record.legalMovesAreComplete === true || Boolean(record.selectionRule);
+    assert.ok(
+      declared,
+      `${record.id} lists moves without saying whether the list is complete or curated`
+    );
+  }
+});
+
 test('good position fixtures: every committed record passes validation', () => {
   const records = readJson('good/positions/sample-positions.json');
   assert.ok(records.length > 0, 'expected at least one good position fixture');
@@ -237,6 +308,27 @@ test('CLI: exits 0 on the committed good fixture tree', () => {
   const output = execFileSync(process.execPath, [CLI], { encoding: 'utf8' });
   assert.match(output, /\bPASS\b/);
   assert.doesNotMatch(output, /\bFAIL\b/);
+});
+
+test('CLI: a default run gates every commissioned chapter\'s positions.json', () => {
+  // Before this, checks/chess-legality.js could only be aimed at a positions
+  // *directory*, and a chapter directory also holds metadata.json — so a
+  // chapter's positions were reachable by no gate at all, and an edit to any
+  // FEN would have passed npm test silently (REVIEW.md F-D6b, contract F-9).
+  const output = execFileSync(process.execPath, [CLI], { encoding: 'utf8' });
+  const chapters = fs
+    .readdirSync(path.join(REPO_ROOT, 'content', 'chapters'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .filter((entry) =>
+      fs.existsSync(path.join(REPO_ROOT, 'content', 'chapters', entry.name, 'positions.json'))
+    );
+  for (const chapter of chapters) {
+    assert.match(
+      output,
+      new RegExp(`content/chapters/${chapter.name}/positions\\.json`),
+      `${chapter.name}'s positions.json is not covered by a default chess-legality run`
+    );
+  }
 });
 
 test('CLI: exits non-zero with explicit errors on the committed bad position fixtures', () => {

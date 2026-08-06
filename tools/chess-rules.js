@@ -73,6 +73,25 @@ function isLegalMoveFromFen(fen, move) {
 }
 
 /**
+ * Every legal move from a FEN, in SAN. Returns [] if the FEN does not parse
+ * (the caller has already reported that as its own error).
+ *
+ * @param {string} fen
+ * @returns {string[]}
+ */
+function isNonEmptySelectionRule(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function legalMovesFromFen(fen) {
+  try {
+    return new Chess(fen).moves();
+  } catch (err) {
+    return [];
+  }
+}
+
+/**
  * Validate one position-registry record of the shape described in
  * METAPLAN.md ("Interactive positions should be data-backed"):
  *
@@ -81,11 +100,29 @@ function isLegalMoveFromFen(fen, move) {
  *     fen: string,              // required
  *     sideToMove: "white"|"black", // required, must match the FEN
  *     move: string,              // required, the presented move (SAN)
- *     legalMoves?: string[],     // optional additional candidate moves
+ *     legalMoves?: string[],     // candidate moves; each must be legal
+ *     legalMovesAreComplete?: boolean, // declares legalMoves is the full list
+ *     selectionRule?: string,    // what curated legalMoves, when it is curated
  *     prompt?: string,
  *     source?: string,
  *     exampleType?: "observed"|"constructed"|"adapted"
  *   }
+ *
+ * Every entry in `legalMoves` is checked for legality, but legality alone
+ * does not say what the *list* is: "all 30 legal moves", "the one capture of
+ * the queen on g5", and "the eight replies that stop mate" are all lists of
+ * legal moves and mean entirely different things. Two optional fields make
+ * that difference machine-readable rather than prose-only:
+ *
+ *   - `legalMovesAreComplete: true` asserts the list is every legal move from
+ *     the FEN, and is verified here by re-enumerating from the position. A
+ *     record that under- or over-lists is rejected.
+ *   - `selectionRule` states what selected a curated list. It is checked for
+ *     shape and is mutually exclusive with `legalMovesAreComplete`.
+ *
+ * Both were added after the pilot chapter shipped five records whose
+ * `legalMoves` field meant four different things, disambiguated only by prose
+ * in each record's `notes` (REVIEW.md finding F-D6).
  *
  * `source` and `exampleType` are accepted but not validated here; provenance
  * resolution is a separate checker's responsibility.
@@ -162,7 +199,45 @@ function validatePositionRecord(record) {
             );
           }
         });
+        // A record may *declare* that its list is the complete legal move
+        // list. That declaration is then machine-checked here, so "these are
+        // all the moves" stops being a prose promise. Records that do not
+        // declare it keep the field's original meaning — a curated set of
+        // candidate moves — and must say what curated it (below).
+        if (record.legalMovesAreComplete === true) {
+          const actual = legalMovesFromFen(record.fen);
+          const listed = new Set(record.legalMoves);
+          const missing = actual.filter((san) => !listed.has(san));
+          if (missing.length > 0 || record.legalMoves.length !== actual.length) {
+            errors.push(
+              `legalMovesAreComplete is true but legalMoves lists ${record.legalMoves.length} of ` +
+                `${actual.length} legal move(s)` +
+                (missing.length > 0 ? `; missing: ${missing.join(', ')}` : '')
+            );
+          }
+        }
       }
+    }
+
+    if (record.legalMovesAreComplete !== undefined && typeof record.legalMovesAreComplete !== 'boolean') {
+      errors.push('legalMovesAreComplete must be true or false when present');
+    }
+
+    // REVIEW.md finding F-D6: `legalMoves` was carrying four incompatible
+    // meanings across one chapter's five records, disambiguated only by prose
+    // in each record's `notes`. `selectionRule` is where a curated list says
+    // what curated it. It is checked for shape, not yet required — the
+    // Foundations fixtures under data/fixtures/chess/good/ predate it and
+    // would all have to be backfilled first (see the pilot's PILOT-FINDINGS.md,
+    // F-D6, for the recommendation to make it mandatory once they are).
+    if (record.selectionRule !== undefined && !isNonEmptySelectionRule(record.selectionRule)) {
+      errors.push('selectionRule must be a non-empty string when present');
+    }
+    if (record.legalMovesAreComplete === true && record.selectionRule !== undefined) {
+      errors.push(
+        'a record cannot both declare legalMovesAreComplete: true and carry a selectionRule — ' +
+          'the complete legal move list is not a selection'
+      );
     }
   }
 
@@ -323,6 +398,7 @@ module.exports = {
   VALID_SIDE_TO_MOVE_VALUES,
   loadFen,
   isLegalMoveFromFen,
+  legalMovesFromFen,
   validatePositionRecord,
   validatePositionsFile,
   replayPgnPlies,

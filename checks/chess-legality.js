@@ -27,6 +27,7 @@
  * Usage:
  *   node checks/chess-legality.js
  *   node checks/chess-legality.js --positions-dir <dir> --pgn-dir <dir>
+ *   node checks/chess-legality.js --positions-file <file> --no-pgn
  *   node checks/chess-legality.js --positions-dir <dir> --no-pgn
  *   node checks/chess-legality.js --pgn-dir <dir> --no-positions
  *
@@ -50,6 +51,7 @@ const DEFAULT_POSITIONS_DIR = path.join(
   'positions'
 );
 const DEFAULT_PGN_DIR = path.join(REPO_ROOT, 'data', 'fixtures', 'chess', 'good', 'pgn');
+const CHAPTERS_ROOT = path.join(REPO_ROOT, 'content', 'chapters');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -134,8 +136,33 @@ function validatePgnDir(dir) {
   return results;
 }
 
+/**
+ * Validate one positions-registry file by path. This exists because a
+ * chapter directory is not a positions directory: CONSTITUTION.md §2 reserves
+ * `positions.json` at the chapter root, alongside `metadata.json`, so
+ * --positions-dir cannot be aimed at it (it validates every *.json in the
+ * directory and dies on metadata.json). That gap meant the pilot chapter's
+ * five positions were machine-checked once, by hand, and re-checked by
+ * nothing — a later edit to any FEN would have passed every gate silently.
+ * See contract.md F-9 / REVIEW.md F-D6.
+ *
+ * Returns [] if the file does not exist, so a chapter without positions is
+ * not an error.
+ */
+function validatePositionsFileAt(file) {
+  if (!fs.existsSync(file)) return [];
+  let records;
+  try {
+    records = readJson(file);
+  } catch (err) {
+    return [{ id: '(file)', ok: false, errors: [`invalid JSON: ${err.message}`], file: relPath(file) }];
+  }
+  return validatePositionsFile(records).map((result) => ({ ...result, file: relPath(file) }));
+}
+
 function parseArgs(argv) {
   const positionsDirs = [];
+  const positionsFiles = [];
   const pgnDirs = [];
   let includePositions = true;
   let includePgn = true;
@@ -144,6 +171,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--positions-dir') {
       positionsDirs.push(argv[(i += 1)]);
+    } else if (arg === '--positions-file') {
+      positionsFiles.push(argv[(i += 1)]);
     } else if (arg === '--pgn-dir') {
       pgnDirs.push(argv[(i += 1)]);
     } else if (arg === '--no-positions') {
@@ -155,17 +184,39 @@ function parseArgs(argv) {
     }
   }
 
-  if (includePositions && positionsDirs.length === 0) positionsDirs.push(DEFAULT_POSITIONS_DIR);
+  if (includePositions && positionsDirs.length === 0 && positionsFiles.length === 0) {
+    positionsDirs.push(DEFAULT_POSITIONS_DIR);
+    positionsFiles.push(...discoverChapterPositionsFiles());
+  }
   if (includePgn && pgnDirs.length === 0) pgnDirs.push(DEFAULT_PGN_DIR);
 
-  return { positionsDirs: includePositions ? positionsDirs : [], pgnDirs: includePgn ? pgnDirs : [] };
+  return {
+    positionsDirs: includePositions ? positionsDirs : [],
+    positionsFiles: includePositions ? positionsFiles : [],
+    pgnDirs: includePgn ? pgnDirs : [],
+  };
+}
+
+/**
+ * Every content/chapters/<id>/positions.json, discovered by name. A chapter
+ * appears in this gate by existing, never by editing this script (NFR-6).
+ */
+function discoverChapterPositionsFiles() {
+  if (!fs.existsSync(CHAPTERS_ROOT)) return [];
+  return fs
+    .readdirSync(CHAPTERS_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => path.join(CHAPTERS_ROOT, entry.name, 'positions.json'))
+    .filter((file) => fs.existsSync(file))
+    .sort();
 }
 
 function run(argv) {
-  const { positionsDirs, pgnDirs } = parseArgs(argv);
+  const { positionsDirs, positionsFiles, pgnDirs } = parseArgs(argv);
 
   const results = [
     ...positionsDirs.flatMap(validatePositionsDir),
+    ...positionsFiles.flatMap(validatePositionsFileAt),
     ...pgnDirs.flatMap(validatePgnDir),
   ];
 
@@ -204,4 +255,11 @@ if (require.main === module) {
   main(process.argv.slice(2));
 }
 
-module.exports = { validatePositionsDir, validatePgnDir, run, main };
+module.exports = {
+  validatePositionsDir,
+  validatePositionsFileAt,
+  discoverChapterPositionsFiles,
+  validatePgnDir,
+  run,
+  main,
+};

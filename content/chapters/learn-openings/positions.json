@@ -1,0 +1,71 @@
+[
+  {
+    "id": "learn-openings-hold",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/6N1/3pP3/8/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+    "sideToMove": "black",
+    "prompt": "durge-400-599-b after 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Ng5. Black to move, out of book. Which move do you play, and why?",
+    "move": "f6",
+    "legalMoves": [
+      "Rb8", "Qe7", "Qf6", "Qxg5", "Ke7", "Be7", "Bd6", "Bc5", "Bb4+", "Ba3",
+      "Nh6", "Nf6", "Nge7", "a6", "a5", "b6", "b5", "d6", "d5", "f6", "f5",
+      "g6", "h6", "h5", "Nb8", "Nce7", "Ne5", "Nb4", "Na5", "d3"
+    ],
+    "source": "src-durge2025-allgames-10818",
+    "exampleType": "observed",
+    "claimType": "observed",
+    "constructed": false,
+    "notes": "The chapter's hold position. `move` records the move actually played in the sampled game (4...f6); it is NOT a recommendation and the chapter makes no best-move claim about it (POLICIES.md §7; contract.md N-5). `legalMoves` is the complete legal move list from this FEN, enumerated with chess.js 1.4.0, so the hold offers no pre-filtered candidate set that would leak an answer. Machine-checked facts used by the chapter: Qxg5 is Black's only legal capture; Bb4+ is Black's only legal check; White's only capture-or-check replies are Nxf7, Nxh7 and Qxd4, and each is answered by Kxf7, Rxh7 and Nxd4 respectively."
+  },
+  {
+    "id": "learn-openings-refuted-capture",
+    "fen": "r1b1kbnr/pppp1ppp/2n5/6q1/3pP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+    "sideToMove": "white",
+    "prompt": "Black has just played the only capture on the board, 4...Qxg5. What does White play?",
+    "move": "Bxg5",
+    "legalMoves": ["Bxg5"],
+    "source": "src-constructed-learn-openings-refuted-capture",
+    "exampleType": "constructed",
+    "claimType": "observed",
+    "constructed": true,
+    "notes": "CONSTRUCTED continuation. Neither player played 4...Qxg5; it is the unplayed capture the analyzer lists at ply 8 of durge-400-599-b (analysis/AUDIT.md §5, hypothesis H2). Reached by legal move enumeration from learn-openings-hold. `legalMoves` is the complete list of White captures of the queen on g5 - exactly one, Bxg5 by the bishop on c1 - and after 5.Bxg5 Black has no legal recapture on g5. Never Observed evidence about how any player plays (POLICIES.md §4)."
+  },
+  {
+    "id": "learn-openings-constructed-same-sortie",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+    "sideToMove": "black",
+    "prompt": "CONSTRUCTED position: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5. The same knight sortie as the hold position, one bishop different. Black to move.",
+    "move": "Be7",
+    "legalMoves": ["Be7", "d5", "Bc5", "Nxe4", "h6", "Qe7"],
+    "source": "src-constructed-learn-openings-threat-first",
+    "exampleType": "constructed",
+    "claimType": "observed",
+    "constructed": true,
+    "notes": "CONSTRUCTED position, authored to exercise the procedure's threat branch. It is drawn from no game and no dataset row and is never presented as evidence about how learners play (POLICIES.md §4; contract.md §8). `move` is the developing move the chapter shows failing here, not a recommendation. What is Observed about it is only its machine-checked legality and the move list."
+  },
+  {
+    "id": "learn-openings-constructed-fork-landed",
+    "fen": "r1bqk2r/ppppbNpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+    "sideToMove": "black",
+    "prompt": "CONSTRUCTED position after 4...Be7 5.Nxf7. Black is not in check. Can Black take the knight?",
+    "move": "Kf8",
+    "legalMoves": ["Kf8", "Rf8", "Rg8", "O-O", "Nxe4", "h6"],
+    "source": "src-constructed-learn-openings-threat-first",
+    "exampleType": "constructed",
+    "claimType": "observed",
+    "constructed": true,
+    "notes": "CONSTRUCTED continuation of learn-openings-constructed-same-sortie. Machine-checked from this FEN with chess.js 1.4.0: Black has 29 legal moves, none of which captures on f7 (Kxf7 is illegal because the bishop on c4 attacks f7), and after every one of those 29 replies White still has Nxd8 or Nxh8 available. `move` records one such reply, not a recommendation."
+  },
+  {
+    "id": "learn-openings-mate-was-preventable",
+    "fen": "1nbqkbnr/1ppppppp/r7/p6Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQk - 3 3",
+    "sideToMove": "black",
+    "prompt": "durge-400-599-a after 1.e4 a5 2.Qh5 Ra6 3.Bc4. Black to move. Which moves stop Qxf7 from being mate?",
+    "move": "Rc6",
+    "legalMoves": ["Nh6", "Re6", "Rf6", "Rg6", "d5", "d6", "e6", "g6", "Rc6"],
+    "source": "src-durge2025-allgames-6905",
+    "exampleType": "observed",
+    "claimType": "observed",
+    "constructed": false,
+    "notes": "`move` records the move actually played (3...Rc6), after which 4.Qxf7# ended the game. `legalMoves` lists the eight of Black's 24 legal moves after which Qxf7# is not available - enumerated exhaustively with chess.js 1.4.0 by replaying every legal reply and re-checking whether Qxf7 is still mate - followed by the played move, which is not one of them. The chapter draws no conclusion about what either player saw or intended (POLICIES.md §3; contract.md N-7)."
+  }
+]

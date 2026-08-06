@@ -37,26 +37,46 @@ content/chapters/<chapter-id>/
   contract.md        RESERVED — METAPLAN.md's candidate site architecture
                       names this file for the chapter's research/contract
                       writeup. Not required or checked by this checker.
-  positions.json      RESERVED — per-chapter position data. Once a chapter
-                      embeds real positions, they are validated by
-                      checks/chess-legality.js (Task #2/#3's gate), not by
-                      this checker.
-  review.md          RESERVED — the adversarial-review artifact called for
+  positions.json      OPTIONAL — per-chapter position data. Validated by
+                      checks/chess-legality.js (see below), not by this
+                      checker.
+  REVIEW.md          RESERVED — the adversarial-review artifact called for
                       by METAPLAN.md's "Chapter production flow". Not
                       required or checked by this checker.
 ```
 
+*[§2 updated by Epic 02's pilot chapter; see its `PILOT-FINDINGS.md`.]*
+`positions.json` was listed as RESERVED with the note that a chapter's
+positions "are validated by `checks/chess-legality.js`". They were not, and
+could not be: that gate took a positions *directory* and validated every
+`*.json` inside it, so aiming it at a chapter directory failed on
+`metadata.json`. The pilot's five positions were machine-checked once, by
+hand, and re-checked by nothing — an edit to any FEN would have passed
+`npm test` silently. The gate now takes `--positions-file` and discovers
+`content/chapters/*/positions.json` by name, so a chapter joins it by
+existing (finding F-D6b).
+
+Each record carries a FEN, the side to move, the presented move, and
+optionally a move list. A move list must say what it is: either
+`legalMovesAreComplete: true`, which asserts it is every legal move from the
+FEN and is verified by re-enumeration, or a non-empty `selectionRule` saying
+what curated it. The pilot shipped five records whose `legalMoves` field
+meant four different things, disambiguated only by prose in each record's
+`notes` (finding F-D6a).
+
 `<chapter-id>` (the directory name) must be lowercase kebab-case and must
 equal `metadata.json`'s `id` field exactly — checked.
 
-### Status of `content/chapters/` during Foundations
+### Status of `content/chapters/`
 
-No chapter is commissioned in this Epic (PRD "Out of Scope";
-`EPIC-01-FOUNDATIONS.md` "Out of scope"). `content/chapters/` is therefore
-absent from this repository right now, and `checks/chapter-structure.js`
-passes trivially ("0/0 chapters valid.") against it — the same pattern
-`checks/chess-legality.js` already uses for a fixture tree that does not
-exist yet.
+*[Updated by Epic 02.]* No chapter was commissioned during Foundations, so
+`content/chapters/` was absent and `checks/chapter-structure.js` passed
+trivially ("0/0 chapters valid.") against it — the same pattern
+`checks/chess-legality.js` uses for a fixture tree that does not exist yet.
+That path is still covered by the does-not-exist tests. As of Epic 02 the
+root holds exactly one chapter, `learn-openings`, the pilot commissioned by
+`EPIC-02-PILOT-LEARN-OPENINGS.md`. Nothing further may be commissioned
+until it passes human acceptance.
 
 The contract, the checker, and the generated surfaces (§6) are proven
 instead against committed test fixtures under `data/fixtures/chapters/`
@@ -111,19 +131,39 @@ script text from masquerading as chapter structure.
 | 10 | `sources-and-provenance` | 10. Sources and provenance |
 
 **The hold before revealed analysis (FR-7).** Because the checker requires
-the sections above to appear in this exact order, "the hold precedes any
-revealed analysis" and "the fixed section order holds" are the same check:
-moving `hold` after `procedure`, `worked-positions`, or any later section
-fails the identical order violation as any other reordering. There is no
-separate, weaker path that lets a chapter reveal `worked-positions` (or any
-later section) before the reader has committed at the `hold`.
+the sections above to appear in this exact order, "the hold is *encountered*
+before any later section" and "the fixed section order holds" are the same
+check: moving `hold` after `procedure`, `worked-positions`, or any later
+section fails the identical order violation as any other reordering.
 
-This checker proves structural order only. It does not check that the
-`hold` section's own markup keeps its answer/analysis hidden from assistive
-technology until submission — that accessibility mechanism is
-`tools/build-site.js`'s per-position `hidden`-attribute pattern (see
-Task #3), which a full chapter's `hold` section is expected to reuse once a
-chapter embeds real interactive positions.
+*[Corrected by Epic 02's pilot chapter — see that chapter's
+`PILOT-FINDINGS.md`, findings F-7 and F-D7. This paragraph previously
+claimed there was "no separate, weaker path" to revealing a later section
+early. Writing and reviewing one real chapter falsified that twice.]*
+
+Ordering controls where text sits in the document. It does not conceal
+anything, and two weaker paths exist that it cannot see:
+
+1. **Scrolling.** Ordering does not stop a reader reading on, and it does
+   not stop assistive technology doing so. A chapter whose
+   `worked-positions` re-analyse the same position the `hold` presents is
+   relying on the reader's honesty for everything after the hold's own
+   reveal, and should say so rather than imply a lock it does not have.
+2. **Navigation.** An `<a href="#...">` inside `decision` whose target lives
+   in `worked-positions` jumps the hold, and `checks/html-links.js` asks
+   exactly the wrong question about it — it verifies that a fragment
+   *resolves*, and a link that jumps the hold is one that resolves. A
+   mechanical rule is available and is not yet implemented: within
+   `chapter.html`, a link whose target `id` lives in a section at or after
+   `worked-positions` may not appear in a section before `hold`. That is
+   checkable from the same section tokenisation this checker already
+   performs.
+
+The only mechanism that actually withholds anything is
+`tools/build-site.js`'s per-position `hidden`-attribute pattern, which a
+chapter's `hold` section is expected to reuse — and its scope is one
+element, not "every later section". This checker proves structural order
+only; it does not check that markup.
 
 ## 5. Provenance references
 
@@ -136,10 +176,24 @@ actually cited in the body, so that a "what does this chapter cite"
 surface can be generated from metadata alone (FR-4), never
 hand-reconciled against the prose.
 
-All live `data-source` attributes are inspected regardless of whether their
+All **live** `data-source` attributes are inspected regardless of whether their
 HTML value is single-quoted, double-quoted, or unquoted. A value that does not
 match the `src-...` id grammar fails explicitly; malformed citation syntax
 cannot disappear from the provenance check.
+
+**"Live" means outside comments, `<script>`, `<style>` and `<template>`.**
+Those are the same exemptions §4's tokenizer applies to `data-section`, and
+the exemption is deliberate: a chapter documenting its own citation
+convention in a comment should not have to register its example. But the
+exemption is silent, and it was left undefined here while Epic-scoped
+constraints were phrased as "every `src-...` id cited in `chapter.html`",
+with no exemption at all. The pilot chapter proved the gap is reachable: an
+unregistered id sat in a `data-source` attribute in a committed chapter and
+no gate objected. See that chapter's `PILOT-FINDINGS.md`, finding F-D4,
+which also recommends the checker *report* — not fail — comment-borne
+`src-...` ids that do not resolve, so the exemption stops being invisible.
+A chapter that wants no ambiguity should keep the attribute out of its
+illustration entirely, which is what the pilot chapter now does.
 
 This is the "broken provenance reference" gate
 `EPIC-01-FOUNDATIONS.md`'s "Editorial and provenance gates" requires. It
@@ -150,9 +204,11 @@ separate future work.
 
 `content/sources/sources.json` is the real (production) source registry
 named by METAPLAN.md's candidate site architecture (`content/sources/`).
-It is committed as an empty array (`[]`) in this Epic because no chapter is
-commissioned yet — see §2's "Status of `content/chapters/` during
-Foundations".
+It was committed as an empty array (`[]`) throughout Foundations because no
+chapter was commissioned; Epic 02's pilot chapter registered the first
+records in it. See §2's "Status of `content/chapters/`". It remains distinct
+from `data/fixtures/corpus/sources.json`, which is the corpus *fixture*
+registry and is not where chapter sources go.
 
 ## 6. Generated surfaces (contents, status, navigation)
 
@@ -163,7 +219,19 @@ Foundations".
 ### 6.1 `site/chapters/index.html` — table of contents
 
 Every chapter, ordered by `order` (falling back to `id`), with its title
-and advice line, sourced entirely from metadata.
+linked to its chapter page and its advice line, sourced entirely from
+metadata.
+
+**`advice` is published behind a fixed framing label the generator supplies**
+— "The advice this chapter examines: <q>…</q>" — and never bare.
+*[Added by Epic 02's pilot chapter; see its `PILOT-FINDINGS.md`, finding
+F-D3.]* The `advice` field holds the familiar slogan the chapter goes on to
+disagree with. Rendered without framing it reads as the book's own claim
+about the chapter, and for the pilot that published "the rest of the game
+takes care of itself" as the chapter's description — an outcome promise
+`checks/rating-promise.js` correctly passes, because it names no number.
+The framing is the generator's job, not each chapter's, so no chapter can
+have its slogan published as its own description.
 
 ### 6.2 `site/chapters/status.html` — lifecycle status
 
@@ -171,6 +239,37 @@ Every chapter grouped by its `status` field.
 
 The generated contents and status views link to each other so neither shared
 surface is orphaned from navigation.
+
+### 6.2a `site/chapters/<id>.html` — the chapter itself
+
+One page per chapter, wrapping that chapter's committed `chapter.html` body
+in the shared page shell. The body is inserted **verbatim**: the committed
+fragment is the reviewed artifact, and anything the generator rewrote would
+be prose no human had read.
+
+*[Added by Epic 02's pilot chapter; see its `PILOT-FINDINGS.md`, finding
+F-D1.]* Without it a chapter passed every gate in the repository and was
+readable by nobody. `checks/accessibility.js`, `checks/html-links.js` and
+`checks/metadata.js` are all rooted at `site/`, and a chapter fragment is
+not a document any of them can validate — so a chapter's prose, forms,
+links and headings were checked by nothing but `checks/rating-promise.js`,
+which scans for a single rhetorical pattern. Rendering the chapter into
+`site/` is what brings it under the other gates, for free.
+
+**Every page's footer sentence about how far the book has got is derived
+from the chapters that exist**, by `commissionSentence()` in
+`tools/chapter-structure.js`, and is never written into a page shell.
+*[Added by the same finding — F-D2.]* `tools/build-site.js` and
+`tools/build-chapters.js` each carry their own copy of the shell, and each
+carried its own hardcoded copy of "No chapter has been commissioned",
+which the contents page printed directly below the chapter it listed. No
+drift guard could see it, because the generated and committed copies of the
+same false sentence agreed with each other. Two shells are acceptable; two
+answers to the same question are not.
+
+Note that `site/index.html` and `site/about.html` are hand-maintained and
+carry the shell with no generator and no drift guard behind them. That is a
+known, recorded gap, not a design.
 
 No chapter directory ever requires editing a shared file to appear in
 either page (NFR-6): adding `content/chapters/<id>/metadata.json` and

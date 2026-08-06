@@ -193,6 +193,21 @@ match it literally. `Observed` and `Research-backed` tags must include a
 and `Hypothesis` tags must include their required accompaniment text rather
 than a source id, since they are not themselves a direct citation.
 
+**The checker must normalise runs of whitespace inside the brackets before
+matching.** *[Added by Epic 02's pilot chapter; see its `PILOT-FINDINGS.md`,
+finding F-V4.]* In real HTML the tag wraps: 37 of the pilot chapter's 38
+tags render as `[Observed:\n    src-...]` purely because of source line
+wrapping, and every one of them is correct. A checker that matched the tag
+literally, as this section previously implied, would reject all 37 and force
+a reflow of every chapter. Costs one sentence here; costs a reflow later.
+
+**Where a label is carried by an HTML element, the element itself should
+carry both forms.** The pilot chapter's convention — one `<cite class="claim"
+data-source="src-...">` whose visible text is `[Observed: src-...]` — makes
+the human-readable label and the machine-readable id the same element, so
+they cannot drift apart. All 38 of its tags agreed on re-inspection. This is
+a recommendation, not yet a rule.
+
 **Structured-data form (position/game/report JSON, chapter metadata):** a
 `claimType` field with one of the same four values in kebab-case, alongside
 a `source` field (required when `claimType` is `observed` or
@@ -218,6 +233,36 @@ Every displayed chess position, PGN excerpt, statistic, and instructional
 claim in a chapter or report must carry one of these two forms. A checker
 that finds a factual claim with neither is expected to fail (see Epic 01,
 "Editorial and provenance gates").
+
+### Known gap: `Observed` cannot say what it observed
+
+*[Recorded by Epic 02's pilot chapter; see its `PILOT-FINDINGS.md`, findings
+F-D5 and F-V3. Not fixed — fixing it changes the label vocabulary, which is
+more than one chapter should decide.]*
+
+`Observed` covers "directly present in a … chess rule", and §1 makes a
+constructed position an eligible source, so a fact derived by legal-move
+enumeration from a position somebody authored is labelled `Observed` — the
+same word as a fact about a game two people actually played. Nothing in the
+scheme distinguishes them, and the Epic constraint that constructed
+positions "may never be presented as Observed evidence" is in literal
+tension with a scheme under which `Observed` is the only available label for
+them. The pilot compensated in prose, thoroughly, but the compensation is
+entirely editorial.
+
+Two candidate fixes are recorded there. The cheaper and mechanically
+checkable one: require any `Observed` tag whose source record has
+`kind: constructed` to render `[Observed (constructed): src-...]`, which a
+checker can enforce from the registry alone. Until then, structured-data
+records should carry a `claimBasis` field distinguishing enumeration from an
+observed position from enumeration from an authored one, as the pilot
+chapter's `positions.json` now does.
+
+The same section has a second unreconciled edge: §1's list of eligible
+sources admits no instructional work, while §8's `kind` enumeration includes
+`instructional` and §7's own example above cites one. Read literally, **no
+`Research-backed` claim is currently possible.** Both should be fixed in one
+pass.
 
 ## 8. Source record schema
 

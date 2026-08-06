@@ -332,8 +332,11 @@ should treat a violation as a finding.
   White, and 6.hxg3 recaptures on g3 at ply 11
   [Observed: src-durge2025-allgames-17273 and
   analysis/corpus-analysis-results.json → primarySampleGames]. A second:
-  `durge-600-799-b` ply 4 `dxc4` is recorded against White, who never
-  recaptures on c4 [Observed: src-durge2025-allgames-12062]. The chapter may
+  `durge-600-799-b` ply 4 `dxc4` is recorded against White, who does **not**
+  recapture on the next ply (5.Nc3) and regains that square only at ply 15,
+  with `Qxc4` [Observed: src-durge2025-allgames-12062]. *[Amended by Task 2 —
+  see §15, A-6. Task 1 wrote "who never recaptures on c4", which replay
+  refutes.]* The chapter may
   cite an individual event only after replaying the following plies, as §6.1
   does.
 - **N-7 — No claim about what a player saw, intended, or knew.** Only the
@@ -573,6 +576,26 @@ that these positions "will be validated by `checks/chess-legality.js`" is
 corrected to "were validated by `tools/chess-rules.js`, the module that gate
 calls" until this is fixed.
 
+**F-10 — `decision` must argue before the `hold` it needs as evidence.**
+CONSTITUTION.md §4 fixes `decision` at position 3 and `hold` at position 4,
+and METAPLAN.md's chapter contract §3 requires the decision to be presented
+with "at least two defensible alternatives". Making an alternative
+*defensible* — or refuting it — takes evidence, and every evidence-bearing
+section (`worked-positions`, `boundary-and-counterexample`) comes after the
+hold. §3 of this contract walked straight into that: it refutes alternative C
+with "the position's **only** legal capture is `Qxg5`, and it loses the queen"
+— which is the hold position, and which tells the reader the answer to the
+hold one section before they are asked to commit to it. Task 2 caught this
+while writing and rewrote alternative C's rebuttal to carry no position, no
+move and no outcome, at some cost to how convincing it is at that point in
+the chapter. *Proposed correction:* none to the section order, which is right
+— the reader should meet the decision before the position. But
+CONSTITUTION.md §4 or METAPLAN.md should say explicitly that alternatives in
+`decision` must be argued from general principle, and that their evidential
+refutation belongs in `worked-positions`, or every chapter will leak its own
+hold in section 3. A future checker cannot catch this; it is a review
+responsibility, and Task 3 should verify the rewrite actually leaks nothing.
+
 No other finding above is a reason to change this contract's content. Each
 is recorded so the pilot's second purpose is discharged in writing.
 
@@ -593,14 +616,14 @@ Task 2 writes `chapter.html` and `positions.json` from §3–§11, sets
 If any of that proves impossible, Task 2 changes this file and records why,
 rather than writing prose this contract does not license.
 
-**Discharged.** Task 2 did all six, and used the escape clause five times.
-Those five changes are §15.
+**Discharged.** Task 2 did all six, and used the escape clause six times.
+Those six changes are §15.
 
 ## 15. Task 2's amendments to this contract
 
 Task 2's instruction was explicit: *if the contract turns out to be wrong,
 change it deliberately and say so — do not quietly amend it to suit
-convenient prose.* Five things turned out to be wrong. Each is recorded here
+convenient prose.* Six things turned out to be wrong. Each is recorded here
 with what it said, what replaced it, and the machine-checked reason. Every
 chess statement below was re-derived with `chess.js` 1.4.0 from the committed
 PGNs and FENs, the same way §"Verification" at the top of this document
@@ -667,7 +690,22 @@ by `tools/chess-rules.js`'s `validatePositionsFile()`, which is the function
 that gate calls; the gate itself cannot be aimed at a chapter directory
 without failing on `metadata.json`. §8 now says what actually happened.
 
-**Not amended, deliberately.** §9's non-claims N-1 to N-7 are unchanged and
+**A-6 — §9, N-6 contained a false statement of fact.**
+*Was:* "`durge-600-799-b` ply 4 `dxc4` is recorded against White, who never
+recaptures on c4."
+*Now:* White does not recapture *on the next ply* — 5.Nc3 — and regains that
+square at ply 15 with `Qxc4`.
+*Why:* replaying the committed PGN shows four white moves to c4 in that game
+(3.c4, 15.Qxc4, 41.Nc4, 75.Bc4). "Never recaptures" is simply wrong; the
+distinction N-6 actually needs, and the one that makes its point about the
+analyzer's two-ply window, is *not on the next ply*. This is the only claim
+inherited from Task 1 that re-derivation found to be false rather than
+merely too strong, and it is worth recording that it survived Task 1's own
+verification pass — which is an argument for Task 3 re-deriving rather than
+spot-checking (see §16, item 2).
+
+**Not amended, deliberately.** §9's non-claims N-1 to N-7 are otherwise
+unchanged and
 none was relaxed; the chapter was written to them. §3's four alternatives,
 §5's choice of hold position, §7's boundaries, §10's C-1, C-2, C-3, C-6 to
 C-15, §11's exercise and its predeclared criterion, and §12's eleven source
@@ -695,5 +733,8 @@ contract compliance), Task 2 asks it to look hardest at:
    The constructed position in §6.3 is a well-known trap; naming no opening
    was the mitigation, and Task 3 should judge whether that is honest or
    merely coy.
-4. **Findings F-7, F-8 and F-9**, which are Task 2's additions to the pilot's
-   diagnostic output and are not otherwise reviewed by anything.
+4. **Findings F-7, F-8, F-9 and F-10**, which are Task 2's additions to the
+   pilot's diagnostic output and are not otherwise reviewed by anything. F-10
+   in particular asks Task 3 to confirm a negative — that the rewritten
+   alternative C leaks nothing about the hold — which is the kind of check
+   only a reader who has not seen the answer can really perform.

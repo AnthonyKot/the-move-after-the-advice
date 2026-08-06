@@ -147,10 +147,11 @@
 
       <dt>C — Forcing first.</dt>
       <dd>Play the check or the capture. Keep the initiative, shorten the tree,
-      and make them solve problems. Against it: in the position you are about
-      to be shown, the only legal capture on the board loses the queen for a
-      knight. "Available" is not "good", and a forcing move you have not
-      counted is just a fast mistake.</dd>
+      and make them solve problems. Against it: "available" is not "good". A
+      forcing move you have not counted through to a material verdict is just a
+      fast mistake, and the counting is exactly what gets skipped when you are
+      out of book and short of ideas. One of the worked positions below turns
+      on this.</dd>
 
       <dt>D — This chapter's answer.</dt>
       <dd>Threat first — but only threats that survive being counted — then
@@ -184,8 +185,10 @@
     (position record <code>learn-openings-hold</code> in this chapter's
     <code>positions.json</code>).</p>
 
-    <p>Black is a pawn up, the pawn on d4 is not going anywhere immediately,
-    and a white knight has just appeared on g5 pointing at f7. You are out of
+    <p>Black is a pawn up — eight pawns to seven, with an extra black pawn
+    sitting on d4 — and a white knight has just appeared on g5, pointing at f7
+    <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
+    src-durge2025-allgames-10818]</cite>. You are out of
     book here whether or not you have seen this position before — the test is
     step 0 below: can you say <em>why</em> your move is the move, from memory?
     If not, you are in exactly the situation this chapter is about.</p>
@@ -557,7 +560,8 @@
     <cite class="claim" data-source="src-durge2025-allgames-17273">[Observed:
     src-durge2025-allgames-17273]</cite>. In
     <code>durge-600-799-b</code>, by contrast, the ply-4 <code>dxc4</code> is
-    recorded against White and is never recaptured
+    recorded against White and is not recaptured on the next ply — White
+    regains that square only at ply 15, with <code>Qxc4</code>
     <cite class="claim" data-source="src-durge2025-allgames-12062">[Observed:
     src-durge2025-allgames-12062]</cite>. That is the same lesson as step 3, one
     level up: a number that says "material lost" still has to be played out

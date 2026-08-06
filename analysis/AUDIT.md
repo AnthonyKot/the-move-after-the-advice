@@ -1,9 +1,9 @@
 # Corpus analysis audit candidate
 
-**Review status: PENDING HUMAN SIGN-OFF.** Prepared by Codex (AI) on
-2026-08-06 from the deterministic output. This document is not a human audit
-until the sign-off block at the end names a human reviewer and records an
-acceptance decision. See `audit-status.json` for the machine-readable state.
+**Review status: ACCEPTED.** Prepared by Codex (AI) on 2026-08-06 from the
+deterministic output, and reviewed and accepted by the named human reviewer
+in the sign-off block at the end on 2026-08-06. See `audit-status.json` for
+the machine-readable state.
 
 ## 1. Evidence inspected
 
@@ -113,11 +113,20 @@ clock-bearing 10+0 source sampled under the same policy].
 Complete only after directly checking the source record, PGN, generated JSON,
 and §2 board sequence.
 
-- Human reviewer: **PENDING**
-- Review date: **PENDING**
-- Decision (`ACCEPT` or `REJECT`): **PENDING**
-- Notes: **PENDING**
-
-Until these fields are completed consistently with `audit-status.json`, this
-artifact is an audit candidate and cannot satisfy the human-audit acceptance
-criterion by itself.
+- Human reviewer: **AnthonyKot**
+- Review date: **2026-08-06**
+- Decision (`ACCEPT` or `REJECT`): **ACCEPT**
+- Notes: The reviewer read §2, confirmed that `5.Nf7` is a genuine blunder,
+  and accepted "immediate material-loss sequence" as an honest description of
+  it. Supporting confirmations recorded at review time: the stored PGN in
+  `data/fixtures/corpus/games/durge-400-599-b.pgn` matches the §2 sequence
+  character for character; all eighteen plies replay legally; the generated
+  `corpus-analysis-results.json` records the ply-10 `Kxf7` event with
+  `valueLost: 3` and `attributedTo: "white"`, matching §2 statement 5; all
+  eight primary-sample games resolve to CC BY 4.0 `src-durge2025-allgames-*`
+  rows with no constructed fixture among them; and `bandSummary` matches the
+  §3 table. One point examined and deliberately left as written: at ply 8 the
+  analyzer lists `Qxg5` as an available unplayed capture, but `Bxg5` refutes
+  it, so `4...f6` was correct. That case is a concrete instance of the H2
+  limitation below — an unplayed legal capture is not evidence of oversight —
+  and it is why H2 remains Unresolved rather than Supported.

@@ -233,3 +233,23 @@ Human acceptance asks one question:
 
 If yes, create the Pilot Epic. If not, repair Foundations before producing
 prose.
+
+### Decision
+
+**ACCEPTED by AnthonyKot on 2026-08-06.**
+
+Both gates are now closed: the corpus audit was reviewed and accepted by a
+named human (`analysis/audit-status.json`, `analysis/AUDIT.md` §5), and the
+completion question above is answered yes. The deterministic gate passed at
+225/225 with all negative controls and drift guards, and the published
+artifact was verified live.
+
+Acceptance is scoped to what the question asks — that the repository makes
+illegal chess, untraceable evidence, and structurally incomplete chapters
+hard to publish, and stays honest about its limits. It does not assert
+editorial or pedagogical quality; no chapter prose exists yet to judge.
+
+This authorises exactly one next unit of work: the "Learn openings" pilot
+Epic defined in [ROADMAP.md](ROADMAP.md). It does not authorise the
+21-chapter spine or Epics 2-7, none of which may be commissioned until the
+pilot passes its own deterministic and human gates.

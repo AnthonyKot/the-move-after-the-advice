@@ -251,11 +251,30 @@ test('buildReport: never used a chess engine and calls the unsigned audit an aud
   assert.ok(report.methods.some((m) => m.includes('audit-candidate')));
 });
 
-test('audit contract: pending AI-prepared artifact is honest and covers all three verdicts', () => {
+test('audit contract: the artifact is honest about its lifecycle state and covers all three verdicts', () => {
   const status = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'analysis', 'audit-status.json'), 'utf8'));
   const audit = fs.readFileSync(path.join(REPO_ROOT, 'analysis', 'AUDIT.md'), 'utf8');
   assert.deepEqual(validateAuditStatus(status, audit), []);
-  assert.equal(status.status, 'pending-human-signoff');
+  assert.ok(['pending-human-signoff', 'accepted'].includes(status.status));
+
+  if (status.status === 'accepted') {
+    // An accepted audit must name its reviewer and must not still advertise
+    // itself as pending; a stale "PENDING HUMAN SIGN-OFF" banner on an
+    // accepted artifact would misrepresent who signed it off.
+    assert.ok(status.humanReviewer, 'accepted audit must name a human reviewer');
+    assert.ok(status.reviewedAt, 'accepted audit must record a review date');
+    assert.equal(status.decision, 'ACCEPT');
+    assert.ok(
+      !/PENDING HUMAN SIGN-OFF/.test(audit),
+      'accepted audit must not still advertise itself as pending'
+    );
+    assert.ok(
+      audit.includes(status.humanReviewer),
+      'the audit artifact must name the same reviewer as audit-status.json'
+    );
+  } else {
+    assert.match(audit, /PENDING HUMAN SIGN-OFF/);
+  }
 });
 
 test('audit contract negative control: accepted without a named human is rejected', () => {

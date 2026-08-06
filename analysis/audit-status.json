@@ -1,10 +1,10 @@
 {
-  "status": "pending-human-signoff",
+  "status": "accepted",
   "preparedBy": "Codex (AI)",
   "preparedAt": "2026-08-06",
-  "humanReviewer": null,
-  "reviewedAt": null,
-  "decision": null,
+  "humanReviewer": "AnthonyKot",
+  "reviewedAt": "2026-08-06",
+  "decision": "ACCEPT",
   "artifact": "analysis/AUDIT.md",
   "requiredChecks": [
     "Confirm the source record and PGN resolve to the same derived AllGames row.",

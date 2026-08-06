@@ -4,10 +4,12 @@ Last updated: 2026-08-06
 
 ## Current boundary
 
-Foundations is implemented and passes its deterministic verification gate.
-It is **not yet human-accepted**. No pilot or book chapter has been
-commissioned. The next milestone remains the separately gated “Learn
-openings” pilot described in [ROADMAP.md](ROADMAP.md).
+Foundations is implemented, passes its deterministic verification gate, and
+is **human-accepted** as of 2026-08-06. No book chapter has been written.
+The pilot Epic — the “Learn openings” chapter described in
+[ROADMAP.md](ROADMAP.md) — is now authorised to be created, and is the only
+work authorised. Nothing beyond it may be commissioned until the pilot
+passes its own deterministic and human gates.
 
 ## Implemented
 
@@ -43,15 +45,21 @@ On 2026-08-06:
 These checks establish narrow mechanical and runtime properties. They do not
 establish chess pedagogy, editorial quality, or rating improvement.
 
-## Remaining gates
+## Human gates — both closed
 
-1. A named human must review the real-game walkthrough in
-   [analysis/AUDIT.md](analysis/AUDIT.md), record the decision in
-   [analysis/audit-status.json](analysis/audit-status.json), and correct any
-   rejected classification or hypothesis verdict.
-2. The owner must explicitly accept or reject Foundations using the completion
+1. **Closed 2026-08-06.** AnthonyKot reviewed the real-game walkthrough in
+   [analysis/AUDIT.md](analysis/AUDIT.md), confirmed that `5.Nf7` is a genuine
+   blunder and that “immediate material-loss sequence” describes it honestly,
+   and the decision is recorded in
+   [analysis/audit-status.json](analysis/audit-status.json). No classification
+   or hypothesis verdict was rejected.
+2. **Closed 2026-08-06.** The owner accepted Foundations against the completion
    question in [EPIC-01-FOUNDATIONS.md](EPIC-01-FOUNDATIONS.md).
-3. Only after both human gates pass may the pilot be commissioned.
+3. The pilot may now be commissioned. Nothing beyond the pilot may be.
+
+Acceptance covers mechanical and evidentiary properties only. It does not
+assert chess pedagogy or editorial quality, and no page may promise a rating
+improvement.
 
 ## Publication
 
@@ -67,6 +75,8 @@ committed source, the sample analysis was still `hidden` in the delivered
 markup, and no local filesystem or `localhost` paths appeared in the
 delivered HTML.
 
-This is a beta publication. It establishes only that the mechanically
-verified artifact is deployed and reachable. Both human gates listed above
-remain open, and nothing on the live site should be read as human-accepted.
+This is a beta publication. Deployment establishes only that the mechanically
+verified artifact is reachable; the human acceptance recorded above is a
+separate fact and covers Foundations' evidentiary machinery, not chapter
+content. The live site contains no book chapter, because none has been
+written.

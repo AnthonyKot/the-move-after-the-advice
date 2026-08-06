@@ -1,15 +1,18 @@
 <!--
-  Chapter: learn-openings — DRAFT (metadata.json status: "draft").
+  Chapter: learn-openings — REVISED (metadata.json status: "revision").
   Written by Task 2 of EPIC-02-PILOT-LEARN-OPENINGS.md from the approved
-  contract in contract.md. Where the contract turned out to be wrong it was
-  changed deliberately; every change is logged in contract.md §15.
+  contract in contract.md, and revised by Task 4 against the findings in
+  REVIEW.md. Where the contract turned out to be wrong it was changed
+  deliberately; every change is logged in contract.md §15 (Task 2) and §17
+  (Task 4). Every review finding's disposition is recorded in REVISION.md.
 
   Citation convention used throughout this file: POLICIES.md §7's prose form
   is the *visible* text of the tag, and CONSTITUTION.md §5's machine-readable
   id is the same tag's data-source attribute, so one element satisfies both
-  and the two can never drift apart:
-
-    <cite class="claim" data-source="src-x">[Observed: src-x]</cite>
+  and the two can never drift apart. Written without the attribute here, so
+  that no unregistered id ever appears in a data-source position in this file
+  (REVIEW.md F-D4): a cite element carries class="claim", a data-source whose
+  value is the source id, and visible text of the form [Label: source-id].
 
   Inferred and Hypothesis tags carry no source id (POLICIES.md §7), so they
   carry no data-source attribute either.
@@ -25,7 +28,7 @@
   <section data-section="advice" aria-labelledby="advice-heading">
     <h2 id="advice-heading">The advice</h2>
 
-    <p>Learn openings. It is the first advice almost everyone gets, and it is
+    <p>Learn openings. It is usually the first advice you get, and it is
     not stupid advice. An opening is the one part of a chess game that repeats
     often enough to be worth memorising, the one part where somebody else has
     already done the work, and the one part you can study away from the board
@@ -51,10 +54,12 @@
     and at the board you pay almost nothing to retrieve it. That is a good
     trade, and it is why the advice survives. The problem is the one every
     engineer already knows: a lookup table is only half a design. The other
-    half is what happens on a miss — and most players ship the table with no
-    miss path at all. When the position falls out of the table, there is no
-    fallback, so they improvise, and improvising at speed is the thing they
-    were trying to avoid by memorising in the first place.</p>
+    half is what happens on a miss — and a lookup table with no miss path is a
+    design most of us never finish. If you have no miss path, you improvise,
+    and improvising at speed is the thing you were trying to avoid by
+    memorising in the first place. Nothing in this book's evidence measures how
+    many players have a fallback, and this chapter makes no claim that they do
+    not.</p>
 
     <p>The miss arrives early. In the eight games of this book's sample, the
     longest opening sequence any two of them share is four plies — two moves
@@ -89,9 +94,11 @@
     <p>The second thing memorised lines quietly assume is that the game
     continues to look like the diagram: both sides develop, both sides castle,
     nobody does anything strange. In these same eight games, both players
-    castled in three; in one of those, <code>durge-1000-1200-a</code>, both
-    castled inside the first ten plies, White on ply 7 and Black on ply 10; and
-    Black never castled at all in five of the eight
+    castled in three, and Black never castled at all in five of the eight
+    <cite class="claim" data-source="src-durge2025-dataset">[Observed:
+    src-durge2025-dataset]</cite>; in one of those three,
+    <code>durge-1000-1200-a</code>, both castled inside the first ten plies,
+    White on ply 7 and Black on ply 10
     <cite class="claim" data-source="src-durge2025-allgames-27373">[Observed:
     src-durge2025-allgames-27373]</cite>. In
     <code>durge-800-999-a</code> Black moved the king to f8 on ply 10, never
@@ -137,21 +144,24 @@
 
       <dt>B — Principles first.</dt>
       <dd>Develop a piece, castle, take the centre, and ignore the specifics.
-      Cheap, fast, and usually not losing; it is what most advice reduces to
+      Cheap, fast, and rarely a disaster; it is what most advice reduces to
       when the theory runs out. This is the strongest of the three
-      alternatives, and it is right most of the time. Against it: <em>most</em>
-      is doing a lot of work in that sentence, and
-      <a href="#constructed-contrast">the third worked position</a> below is
-      one where a perfectly sensible developing move loses material to
-      something that was already on the board.</dd>
+      alternatives
+      <span class="claim">[Inferred: it is the only one of the three that
+      produces a legal, developing move in every position; this book makes no
+      claim about how often it produces a good one]</span>. Against it: it
+      answers the position without ever asking what your opponent can do to
+      you, and the third worked position below is one where a perfectly
+      sensible developing move loses material to something that was already on
+      the board.</dd>
 
       <dt>C — Forcing first.</dt>
       <dd>Play the check or the capture. Keep the initiative, shorten the tree,
       and make them solve problems. Against it: "available" is not "good". A
       forcing move you have not counted through to a material verdict is just a
-      fast mistake, and the counting is exactly what gets skipped when you are
-      out of book and short of ideas. One of the worked positions below turns
-      on this.</dd>
+      fast mistake, and the counting is the part that is easiest to leave
+      undone when you are out of book and short of ideas. One of the worked
+      positions below turns on this.</dd>
 
       <dt>D — This chapter's answer.</dt>
       <dd>Threat first — but only threats that survive being counted — then
@@ -200,7 +210,9 @@
         <input type="text" id="candidate-move" name="candidate-move" required>
       </div>
       <div class="field">
-        <label for="threat">Your opponent's most important reply or threat</label>
+        <label for="threat">Your opponent's strongest forcing reply — and
+        whether it is actually a threat. <q>Nothing here is a threat</q> is a
+        complete answer.</label>
         <textarea id="threat" name="threat" required></textarea>
       </div>
       <div class="field">
@@ -215,10 +227,12 @@
     </form>
 
     <noscript>
-      <p class="noscript-note">JavaScript is off in this browser, so the
-      material below the form stays hidden — the hold cannot be bypassed
-      without it. Write your four answers down on paper, then enable JavaScript
-      and reload, or simply keep reading once you have committed on paper.</p>
+      <p class="noscript-note">JavaScript is off in this browser, so the block
+      immediately below this form stays hidden and cannot be opened here. That
+      is the only thing the mechanism withholds: the hold is a commitment
+      device, not a lock, and everything further down the page — including a
+      full analysis of this same position — is readable whether you commit or
+      not. Write your four answers down on paper before you scroll.</p>
     </noscript>
 
     <section class="analysis" id="analysis" aria-labelledby="analysis-heading" hidden>
@@ -259,8 +273,12 @@
   <section data-section="procedure" aria-labelledby="procedure-heading">
     <h2 id="procedure-heading">The procedure</h2>
 
-    <p>Five steps, plus a trigger. Each one is performable at the board in a
-    10+0 game with no engine, no notes, and no memory of the line. Read the
+    <p>Five steps, plus a trigger. Each one needs only the position and the
+    rules — no engine, no notes, no memory of the line. Whether five steps fit
+    in the time you have is not something this book's evidence can answer: no
+    game in the sample carries per-move clock data
+    <cite class="claim" data-source="src-durge2025-dataset">[Observed:
+    src-durge2025-dataset]</cite>. Read the
     whole thing before judging any single step, because steps 3 and 4 are the
     same test pointed in opposite directions and neither works alone.</p>
 
@@ -283,12 +301,14 @@
         you did nothing at all. What is their strongest forcing move? Forcing
         means a check, a capture, or an attack on one of your pieces by
         something worth less than it — a pawn hitting a knight, a knight hitting
-        a queen. Name exactly one. Naming three is how you run out of clock.</p>
+        a queen. Name exactly one. Naming three is how you stop deciding and
+        start listing.</p>
       </li>
       <li>
         <p><strong>Step 3 — Play that reply out until you can count material,
         and answer it only if it wins material or mates.</strong> This is the
-        step people skip, and skipping it is expensive in both directions. A
+        step it is easiest to skip, and skipping it is expensive in both
+        directions. A
         forcing move you can answer is not a threat, and defending against a
         non-threat costs you a move for nothing. Answering, when it is
         warranted, can mean defending the target, moving it, blocking, or
@@ -310,14 +330,28 @@
         <p>The pawn test is concrete, not a feeling. In the hold position,
         4...Nf6 develops a piece and is met by 5.e5, which attacks the knight
         <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
-        src-durge2025-allgames-10818]</cite>. That is the test failing, in one
-        move, for free.</p>
+        src-durge2025-allgames-10818]</cite>. That is the test firing — and it
+        is also step 3 all over again, because the attack still has to be
+        counted before it means anything. Count it: after 5.e5 the pawn on e5
+        is defended by no white piece, it is attacked by the knight on c6, and
+        <code>Nxe5</code> is Black's only legal capture in that position
+        <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
+        src-durge2025-allgames-10818]</cite>. So the attack is not free, and by
+        the chapter's own rule it is not a threat. Step 5's pawn test tells you
+        where to look; it does not tell you what you found.</p>
       </li>
     </ol>
 
     <p><strong>Where the ordering comes from.</strong> Steps 2 and 3 come
     before step 5 because of the third worked position, where a sensible
-    developing move loses material to something already on the board. Step 4's
+    developing move loses material to something already on the board — and
+    that position is <strong>constructed</strong>. It was authored for this
+    purpose precisely because no game in the eight-game sample shows a calm
+    developing move refuted this way
+    <span class="claim">[Inferred: from the Observed absence of such a position
+    in the eight sampled games; a constructed position can illustrate that the
+    ordering matters somewhere, and cannot show how often it matters]</span>.
+    Step 4's
     counting gate exists because of the second, where the only capture
     available loses the queen. And step 3 applies that same gate to your
     opponent's move because of the first, where the fork that looks like the
@@ -345,10 +379,18 @@
     src-durge2025-allgames-10818]</cite>. Hold on to that last clause; it comes
     back.</p>
 
-    <p><strong>Step 2.</strong> White's forcing moves are <code>Nxf7</code>,
-    <code>Nxh7</code> and <code>Qxd4</code>; there are no checks
+    <p><strong>Step 2.</strong> White has no legal check at all, and White's
+    only captures are <code>Nxf7</code>, <code>Nxh7</code> and
+    <code>Qxd4</code>
     <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
-    src-durge2025-allgames-10818]</cite>. The strongest-looking by a distance is
+    src-durge2025-allgames-10818]</cite>. Step 2's definition is wider than
+    checks and captures, so the list is not finished yet: <code>Ne6</code>
+    attacks the queen on d8 with a knight, which is the definition's third
+    clause exactly. It is answered by <code>dxe6</code> or <code>fxe6</code>
+    <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
+    src-durge2025-allgames-10818]</cite> — so step 3 disposes of it in one ply,
+    which is the point: enumerate wide, then count. The strongest-looking by a
+    distance is
     <code>Nxf7</code>: it takes a pawn and attacks the queen on d8 and the rook
     on h8 at the same time, without giving check
     <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
@@ -374,7 +416,8 @@
     is the only check, and the sentence finishes with nothing gained. Under
     step 2's definition, <code>h6</code> and <code>f6</code> are forcing too:
     each is a pawn attacking a knight, and each finishes its sentence — the
-    knight has to move or be taken, and if White answers 5.Nxf7 anyway,
+    knight has to move or be taken, and if White sends it to f7 anyway —
+    5.Nxf7 after 4...h6, 5.Nf7 to the empty square after 4...f6 —
     5...Kxf7 still just wins a piece
     <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
     src-durge2025-allgames-10818]</cite>.</p>
@@ -398,11 +441,15 @@
 
     <p><strong>What happened in the game.</strong> Black played 4...f6. White
     played 5.Nf7 anyway — to the empty square, capturing nothing — and Black
-    took it: 5...Kxf7. The corpus analyzer records that ply as an immediate
-    capture worth three, attributed to White, and a named human reviewer
-    checked that sequence move by move and accepted the description
+    took it: 5...Kxf7
     <cite class="claim" data-source="src-durge2025-allgames-10818">[Observed:
-    src-durge2025-allgames-10818]</cite>. Read alongside step 3, that is a
+    src-durge2025-allgames-10818]</cite>. The corpus analyzer records that ply
+    as an immediate capture worth three, attributed to White
+    <cite class="claim" data-source="src-analysis-corpus-results">[Observed:
+    src-analysis-corpus-results]</cite>, and a named human reviewer checked
+    that sequence move by move and accepted the description
+    <cite class="claim" data-source="src-audit-accepted-2026-08-06">[Observed:
+    src-audit-accepted-2026-08-06]</cite>. Read alongside step 3, that is a
     player playing the fork the counting had already refuted. The chapter says
     nothing about why, because nothing in a move list can tell you why
     <span class="claim">[Inferred: from the Observed move sequence alone; the
@@ -434,8 +481,8 @@
     This exact capture appears in this project's machine analysis as an
     available-but-unplayed forcing option at that ply. There are 199 such
     entries across the eight sampled games, 9, 60, 66 and 64 by rating band
-    <cite class="claim" data-source="src-durge2025-dataset">[Observed:
-    src-durge2025-dataset]</cite>. It would be easy, and wrong, to treat that
+    <cite class="claim" data-source="src-analysis-corpus-results">[Observed:
+    src-analysis-corpus-results]</cite>. It would be easy, and wrong, to treat that
     number as a count of missed opportunities. Here is one of the 199, and
     playing it loses the queen. An unplayed capture is a candidate, never a
     verdict, and this book does not aggregate those entries into an error rate
@@ -443,20 +490,27 @@
     a single counterexample to the reading that unplayed forcing options are
     mistakes]</span>.</p>
 
-    <h3 id="constructed-contrast">3. The same sortie, one bishop different (constructed)</h3>
+    <h3 id="constructed-contrast">3. The same sortie, with a bishop on c4 (constructed)</h3>
 
-    <p class="constructed-notice"><strong>Constructed position. No player
-    played this.</strong> It was authored to exercise a branch of the procedure
-    that no game in the eight-game sample illustrates, and it is not evidence
-    about how anybody plays
+    <p class="constructed-notice"><strong>Constructed position. No game in this
+    book's sample reaches it.</strong> It was authored to exercise a branch of
+    the procedure that no game in the eight-game sample illustrates, and it is
+    not evidence about how anybody plays
     <cite class="claim" data-source="src-constructed-learn-openings-threat-first">[Observed:
     src-constructed-learn-openings-threat-first]</cite>.</p>
 
     <p>1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5, Black to move. FEN
     <code>r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4</code>
     (record <code>learn-openings-constructed-same-sortie</code>). This is the
-    hold position's knight sortie with one piece changed: a white bishop on c4
-    instead of a white pawn on d4.</p>
+    same knight sortie as the hold position, with a white bishop added on c4.
+    Black's pieces stand differently too — the kingside knight is developed to
+    f6 rather than sitting on g8, and Black is not a pawn up here, because
+    nothing has been exchanged in the centre. Seven squares differ between the
+    two positions in all
+    <cite class="claim" data-source="src-constructed-learn-openings-threat-first">[Observed:
+    src-constructed-learn-openings-threat-first]</cite>. Only one of those
+    differences does any work below, and it is the bishop: it is a second
+    attacker on f7.</p>
 
     <p>Suppose Black skips steps 2 and 3, goes straight to step 5, and plays
     the developing move 4...Be7. It is not a careless move. It develops, it
@@ -477,8 +531,7 @@
     throws away a knight. In the second it cannot be answered at all. Nothing
     about the knight, the fork, or the squares tells you which one you are in.
     One extra attacker on f7 does, and the only way to find it is to play the
-    move out until you can count — which is step 3, and which takes about ten
-    seconds once you know it is a step.</p>
+    move out until you can count — which is step 3.</p>
 
     <p>This chapter does not claim what Black's best move is in the constructed
     position, and does not name the opening it comes from. The point is not the
@@ -494,11 +547,20 @@
     <ol>
       <li><strong>You are still in a line you actually know.</strong> The
       procedure starts at step 0's trigger and not before. Overriding memory
-      you genuinely have with a five-step routine you are running badly under
-      time is not the trade being offered here.</li>
+      you genuinely have with a five-step routine you are running badly is not
+      the trade being offered here.</li>
       <li><strong>The position is already decided by force.</strong> If a mate
-      or a material-winning sequence is on the board, step 2 collapses into
+      or a material-winning sequence is on the board, step 4 collapses into
       "play it" and step 5 never happens.</li>
+      <li><strong>Your step-2 list is only as good as your enumeration.</strong>
+      The procedure tells you to name your opponent's strongest forcing reply;
+      it does not teach you to find forcing moves, and the wide definition in
+      step 2 — checks, captures, <em>and</em> attacks by something cheaper —
+      is easy to under-enumerate. This chapter's own first worked position
+      under-enumerated it, listing only the checks and captures and leaving out
+      <code>Ne6</code>, until an independent review caught it. If your list is
+      short, step 3 will count a set that does not contain the move that
+      matters.</li>
       <li><strong>You cannot complete step 2 honestly.</strong> If you cannot
       name a single forcing move for your opponent, the procedure has told you
       nothing, and you are back on alternative B — principles — which is where
@@ -554,7 +616,9 @@
     src-durge2025-dataset]</cite>. And the analyzer's material events use a
     two-ply window: 15 of the 25 recorded events in these eight games are
     recaptured on the same square on the very next ply, 11 of them among the 17
-    typed as immediate captures — including <code>durge-800-999-b</code> at ply
+    typed as immediate captures
+    <cite class="claim" data-source="src-analysis-corpus-results">[Observed:
+    src-analysis-corpus-results]</cite> — including <code>durge-800-999-b</code> at ply
     10, where <code>Bxg3</code> is recorded as a loss of three and 6.hxg3
     recaptures immediately
     <cite class="claim" data-source="src-durge2025-allgames-17273">[Observed:
@@ -583,8 +647,8 @@
     </ol>
 
     <p>Three lines. Nothing else, no diagrams, no post-mortem — the whole point
-    is that it has to be cheap enough that you actually do it while a clock is
-    running.</p>
+    is that it has to be cheap enough that you actually do it during the
+    game.</p>
 
     <p><strong>The success criterion, fixed here so it cannot be adjusted after
     you see how it went:</strong> in at least four of the five games, all three
@@ -619,7 +683,8 @@
       This is step 2, done slowly, with no clock.</li>
       <li><strong>Play each one out until you can count material. Did any of
       them actually win something — and did your move deal with the ones that
-      did?</strong> This is step 3, and it is the half people skip.</li>
+      did?</strong> This is step 3, and it is the half that is easiest to leave
+      out.</li>
     </ol>
 
     <p>Both questions are answerable from the move list alone. You do not need
@@ -680,8 +745,21 @@
 
       <dt><code>src-constructed-learn-openings-threat-first</code></dt>
       <dd><strong>Constructed.</strong> The third worked position and its
-      continuation, authored for this chapter. Drawn from no game and no
-      dataset row.</dd>
+      continuation, authored for this chapter. Not derived from any row of the
+      dataset or any game in this book's corpus. Positions like it occur in
+      ordinary play; the claim here is only that no sampled game reaches this
+      one.</dd>
+
+      <dt><code>src-analysis-corpus-results</code></dt>
+      <dd>This project's own generated corpus analysis,
+      <code>analysis/corpus-analysis-results.json</code>. Carries the counted
+      statements about material events and unplayed forcing options, which
+      live in that artifact rather than in any PGN.</dd>
+
+      <dt><code>src-audit-accepted-2026-08-06</code></dt>
+      <dd>The corpus audit accepted by a named human reviewer on 2026-08-06.
+      Carries the one claim in this chapter about a human having checked a
+      sequence — a claim no move list can support.</dd>
     </dl>
 
     <p>All eight game records are anonymised derivations: usernames are

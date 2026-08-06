@@ -1,0 +1,21 @@
+{
+  "id": "learn-openings",
+  "title": "Learn openings",
+  "advice": "Improvement comes from studying openings: learn the right first moves and the rest of the game takes care of itself.",
+  "decision": "On the first move your preparation does not cover, which move do you play?",
+  "status": "contract",
+  "dependencies": [],
+  "provenance": [
+    "src-durge2025-dataset",
+    "src-durge2025-allgames-6905",
+    "src-durge2025-allgames-10818",
+    "src-durge2025-allgames-18684",
+    "src-durge2025-allgames-12062",
+    "src-durge2025-allgames-10632",
+    "src-durge2025-allgames-17273",
+    "src-durge2025-allgames-27373",
+    "src-durge2025-allgames-16208",
+    "src-constructed-learn-openings-refuted-capture",
+    "src-constructed-learn-openings-threat-first"
+  ]
+}

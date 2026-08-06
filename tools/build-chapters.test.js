@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 
 const {
   loadValidatedChapters,
@@ -11,9 +12,10 @@ const {
   renderContentsPage,
   renderStatusPage,
   renderAll,
+  renderChapterPage,
   checkChapterSurfaces,
 } = require('./build-chapters');
-const { LIFECYCLE_STATUSES } = require('./chapter-structure');
+const { LIFECYCLE_STATUSES, commissionSentence } = require('./chapter-structure');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const SITE_DIR = path.join(REPO_ROOT, 'site');
@@ -178,5 +180,113 @@ test('site/chapters/index.html is in shared nav and links bidirectionally with s
 
   for (const page of ['index.html', 'about.html']) {
     assert.match(readSiteFile(page), /href="chapters\/index\.html"/, `${page}: missing nav link to Chapters`);
+  }
+});
+
+
+// ---------------------------------------------------------------------------
+// The chapter page itself (REVIEW.md findings F-D1, F-D2, F-D3).
+//
+// Before these, a chapter could pass every gate in the repository and still
+// not be readable by anyone: nothing rendered chapter.html into site/, so the
+// accessibility, link-validity and page-metadata gates — all rooted at site/
+// — never saw a word of it.
+// ---------------------------------------------------------------------------
+
+test('renderAll: emits one page per chapter, alongside the two shared surfaces', () => {
+  const files = renderAll(GOOD_ROOT, GOOD_SOURCES);
+  assert.deepEqual(
+    [...files.keys()].sort(),
+    ['fixture-sample-advice.html', 'fixture-sample-followup.html', 'index.html', 'status.html']
+  );
+});
+
+test('renderChapterPage: carries the chapter body verbatim inside a full document', () => {
+  const chapter = { id: 'fixture-sample-advice', title: 'Sample advice', status: 'draft' };
+  const body = '<article class="chapter"><h1>Sample advice</h1></article>';
+  const page = renderChapterPage(chapter, body, [chapter]);
+
+  assert.match(page, /^<!doctype html>/);
+  assert.ok(page.includes(body), 'the reviewed fragment must not be rewritten by the generator');
+  assert.match(page, /<title>Sample advice — The Move After the Advice<\/title>/);
+  assert.match(page, /<a href="index\.html">Chapters<\/a>/);
+  assert.match(page, /Status: <code>draft<\/code>/);
+});
+
+test('the contents page links to every chapter page it lists', () => {
+  const chapters = loadValidatedChapters();
+  const contents = readSiteFile('chapters', 'index.html');
+  for (const chapter of chapters) {
+    assert.match(
+      contents,
+      new RegExp(`href="${chapter.id}\\.html"`),
+      `${chapter.id} is listed but not linked`
+    );
+    assert.ok(
+      fs.existsSync(path.join(SITE_DIR, 'chapters', `${chapter.id}.html`)),
+      `${chapter.id}.html is not committed`
+    );
+  }
+});
+
+test('the contents page frames advice as the advice under examination, not as its own claim', () => {
+  // A bare `advice` field read as the book's own description of the chapter.
+  // For the pilot that published "the rest of the game takes care of itself"
+  // as the chapter's description — an outcome promise checks/rating-promise.js
+  // cannot see, because it names no number (REVIEW.md F-D3).
+  const contents = readSiteFile('chapters', 'index.html');
+  const chapters = loadValidatedChapters();
+  for (const chapter of chapters) {
+    assert.ok(
+      contents.includes('The advice this chapter examines:'),
+      'advice must be published with its framing label'
+    );
+    assert.ok(contents.includes(`<q>${chapter.advice}</q>`), `${chapter.id}'s advice is unframed`);
+  }
+});
+
+test('both page shells answer the commissioned-chapters question the same way', () => {
+  // tools/build-site.js and tools/build-chapters.js each carry their own copy
+  // of the page shell. The pilot proved what that costs: every page said "No
+  // chapter has been commissioned", including the page listing one, and the
+  // drift guard could not see it because the generated and committed copies
+  // of the same stale sentence agreed with each other (REVIEW.md F-D2).
+  const expected = commissionSentence(loadValidatedChapters());
+  assert.ok(readSiteFile('chapters', 'index.html').includes(expected));
+  assert.ok(readSiteFile('chapters', 'status.html').includes(expected));
+  assert.ok(readSiteFile('positions', 'index.html').includes(expected));
+  assert.ok(readSiteFile('index.html').includes(expected));
+  assert.ok(readSiteFile('about.html').includes(expected));
+});
+
+test('commissionSentence: describes the tree, and never claims acceptance an agent could set', () => {
+  assert.equal(commissionSentence([]), 'Foundations stage. No chapter has been commissioned.');
+  assert.equal(
+    commissionSentence([{ id: 'a', status: 'revision' }]),
+    '1 chapter commissioned; none yet accepted.'
+  );
+  assert.equal(
+    commissionSentence([{ id: 'a', status: 'accepted' }, { id: 'b', status: 'draft' }]),
+    '2 chapters commissioned; 1 accepted.'
+  );
+});
+
+test('checkChapterSurfaces: reports a page in the output directory that no chapter produces', () => {
+  // A decommissioned chapter's page would otherwise linger, still reachable,
+  // while every "is it up to date?" check passed. Exercised against a scratch
+  // output directory: this must not write into the real site/ tree, which
+  // other test files are reading concurrently.
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'chapters-drift-'));
+  try {
+    for (const [name, contents] of renderAll(GOOD_ROOT, GOOD_SOURCES)) {
+      fs.writeFileSync(path.join(scratch, name), contents, 'utf8');
+    }
+    assert.deepEqual(checkChapterSurfaces(scratch, GOOD_ROOT, GOOD_SOURCES), []);
+
+    fs.writeFileSync(path.join(scratch, 'no-such-chapter.html'), '<!doctype html>\n', 'utf8');
+    const drift = checkChapterSurfaces(scratch, GOOD_ROOT, GOOD_SOURCES);
+    assert.deepEqual(drift, ['orphaned: site/chapters/no-such-chapter.html is not produced by any chapter']);
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
   }
 });

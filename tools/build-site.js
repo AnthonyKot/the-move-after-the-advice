@@ -33,6 +33,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadFen, validatePositionRecord } = require('./chess-rules');
+const { commissionSentence, commissionedChapters } = require('./chapter-structure');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const POSITIONS_FILE = path.join(
@@ -45,6 +46,7 @@ const POSITIONS_FILE = path.join(
   'sample-positions.json'
 );
 const OUT_DIR = path.join(REPO_ROOT, 'site', 'positions');
+const CHAPTERS_ROOT = path.join(REPO_ROOT, 'content', 'chapters');
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
@@ -212,7 +214,7 @@ function pageShell({ title, bodyHtml, depth }) {
 ${bodyHtml}
 </main>
 <footer class="site-footer">
-  <p>Foundations stage. No chapter has been commissioned. See
+  <p>${escapeHtml(commissionSentence(commissionedChapters(CHAPTERS_ROOT)))} See
   <a href="${rootPrefix}about.html">About &amp; method</a> for what is and is
   not verified here.</p>
 </footer>

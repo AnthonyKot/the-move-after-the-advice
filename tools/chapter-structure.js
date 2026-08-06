@@ -439,8 +439,49 @@ function validateChaptersRoot(rootDir, sourcesFile) {
   });
 }
 
+/**
+ * The one sentence every generated page's footer carries about how far the
+ * book has got, derived from the chapters that exist rather than hardcoded.
+ *
+ * It lives in this module, and not in either generator, because
+ * tools/build-site.js and tools/build-chapters.js each carry their own copy
+ * of the page shell. The pilot chapter proved what that costs: every page in
+ * site/ said "No chapter has been commissioned", including the page that
+ * listed one, and no drift guard could see it because the generated and
+ * committed copies of the same stale sentence agreed with each other
+ * (REVIEW.md finding F-D2). Two shells are fine; two answers to the same
+ * question are not.
+ *
+ * @param {object[]} chapters validated chapter metadata (may be empty)
+ * @returns {string}
+ */
+function commissionSentence(chapters) {
+  const list = Array.isArray(chapters) ? chapters : [];
+  if (list.length === 0) return 'Foundations stage. No chapter has been commissioned.';
+  const accepted = list.filter((chapter) => chapter && chapter.status === 'accepted').length;
+  const noun = list.length === 1 ? 'chapter' : 'chapters';
+  if (accepted === 0) return `${list.length} ${noun} commissioned; none yet accepted.`;
+  return `${list.length} ${noun} commissioned; ${accepted} accepted.`;
+}
+
+/**
+ * Every chapter's metadata as committed, without validating it. Used only by
+ * the footer sentence above, which must describe the tree that exists even
+ * while a chapter in it is mid-revision.
+ *
+ * @param {string} rootDir
+ * @returns {object[]}
+ */
+function commissionedChapters(rootDir) {
+  return loadChaptersRoot(rootDir)
+    .map((entry) => entry.metadata)
+    .filter((metadata) => metadata && typeof metadata === 'object');
+}
+
 module.exports = {
   SECTION_ORDER,
+  commissionSentence,
+  commissionedChapters,
   LIFECYCLE_STATUSES,
   isNonEmptyString,
   stripHtmlComments,

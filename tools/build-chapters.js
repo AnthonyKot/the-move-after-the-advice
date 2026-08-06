@@ -17,11 +17,21 @@
  *                                 optional `order` field (falling back to
  *                                 `id`).
  *   site/chapters/status.html  — every chapter grouped by lifecycle status.
+ *   site/chapters/<id>.html    — one page per chapter, wrapping that
+ *                                 chapter's committed chapter.html body in
+ *                                 the shared page shell.
  *
- * content/chapters/ is empty during Foundations (no chapter is
- * commissioned — see CONSTITUTION.md §2), so in this repository right now
- * both pages render a "no chapters yet" placeholder. The mechanism itself
- * is proven against data/fixtures/chapters/good/ by
+ * The per-chapter page was added by Epic 02's revision Task. Without it a
+ * chapter passed every gate in the repository and was still readable by
+ * nobody: nothing rendered chapter.html into site/, so the accessibility,
+ * link-validity and page-metadata gates — all rooted at site/ — never saw a
+ * word of it, and PRD success criterion 1 ("the chapter exists, passes every
+ * deterministic gate, and deploys") could not be met by any amount of work on
+ * the chapter itself. See REVIEW.md finding F-D1 and contract.md F-8.
+ *
+ * When content/chapters/ is empty (as it was throughout Foundations) the two
+ * shared pages render a "no chapters yet" placeholder and no chapter page is
+ * written. The mechanism is proven against data/fixtures/chapters/good/ by
  * tools/build-chapters.test.js.
  *
  * Usage:
@@ -34,7 +44,12 @@
 
 const fs = require('fs');
 const path = require('path');
-const { loadChaptersRoot, validateChaptersRoot, LIFECYCLE_STATUSES } = require('./chapter-structure');
+const {
+  loadChaptersRoot,
+  validateChaptersRoot,
+  commissionSentence,
+  LIFECYCLE_STATUSES,
+} = require('./chapter-structure');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const CHAPTERS_ROOT = path.join(REPO_ROOT, 'content', 'chapters');
@@ -68,6 +83,20 @@ function escapeHtml(value) {
  * @returns {object[]} validated metadata records
  */
 function loadValidatedChapters(rootDir = CHAPTERS_ROOT, sourcesFile = SOURCES_FILE) {
+  return loadValidatedChapterEntries(rootDir, sourcesFile).map((entry) => entry.metadata);
+}
+
+/**
+ * As loadValidatedChapters, but keeps each chapter's `chapter.html` body
+ * alongside its metadata, because the chapter page generator needs both and
+ * must not re-read (and so re-trust) a directory the validator has not
+ * cleared.
+ *
+ * @param {string} [rootDir]
+ * @param {string} [sourcesFile]
+ * @returns {Array<{metadata: object, html: string|null}>}
+ */
+function loadValidatedChapterEntries(rootDir = CHAPTERS_ROOT, sourcesFile = SOURCES_FILE) {
   const results = validateChaptersRoot(rootDir, sourcesFile);
   const failing = results.filter((r) => !r.ok);
   if (failing.length > 0) {
@@ -76,7 +105,10 @@ function loadValidatedChapters(rootDir = CHAPTERS_ROOT, sourcesFile = SOURCES_FI
       `refusing to generate chapter surfaces: ${failing.length} chapter(s) failed the book constitution's structural checks:\n${lines.join('\n')}`
     );
   }
-  return loadChaptersRoot(rootDir).map((entry) => entry.metadata);
+  return loadChaptersRoot(rootDir).map((entry) => ({
+    metadata: entry.metadata,
+    html: entry.html,
+  }));
 }
 
 /**
@@ -99,7 +131,7 @@ function sortForContents(chapters) {
 // Page rendering
 // ---------------------------------------------------------------------------
 
-function pageShell({ title, bodyHtml }) {
+function pageShell({ title, bodyHtml, chapters = [], extraHead = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -107,7 +139,7 @@ function pageShell({ title, bodyHtml }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} — The Move After the Advice</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/style.css">${extraHead}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,7 +158,7 @@ function pageShell({ title, bodyHtml }) {
 ${bodyHtml}
 </main>
 <footer class="site-footer">
-  <p>Foundations stage. No chapter has been commissioned. See
+  <p>${escapeHtml(commissionSentence(chapters))} See
   <a href="../about.html">About &amp; method</a> for what is and is not
   verified here.</p>
 </footer>
@@ -134,6 +166,41 @@ ${bodyHtml}
 </body>
 </html>
 `;
+}
+
+/**
+ * Render one chapter's committed `chapter.html` body into a full page at
+ * site/chapters/<id>.html.
+ *
+ * Until this existed the pilot chapter's prose was not on the deployed site
+ * at all, and six of the eight gates never saw it: checks/accessibility.js,
+ * checks/html-links.js and checks/metadata.js are all rooted at site/, and a
+ * chapter fragment is not a document they can validate. Rendering the body
+ * into the shared shell is what brings a chapter under those gates, and it
+ * is why this is a generator rather than a hand-written page — see
+ * REVIEW.md finding F-D1 and contract.md F-8.
+ *
+ * The body is inserted verbatim. It is not sanitised or reflowed, because
+ * the committed fragment is the reviewed artifact: anything this function
+ * rewrote would be prose no human had read.
+ */
+function renderChapterPage(chapter, chapterHtml, allChapters) {
+  const body = `
+  <nav aria-label="Breadcrumb" class="chapter-breadcrumb">
+    <a href="index.html">Chapters</a>
+  </nav>
+  <p class="chapter-status-banner">Status: <code>${escapeHtml(chapter.status)}</code>.
+  This chapter is generated from
+  <code>content/chapters/${escapeHtml(chapter.id)}/chapter.html</code> and has
+  not been accepted by a human reviewer; only human acceptance sets
+  <code>accepted</code> (see <code>CONSTITUTION.md</code> §3).</p>
+${chapterHtml.trimEnd()}`;
+
+  return pageShell({
+    title: chapter.title,
+    bodyHtml: body,
+    chapters: allChapters,
+  });
 }
 
 /**
@@ -156,9 +223,18 @@ function renderContentsPage(orderedChapters) {
   } else {
     const items = orderedChapters
       .map((chapter) => {
+        // `advice` is the familiar slogan the chapter goes on to disagree
+        // with. Rendered bare, as it was, it read as the book's own claim —
+        // and for the pilot chapter that published "the rest of the game
+        // takes care of itself" as the chapter's description, which is an
+        // outcome promise checks/rating-promise.js cannot see because it
+        // names no number (REVIEW.md finding F-D3). The framing label is
+        // supplied here so no chapter can have its slogan published as its
+        // own description.
         return `      <li data-chapter-id="${escapeHtml(chapter.id)}">
-        <h2>${escapeHtml(chapter.title)}</h2>
-        <p class="chapter-advice">${escapeHtml(chapter.advice)}</p>
+        <h2><a href="${escapeHtml(chapter.id)}.html">${escapeHtml(chapter.title)}</a></h2>
+        <p class="chapter-advice">The advice this chapter examines:
+        <q>${escapeHtml(chapter.advice)}</q></p>
         <p class="chapter-status">Status: <code>${escapeHtml(chapter.status)}</code></p>
       </li>`;
       })
@@ -181,7 +257,7 @@ ${items}
     ${listOrNote}
   </article>`;
 
-  return pageShell({ title: 'Chapters', bodyHtml: body });
+  return pageShell({ title: 'Chapters', bodyHtml: body, chapters: orderedChapters });
 }
 
 /**
@@ -224,7 +300,7 @@ ${chapters
 ${groups}
   </article>`;
 
-  return pageShell({ title: 'Chapter status', bodyHtml: body });
+  return pageShell({ title: 'Chapter status', bodyHtml: body, chapters: orderedChapters });
 }
 
 // ---------------------------------------------------------------------------
@@ -240,11 +316,16 @@ ${groups}
  * @param {string} [sourcesFile]
  */
 function renderAll(rootDir = CHAPTERS_ROOT, sourcesFile = SOURCES_FILE) {
-  const chapters = loadValidatedChapters(rootDir, sourcesFile);
+  const entries = loadValidatedChapterEntries(rootDir, sourcesFile);
+  const chapters = entries.map((entry) => entry.metadata);
   const ordered = sortForContents(chapters);
   const files = new Map();
   files.set('index.html', renderContentsPage(ordered));
   files.set('status.html', renderStatusPage(ordered));
+  for (const entry of entries) {
+    if (typeof entry.html !== 'string') continue;
+    files.set(`${entry.metadata.id}.html`, renderChapterPage(entry.metadata, entry.html, ordered));
+  }
   return files;
 }
 
@@ -260,12 +341,21 @@ function writeChapterSurfaces() {
 /**
  * Regenerate in-memory and report any file that differs from (or is missing
  * from) the committed site/chapters/ directory, without writing anything.
+ *
+ * The three directory arguments exist so a test can exercise this against a
+ * scratch tree. They must never be used to point the real gate somewhere
+ * else: `main` calls this with no arguments.
+ *
+ * @param {string} [outDir]
+ * @param {string} [rootDir]
+ * @param {string} [sourcesFile]
+ * @returns {string[]} one line per drifted, missing, or orphaned file
  */
-function checkChapterSurfaces() {
-  const files = renderAll();
+function checkChapterSurfaces(outDir = OUT_DIR, rootDir = CHAPTERS_ROOT, sourcesFile = SOURCES_FILE) {
+  const files = renderAll(rootDir, sourcesFile);
   const drift = [];
   for (const [name, contents] of files) {
-    const onDisk = path.join(OUT_DIR, name);
+    const onDisk = path.join(outDir, name);
     if (!fs.existsSync(onDisk)) {
       drift.push(`missing: site/chapters/${name}`);
       continue;
@@ -273,6 +363,20 @@ function checkChapterSurfaces() {
     const existing = fs.readFileSync(onDisk, 'utf8');
     if (existing !== contents) {
       drift.push(`stale: site/chapters/${name} does not match generated output`);
+    }
+  }
+
+  // Now that this directory holds one page per chapter, "everything the
+  // generator writes is up to date" is no longer the whole question: a
+  // decommissioned chapter's page would linger, still reachable, and every
+  // check above would pass. Report anything in the output directory the
+  // generator did not produce.
+  if (fs.existsSync(outDir)) {
+    for (const name of fs.readdirSync(outDir).sort()) {
+      if (!name.endsWith('.html')) continue;
+      if (!files.has(name)) {
+        drift.push(`orphaned: site/chapters/${name} is not produced by any chapter`);
+      }
     }
   }
   return drift;
@@ -301,6 +405,9 @@ if (require.main === module) {
 
 module.exports = {
   loadValidatedChapters,
+  loadValidatedChapterEntries,
+  commissionSentence,
+  renderChapterPage,
   sortForContents,
   renderContentsPage,
   renderStatusPage,

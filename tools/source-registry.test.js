@@ -159,9 +159,18 @@ test('validateSourcesRegistry: flags a duplicate id across two records', () => {
   assert.ok(results.every((r) => r.errors.some((e) => e.includes('more than one record'))));
 });
 
-test('validateSourcesRegistry: the real content/sources/sources.json (empty) passes trivially', () => {
+// Foundations committed this as "the real registry is empty ([])". Epic 02's
+// pilot chapter registers its sources there, so the assertion is restated as
+// the property it was really protecting: every record in the real registry
+// satisfies POLICIES.md §8/§9 — never as a claim about how many there are.
+test('validateSourcesRegistry: every record in the real content/sources/sources.json is valid', () => {
   const results = validateSourcesRegistry(path.join(REPO_ROOT, 'content', 'sources', 'sources.json'));
-  assert.deepEqual(results, []);
+  const failing = results.filter((r) => !r.ok);
+  assert.deepEqual(
+    failing.map((r) => `${r.id}: ${r.errors.join('; ')}`),
+    [],
+    'the real source registry must satisfy POLICIES.md §8 and §9'
+  );
 });
 
 // ---------------------------------------------------------------------------

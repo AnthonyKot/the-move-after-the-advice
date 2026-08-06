@@ -13,6 +13,7 @@ const {
   renderAll,
   checkChapterSurfaces,
 } = require('./build-chapters');
+const { LIFECYCLE_STATUSES } = require('./chapter-structure');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const SITE_DIR = path.join(REPO_ROOT, 'site');
@@ -31,9 +32,22 @@ function readSiteFile(...segments) {
 // tools/build-site.js's "never render an unvalidated record" rule.
 // ---------------------------------------------------------------------------
 
-test('loadValidatedChapters: the real content/chapters/ root is empty during Foundations (no chapter commissioned)', () => {
+// Foundations committed this as "the real root is empty ([])". Epic 02
+// commissions the pilot chapter, so the assertion is restated as the
+// property it was really protecting: whatever is in the real root loads and
+// passes the book constitution's structural checks — never as a claim about
+// how many chapters exist.
+test('loadValidatedChapters: every chapter in the real content/chapters/ root loads and validates', () => {
   const chapters = loadValidatedChapters();
-  assert.deepEqual(chapters, [], 'CONSTITUTION.md §2: no chapter is commissioned during Foundations');
+  assert.ok(Array.isArray(chapters));
+  for (const chapter of chapters) {
+    assert.ok(chapter && typeof chapter.id === 'string' && chapter.id !== '');
+    assert.ok(LIFECYCLE_STATUSES.includes(chapter.status), `${chapter.id} has an unknown status`);
+  }
+  assert.ok(
+    chapters.some((c) => c.id === 'learn-openings'),
+    'the pilot chapter commissioned by EPIC-02-PILOT-LEARN-OPENINGS.md must be present'
+  );
 });
 
 test('loadValidatedChapters: loads both committed good fixture chapters', () => {

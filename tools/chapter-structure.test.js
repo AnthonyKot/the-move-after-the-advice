@@ -458,7 +458,17 @@ test('CLI: silently succeeds ("0/0 chapters valid.") when pointed at a directory
   assert.match(output, /0\/0 chapters valid\./);
 });
 
-test('CLI: the default (real content/chapters/) root passes trivially during Foundations', () => {
+// Foundations committed this as "0/0 chapters valid." because no chapter was
+// commissioned. Epic 02 commissions the pilot, so the assertion is restated
+// as the property it was really protecting: the real root is gated, and
+// every chapter in it passes. The "0/0" trivial-pass path is still covered
+// by the does-not-exist test above.
+test('CLI: the default (real content/chapters/) root passes, and includes the pilot chapter', () => {
   const output = execFileSync(process.execPath, [CLI], { encoding: 'utf8' });
-  assert.match(output, /0\/0 chapters valid\./, 'no chapter is commissioned during Foundations — see CONSTITUTION.md §2');
+  assert.doesNotMatch(output, /\[FAIL\]/);
+  assert.match(output, /\[PASS\] content\/chapters\/learn-openings \(learn-openings\)/);
+  const summary = /(\d+)\/(\d+) chapters valid\./.exec(output);
+  assert.ok(summary, 'the CLI must print an "N/N chapters valid." summary');
+  assert.equal(summary[1], summary[2], 'every chapter in the real root must be valid');
+  assert.ok(Number(summary[2]) >= 1, 'the real root must contain at least the pilot chapter');
 });
